@@ -1,0 +1,111 @@
+{
+  "n_claims": 500,
+  "nn_file": "results/facturk_full_v17/nearest_neighbors.json",
+  "cut_method": "fixed cuts 0.80,0.92",
+  "cuts": [
+    0.8,
+    0.92
+  ],
+  "sim_min": 0.8036,
+  "sim_max": 0.9564,
+  "empty_strata": [
+    "sim <= 0.8000"
+  ],
+  "sim_median_all": 0.8459,
+  "strata": [
+    {
+      "label": "0.8000 < sim <= 0.9200",
+      "n_claims": 481,
+      "system_coverage": 0.4449,
+      "n_answered": 214,
+      "system_accuracy_answered": 0.6963,
+      "b2_accuracy_all_claims": 0.5988,
+      "b2_accuracy_on_system_answered": 0.5981,
+      "paired_on_system_answered": {
+        "n": 214,
+        "system_only_correct": 60,
+        "b2_only_correct": 39,
+        "mcnemar_chi2": 4.0404,
+        "p": 0.04442,
+        "macro_f1_system": 0.6962,
+        "macro_f1_b2": 0.5953,
+        "macro_f1_diff": 0.1009,
+        "macro_f1_diff_ci95": [
+          0.0113,
+          0.192
+        ]
+      }
+    },
+    {
+      "label": "sim > 0.9200",
+      "n_claims": 19,
+      "system_coverage": 0.8421,
+      "n_answered": 16,
+      "system_accuracy_answered": 0.875,
+      "b2_accuracy_all_claims": 1.0,
+      "b2_accuracy_on_system_answered": 1.0,
+      "paired_on_system_answered": {
+        "n": 16,
+        "system_only_correct": 0,
+        "b2_only_correct": 2,
+        "mcnemar_chi2": 0.5,
+        "p": 0.4795,
+        "macro_f1_system": 0.7949,
+        "macro_f1_b2": 1.0,
+        "macro_f1_diff": -0.2051,
+        "macro_f1_diff_ci95": [
+          -0.4103,
+          0.0
+        ]
+      }
+    }
+  ],
+  "cumulative_below": [
+    {
+      "label": "TUM sim <= 0.9200",
+      "n_claims": 481,
+      "system_coverage": 0.4449,
+      "n_answered": 214,
+      "system_accuracy_answered": 0.6963,
+      "b2_accuracy_all_claims": 0.5988,
+      "b2_accuracy_on_system_answered": 0.5981,
+      "paired_on_system_answered": {
+        "n": 214,
+        "system_only_correct": 60,
+        "b2_only_correct": 39,
+        "mcnemar_chi2": 4.0404,
+        "p": 0.04442,
+        "macro_f1_system": 0.6962,
+        "macro_f1_b2": 0.5953,
+        "macro_f1_diff": 0.1009,
+        "macro_f1_diff_ci95": [
+          0.0113,
+          0.192
+        ]
+      }
+    }
+  ],
+  "overall": {
+    "label": "TUM iddialar",
+    "n_claims": 500,
+    "system_coverage": 0.46,
+    "n_answered": 230,
+    "system_accuracy_answered": 0.7087,
+    "b2_accuracy_all_claims": 0.614,
+    "b2_accuracy_on_system_answered": 0.6261,
+    "paired_on_system_answered": {
+      "n": 230,
+      "system_only_correct": 60,
+      "b2_only_correct": 41,
+      "mcnemar_chi2": 3.2079,
+      "p": 0.07328,
+      "macro_f1_system": 0.7078,
+      "macro_f1_b2": 0.6258,
+      "macro_f1_diff": 0.0819,
+      "macro_f1_diff_ci95": [
+        -0.0046,
+        0.1632
+      ]
+    }
+  }
+}

@@ -119,6 +119,18 @@ def main() -> int:
     parser.add_argument("--corpus", type=Path, default=None, help="Path to frozen corpus.csv for B2 calculation")
     parser.add_argument("--cov-points", type=str, default="0.402,0.460", help="Comma-separated target coverage points")
     parser.add_argument("--out", type=Path, required=True, help="Path to save baseline_results.json")
+    parser.add_argument(
+        "--ref-metrics",
+        type=Path,
+        default=Path("results/facturk_full_v12/metrics.json"),
+        help="metrics.json of the closed-corpus reference run shown in the table (v12)",
+    )
+    parser.add_argument(
+        "--b2-out",
+        type=Path,
+        default=None,
+        help="Per-claim B2 predictions CSV (default: <out dir>/b2_predictions.csv). Written only when --corpus is given.",
+    )
     parser.add_argument("--seed", type=int, default=20260908)
     parser.add_argument("--bootstrap-resamples", type=int, default=2000)
     args = parser.parse_args()
@@ -258,14 +270,30 @@ def main() -> int:
         "macro_f1": sys_f1,
     }
 
-    # v12 reference (closed corpus standard operating point: 40.2%, n=201, acc=67.66%, f1=0.6750)
-    results["table"].append({
-        "sistem": "KızılelmAI — kapalı korpus",
-        "kapsama": "%40.2",
-        "n": 201,
-        "dogruluk": "%67.66",
-        "makro_f1": "0.6750",
-    })
+    # v12 reference (closed corpus). Read from its metrics.json artefact; never typed by hand.
+    if args.ref_metrics and Path(args.ref_metrics).is_file():
+        with open(args.ref_metrics, encoding="utf-8") as f:
+            ref_pe = json.load(f)["point_estimates"]
+        ref_ans = ref_pe["answered_only"]
+        ref_n = int(sum(c["support"] for c in ref_ans["per_class"].values()))
+        ref_cov = float(ref_pe["coverage"])
+        ref_acc = round(float(ref_ans["accuracy"]), 4)
+        ref_f1 = round(float(ref_ans["macro_f1"]), 4)
+        results["reference_system"] = {
+            "name": "KızılelmAI — kapalı korpus",
+            "source": str(args.ref_metrics),
+            "coverage": ref_cov,
+            "n": ref_n,
+            "accuracy": ref_acc,
+            "macro_f1": ref_f1,
+        }
+        results["table"].append({
+            "sistem": "KızılelmAI — kapalı korpus",
+            "kapsama": f"%{ref_cov * 100:.1f}",
+            "n": ref_n,
+            "dogruluk": f"%{ref_acc * 100:.2f}",
+            "makro_f1": f"{ref_f1:.4f}",
+        })
     results["table"].append({
         "sistem": "KızılelmAI — web destekli",
         "kapsama": f"%{sys_ans_cov * 100:.1f}",
@@ -284,6 +312,7 @@ def main() -> int:
 
         b2_preds_all = []
         b2_scores_all = []
+        b2_record_ids: List[Optional[Any]] = []
 
         for _, r in df_sys.iterrows():
             r_ids = parse_list(r.get("retrieved_source_ids"))
@@ -291,6 +320,7 @@ def main() -> int:
             resolved = False
             top_pred = None
             top_sc = 0.0
+            top_id = None
 
             if r_ids and r_scores:
                 paired = sorted(zip(r_ids, r_scores), key=lambda x: x[1], reverse=True)
@@ -299,6 +329,7 @@ def main() -> int:
                         lbl = corpus_map[cand_id]
                         top_pred = "DOĞRU" if lbl == 1 else "YALAN"
                         top_sc = float(sc)
+                        top_id = cand_id
                         resolved = True
                         break
 
@@ -309,8 +340,22 @@ def main() -> int:
                 b2_preds_all.append("YALAN")
                 b2_scores_all.append(0.0)
                 b2_unresolvable_count += 1
+            b2_record_ids.append(top_id)
 
         results["b2_claims_without_resolvable_record"] = b2_unresolvable_count
+
+        # Per-claim B2 predictions (needed by scripts/d1_strata.py)
+        b2_out = args.b2_out or (args.out.parent / "b2_predictions.csv")
+        b2_out.parent.mkdir(parents=True, exist_ok=True)
+        pd.DataFrame({
+            "claim_id": claim_ids,
+            "gold_verdict": gold_verdicts,
+            "b2_verdict": b2_preds_all,
+            "b2_record_id": b2_record_ids,
+            "b2_rerank_score": b2_scores_all,
+            "b2_resolved": [rid is not None for rid in b2_record_ids],
+        }).to_csv(b2_out, index=False, encoding="utf-8")
+        results["benchmark"]["b2_predictions_file"] = str(b2_out)
 
         # B2 Full 100% coverage
         b2_full_acc, b2_full_f1 = compute_metrics(gold_verdicts, b2_preds_all)
@@ -329,7 +374,7 @@ def main() -> int:
             "makro_f1": f"{b2_full_f1:.4f}",
         })
 
-        # B2 on system-answered subset (exact 230 claims)
+        # B2 on system-answered subset (the claims the system answered)
         b2_ans_preds = [b2_preds_all[i] for i in range(n_total) if answered_mask[i]]
         b2_ans_acc, b2_ans_f1 = compute_metrics(sys_gold, b2_ans_preds)
         results["baselines"]["B2_system_matched"] = {
@@ -375,7 +420,7 @@ def main() -> int:
             })
 
     # ──────────────────────────────────────────────────────────────────────────
-    # Paired Statistical Tests on exact matched answered claims (n=230)
+    # Paired Statistical Tests on exact matched answered claims (n = system-answered count)
     # ──────────────────────────────────────────────────────────────────────────
     # 1. System vs B1 (K-6)
     b1_ans_preds = [k6_map[str(r["claim_id"]).strip()]["predicted_verdict"] for _, r in df_answered.iterrows()]
@@ -422,20 +467,20 @@ def main() -> int:
         print(f"{row['sistem']:<44} {row['kapsama']:<10} {row['n']:<6} {row['dogruluk']:<12} {row['makro_f1']:<10}")
     print("=" * 80)
 
-    print("\nESLESTIRILMIS ISTATISTIKSEL TESTLER (n = 230 iddia):")
+    print(f"\nESLESTIRILMIS ISTATISTIKSEL TESTLER (n = {n_sys_ans} iddia):")
     print("-" * 80)
     t1 = results["paired_tests"]["system_vs_b1"]
     print(f"1. Sistem vs B1 (Iddia Metni Yalnizca):")
-    print(f"   Sistem Dogru: {t1['system_correct']}/230 | B1 Dogru: {t1['b1_correct']}/230")
+    print(f"   Sistem Dogru: {t1['system_correct']}/{n_sys_ans} | B1 Dogru: {t1['b1_correct']}/{n_sys_ans}")
     print(f"   McNemar chi2 (duzeltmeli) = {t1['mcnemar']['mcnemar_chi2_corrected']:.2f}, p = {t1['mcnemar']['mcnemar_p_corrected']:.5f}")
-    print(f"   Makro-F1 Farki (Sistem - B1) = +{t1['delta_macro_f1']:.4f}, %95 GA: [{t1['paired_bootstrap_95ci'][0]:+.3f}, {t1['paired_bootstrap_95ci'][1]:+.3f}]")
+    print(f"   Makro-F1 Farki (Sistem - B1) = {t1['delta_macro_f1']:+.4f}, %95 GA: [{t1['paired_bootstrap_95ci'][0]:+.3f}, {t1['paired_bootstrap_95ci'][1]:+.3f}]")
 
     if "system_vs_b2" in results["paired_tests"]:
         t2 = results["paired_tests"]["system_vs_b2"]
         print(f"\n2. Sistem vs B2 (En Yakin Korpus Kaydi Etiketi Kopyalama):")
-        print(f"   Sistem Dogru: {t2['system_correct']}/230 | B2 Dogru: {t2['b2_correct']}/230")
+        print(f"   Sistem Dogru: {t2['system_correct']}/{n_sys_ans} | B2 Dogru: {t2['b2_correct']}/{n_sys_ans}")
         print(f"   McNemar chi2 (duzeltmeli) = {t2['mcnemar']['mcnemar_chi2_corrected']:.2f}, p = {t2['mcnemar']['mcnemar_p_corrected']:.5f}")
-        print(f"   Makro-F1 Farki (Sistem - B2) = +{t2['delta_macro_f1']:.4f}, %95 GA: [{t2['paired_bootstrap_95ci'][0]:+.3f}, {t2['paired_bootstrap_95ci'][1]:+.3f}]")
+        print(f"   Makro-F1 Farki (Sistem - B2) = {t2['delta_macro_f1']:+.4f}, %95 GA: [{t2['paired_bootstrap_95ci'][0]:+.3f}, {t2['paired_bootstrap_95ci'][1]:+.3f}]")
         print(f"   b2_claims_without_resolvable_record: {results.get('b2_claims_without_resolvable_record')}")
 
     print("\nCikti dosyasi kaydedildi:", str(args.out))

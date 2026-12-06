@@ -1,0 +1,15 @@
+UYARI: 'sim <= 0.8000' tabakasi bos (min benzerlik 0.8036).
+
+n = 500 iddia, medyan en-yakin-komsu benzerligi = 0.8459
+
+tabaka                           n  kapsama  sistem(c)   B2(ayni)        dF1         p
+--------------------------------------------------------------------------------------
+0.8000 < sim <= 0.9200         481    0.445     0.6963     0.5981    +0.1009    0.0444
+sim > 0.9200                    19    0.842     0.8750     1.0000    -0.2051    0.4795
+TUM sim <= 0.9200              481    0.445     0.6963     0.5981    +0.1009    0.0444
+TUM iddialar                   500    0.460     0.7087     0.6261    +0.0819    0.0733
+
+-> results/strata_v1/d1_strata.json
+
+NOT: Tabakalar kucuk oldugu icin p degerine tek basina bakmayin;
+     dF1 ve %95 guven araligini birlikte raporlayin.

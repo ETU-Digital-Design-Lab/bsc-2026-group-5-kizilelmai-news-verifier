@@ -7,7 +7,8 @@
     ],
     "system_file": "results\\facturk_full_v17\\predictions.csv",
     "k6_file": "results\\facturk_baseline_k6\\k6_predictions.csv",
-    "corpus_file": "data\\corpus_snapshots\\local_csv_20260913_v2\\corpus.csv"
+    "corpus_file": "data\\corpus_snapshots\\local_csv_20260913_v2\\corpus.csv",
+    "b2_predictions_file": "results\\baselines_v1\\b2_predictions.csv"
   },
   "baselines": {
     "B0": {
@@ -195,6 +196,14 @@
     "n": 230,
     "accuracy": 0.7087,
     "macro_f1": 0.7078
+  },
+  "reference_system": {
+    "name": "KızılelmAI — kapalı korpus",
+    "source": "results\\facturk_full_v12\\metrics.json",
+    "coverage": 0.402,
+    "n": 201,
+    "accuracy": 0.6766,
+    "macro_f1": 0.675
   },
   "b2_claims_without_resolvable_record": 0
 }
