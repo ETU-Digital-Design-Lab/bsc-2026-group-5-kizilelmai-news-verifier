@@ -1,0 +1,16 @@
+
+n = 500 iddia, medyan en-yakin-komsu benzerligi = 0.8361
+
+tabaka                           n  kapsama  sistem(c)   B2(ayni)        dF1         p
+--------------------------------------------------------------------------------------
+sim <= 0.8000                   19    0.210     0.7500     0.5000    +0.2333    1.0000
+0.8000 < sim <= 0.9200         463    0.454     0.6952     0.6429    +0.0553    0.3049
+sim > 0.9200                    18    0.889     0.8750     1.0000    -0.2051    0.4795
+TUM sim <= 0.8000               19    0.210     0.7500     0.5000    +0.2333    1.0000
+TUM sim <= 0.9200              482    0.444     0.6963     0.6402    +0.0589    0.2616
+TUM iddialar                   500    0.460     0.7087     0.6652    +0.0429    0.3633
+
+-> results/d1b_v1/dense_run_C.json
+
+NOT: Tabakalar kucuk oldugu icin p degerine tek basina bakmayin;
+     dF1 ve %95 guven araligini birlikte raporlayin.
