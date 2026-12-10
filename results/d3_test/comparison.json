@@ -1,0 +1,206 @@
+{
+  "claims": 500,
+  "system": {
+    "n": 500,
+    "answered": 29,
+    "coverage": 0.058,
+    "accuracy_answered": 0.6207,
+    "macro_f1_answered": 0.5423,
+    "confusion_answered": {
+      "DOĞRU": {
+        "DOĞRU": 15,
+        "YALAN": 2
+      },
+      "YALAN": {
+        "DOĞRU": 9,
+        "YALAN": 3
+      }
+    },
+    "recall_DOĞRU_answered": 0.8824,
+    "abstention_DOĞRU": 0.932,
+    "recall_YALAN_answered": 0.25,
+    "abstention_YALAN": 0.952
+  },
+  "baselines": {
+    "B0_majority": {
+      "n": 500,
+      "answered": 500,
+      "coverage": 1.0,
+      "accuracy_answered": 0.5,
+      "macro_f1_answered": 0.3333,
+      "confusion_answered": {
+        "DOĞRU": {
+          "DOĞRU": 250,
+          "YALAN": 0
+        },
+        "YALAN": {
+          "DOĞRU": 250,
+          "YALAN": 0
+        }
+      },
+      "recall_DOĞRU_answered": 1.0,
+      "abstention_DOĞRU": 0.0,
+      "recall_YALAN_answered": 0.0,
+      "abstention_YALAN": 0.0
+    },
+    "B1_claim_only_full": {
+      "n": 500,
+      "answered": 500,
+      "coverage": 1.0,
+      "accuracy_answered": 0.552,
+      "macro_f1_answered": 0.5515,
+      "confusion_answered": {
+        "DOĞRU": {
+          "DOĞRU": 146,
+          "YALAN": 104
+        },
+        "YALAN": {
+          "DOĞRU": 120,
+          "YALAN": 130
+        }
+      },
+      "recall_DOĞRU_answered": 0.584,
+      "abstention_DOĞRU": 0.0,
+      "recall_YALAN_answered": 0.52,
+      "abstention_YALAN": 0.0
+    },
+    "B1_claim_only_matched_coverage": {
+      "n": 500,
+      "answered": 29,
+      "coverage": 0.058,
+      "accuracy_answered": 0.8276,
+      "macro_f1_answered": 0.4528,
+      "confusion_answered": {
+        "DOĞRU": {
+          "DOĞRU": 24,
+          "YALAN": 0
+        },
+        "YALAN": {
+          "DOĞRU": 5,
+          "YALAN": 0
+        }
+      },
+      "recall_DOĞRU_answered": 1.0,
+      "abstention_DOĞRU": 0.904,
+      "recall_YALAN_answered": 0.0,
+      "abstention_YALAN": 0.98
+    },
+    "B2_dense_full": {
+      "n": 500,
+      "answered": 500,
+      "coverage": 1.0,
+      "accuracy_answered": 0.5,
+      "macro_f1_answered": 0.3333,
+      "confusion_answered": {
+        "DOĞRU": {
+          "DOĞRU": 250,
+          "YALAN": 0
+        },
+        "YALAN": {
+          "DOĞRU": 250,
+          "YALAN": 0
+        }
+      },
+      "recall_DOĞRU_answered": 1.0,
+      "abstention_DOĞRU": 0.0,
+      "recall_YALAN_answered": 0.0,
+      "abstention_YALAN": 0.0
+    },
+    "B2_dense_label_distribution": {
+      "DOĞRU": 500,
+      "YALAN": 0
+    }
+  },
+  "paired_on_system_answered": {
+    "B1": {
+      "baseline_accuracy": 0.6207,
+      "baseline_macro_f1": 0.6037,
+      "mcnemar": {
+        "only_system": 7,
+        "only_baseline": 7,
+        "p_exact": 1.0
+      },
+      "delta_macro_f1": -0.0614,
+      "ci95": [
+        -0.3277,
+        0.2094
+      ]
+    },
+    "B2_dense": {
+      "baseline_accuracy": 0.5862,
+      "baseline_macro_f1": 0.3696,
+      "mcnemar": {
+        "only_system": 3,
+        "only_baseline": 2,
+        "p_exact": 1.0
+      },
+      "delta_macro_f1": 0.1728,
+      "ci95": [
+        -0.0263,
+        0.3392
+      ]
+    },
+    "B0": {
+      "baseline_accuracy": 0.5862,
+      "baseline_macro_f1": 0.3696,
+      "mcnemar": {
+        "only_system": 3,
+        "only_baseline": 2,
+        "p_exact": 1.0
+      },
+      "delta_macro_f1": 0.1728,
+      "ci95": [
+        -0.0263,
+        0.3392
+      ]
+    }
+  },
+  "references": {
+    "v17_sizintili": {
+      "path": "results/facturk_full_v17/predictions.csv",
+      "claims_in_common": 500,
+      "n": 500,
+      "answered": 230,
+      "coverage": 0.46,
+      "accuracy_answered": 0.7087,
+      "macro_f1_answered": 0.7078,
+      "confusion_answered": {
+        "DOĞRU": {
+          "DOĞRU": 88,
+          "YALAN": 42
+        },
+        "YALAN": {
+          "DOĞRU": 25,
+          "YALAN": 75
+        }
+      },
+      "recall_DOĞRU_answered": 0.6769,
+      "abstention_DOĞRU": 0.48,
+      "recall_YALAN_answered": 0.75,
+      "abstention_YALAN": 0.6
+    },
+    "temiz_web_10aralik": {
+      "path": "results/clean_v3_web/test/predictions.csv",
+      "claims_in_common": 400,
+      "n": 400,
+      "answered": 29,
+      "coverage": 0.0725,
+      "accuracy_answered": 0.7586,
+      "macro_f1_answered": 0.6074,
+      "confusion_answered": {
+        "DOĞRU": {
+          "DOĞRU": 20,
+          "YALAN": 1
+        },
+        "YALAN": {
+          "DOĞRU": 6,
+          "YALAN": 2
+        }
+      },
+      "recall_DOĞRU_answered": 0.9524,
+      "abstention_DOĞRU": 0.895,
+      "recall_YALAN_answered": 0.25,
+      "abstention_YALAN": 0.96
+    }
+  }
+}

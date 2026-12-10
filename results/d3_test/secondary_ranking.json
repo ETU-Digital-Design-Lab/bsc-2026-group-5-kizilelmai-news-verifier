@@ -1,0 +1,27 @@
+{
+  "guard_on": {
+    "n_directed": 29,
+    "auroc_top_sig_rerank_vs_correct": 0.40404040404040403,
+    "n_answered": 29,
+    "accuracy": 0.6206896551724138,
+    "balanced_accuracy": 0.5661764705882353,
+    "macro_f1": 0.5423242467718795,
+    "recall_false": 0.25,
+    "recall_true": 0.8823529411764706,
+    "answered_true": 17,
+    "answered_false": 12
+  },
+  "guard_off": {
+    "n_directed": 39,
+    "auroc_top_sig_rerank_vs_correct": 0.4052631578947369,
+    "n_answered": 39,
+    "accuracy": 0.5128205128205128,
+    "balanced_accuracy": 0.5223684210526316,
+    "macro_f1": 0.44075471698113206,
+    "recall_false": 0.15,
+    "recall_true": 0.8947368421052632,
+    "answered_true": 19,
+    "answered_false": 20
+  },
+  "claims_with_accepted_evidence": 71
+}
