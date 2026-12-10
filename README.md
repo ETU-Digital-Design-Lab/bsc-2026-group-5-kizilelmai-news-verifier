@@ -5,10 +5,7 @@
   <p>
     <a href="https://github.com/ETU-Digital-Design-Lab/bsc-2026-group-5-kizilelmai-news-verifier"><img src="https://img.shields.io/badge/GitHub-Repository-blue?logo=github" alt="Repo"></a>
     <img src="https://img.shields.io/badge/Benchmark-FACTurk--500-success" alt="FACTurk">
-    <img src="https://img.shields.io/badge/Version-v17_(Golden_Balanced)-brightgreen" alt="v17">
-    <img src="https://img.shields.io/badge/Overall_Accuracy-%2570.87-success" alt="Overall Accuracy">
-    <img src="https://img.shields.io/badge/Macro_F1-0.7078-blue" alt="Macro F1">
-    <img src="https://img.shields.io/badge/Coverage-%2546.0-orange" alt="Coverage">
+    <img src="https://img.shields.io/badge/Durum-Arastirma_asamasinda-lightgrey" alt="Durum">
     <img src="https://img.shields.io/badge/Python-3.10+-informational" alt="Python">
     <img src="https://img.shields.io/badge/PyTorch-CUDA_Accelerated-red?logo=pytorch" alt="PyTorch">
   </p>
@@ -16,13 +13,26 @@
 
 ---
 
-> **Araştırma durumu (2026-11-11):** Bu README'deki FACTurk-500 sayıları
-> arşivlenmiş tek-korpus, ikili deney sonuçlarıdır; yayınlanabilir istatistiksel
-> üstünlük veya genellenebilirlik kanıtı değildir. Karar politikası artık
-> evidence-only çalışır ve yalnızca held-out geliştirme kümesinde ayarlanabilir.
-> Çok-korpus, nüanslı etiketli değerlendirme tamamlanmadan bu projeden
-> TJEECS düzeyinde performans iddiası çıkarılmamalıdır. Ayrıntı:
-> `docs/reports/2026-11-11_editorial_assessment_remediation.md`.
+> **Araştırma durumu (2026-12-10): v5–v17 sonuçları geçersizdir.**
+> Eski yerel korpus (`local_csv_20260913_v2`), FACTurk-500'ün türetildiği teyit
+> kuruluşlarının 3.399 etiketli kararını içeriyordu. e5 benzerliği ≥ 0,90 olan
+> 42 iddianın hepsinde en yakın kaydın etiketi altın etiketle aynıdır
+> (`results/leakage_audit_v2/`). Bu yüzden v17'nin %70,87 / 0,7078 sonucu
+> sızıntılıdır.
+>
+> Temiz, yalnız haber içeren korpusla (`news_only_20261210_v3`), ön kayıtlı
+> değerlendirmenin sonuçları (400 test iddiası):
+>
+> | Kurulum | Kapsama | Cevaplanan | Doğruluk | Makro-F1 | YALAN recall |
+> |---|:---:|:---:|:---:|:---:|:---:|
+> | Temiz korpus, web yok | %0,0 | 0 | – | – | – |
+> | Temiz korpus + tarihli web kanıtı | %7,25 | 29 | %75,9 | 0,607 | 2/8 |
+> | v17 (sızıntılı, arşiv; aynı 400 iddia) | %46,5 | 186 | %69,9 | 0,698 | 59/77 |
+>
+> Web koşusunda cevaplanan iddia sayısı 30'un altında. Taban çizgilerine
+> karşı hiçbir fark anlamlı değil. Sistem şu an yanlış iddiaları
+> güvenilir biçimde tespit edemiyor. Ayrıntı:
+> `docs/reports/2026-12-10_sizinti_giderme_ve_temiz_degerlendirme.md`.
 
 
 ## 📌 Proje Hakkında ve Amaç
@@ -33,9 +43,9 @@ Sistem, yüzeysel anahtar kelime eşleşmelerinin ötesine geçerek; **vektörel
 
 ### Temel Prensipler ve Değer Önerisi:
 * **Seçici Tahmin ve Güvenilirlik (Selective Prediction):** Sistem her iddiaya körü körüne tahmin yürütmez. Bilinmeyen veya güvenilir birincil kanıtı bulunmayan iddialarda rastgele tahmin (halüsinasyon) üretmek yerine dürüstçe **çekimser kalır (Abstain / RET)**.
-* **Zamansal Uçurumu Aşma (Temporal Gap Bridge):** Statik korpusun (30.487 kayıt, 2021 ve öncesi) kapsayamadığı güncel iddialarda (2022–2026), birincil haber kaynaklarını Google News RSS üzerinden anlık tarayan etik ve dinamik web getirim katmanı devrededir.
-* **Sıfır Veri Sızıntısı (Zero Data Leakage):** Teyit siteleri (`teyit.org`, `malumatfurus.org`, `dogrulukpayi.com`, `evrimagaci.org`) sisteme kesin olarak yasaklanmıştır. Model, insan kararlarını kopyalamaz; ham haber metinlerini BGE-Reranker ve XLM-RoBERTa NLI ile kendi zekasıyla doğrular.
-* **Dondurulmuş Yerel Korpus Güvencesi:** Akademik tekrarlanabilirlik için yerel korpus (30.487 satır) salt-okunur olarak kilitlenmiştir.
+* **Zamansal Uçurumu Aşma (Temporal Gap Bridge):** Statik haber korpusunun (13.048 kayıt, ağırlıkla 2021 ve öncesi) kapsayamadığı güncel iddialarda (2022–2026), birincil haber kaynaklarını Google News RSS üzerinden anlık tarayan etik ve dinamik web getirim katmanı devrededir.
+* **Sızıntı Denetimi:** Teyit kuruluşlarının kararları kanıt olarak kullanılmaz. Yerel korpusta (`src/shared/evidence_filter.py`), web getiriminde (kara liste ve teyit alıntısı filtresi) ve otorite tablosunda dışlanırlar. Web kanıtı yalnız iddia tarihine kadar yayınlanmış, tarihi okunabilen haberlerden gelir. Denetim: `scripts/audit/full_leakage_audit.py`.
+* **Dondurulmuş Yerel Korpus Güvencesi:** Yerel korpus (`news_only_20261210_v3`, 13.048 satır) hash'lidir ve bayt bayt sabittir (`.gitattributes` satır sonu dönüşümünü engeller). Web kanıtı önbelleğe kaydedilir ve değerlendirme ağsız yeniden oynatılabilir.
 
 ---
 
@@ -87,9 +97,27 @@ graph TD
 
 ## 🔬 Değerlendirme Sonuçları ve Benchmark Karşılaştırması
 
-Sistem, bağımsız **FACTurk-500** benchmark veri seti üzerinde test edilmiş olup tüm koşumlar tekrarlanabilir şekilde kayıt altına alınmıştır:
+### Güncel sonuç (2026-12-10, ön kayıtlı)
 
-### FACTurk-500 Koşumları Evrim Tablosu
+Ön kayıt: `docs/preregistration/2026-12-10_temiz_korpus_on_kayit.md`. Korpus: `news_only_20261210_v3`.
+Bölme: 100 geliştirme / 400 test iddiası (`data/evaluation_splits/facturk_binary_500_v1/`).
+K5 eşikleri yalnız geliştirme kümesinde seçildi.
+
+| Kurulum | Kapsama | Cevaplanan | Doğruluk | Makro-F1 | DOĞRU recall | YALAN recall | Artefakt |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|---|
+| Temiz korpus, web yok | %0,0 | 0 / 400 | – | – | – | – | `results/clean_v3_test/` |
+| Temiz korpus + tarihli web | %7,25 | 29 / 400 | %75,9 | 0,607 | 20/21 | 2/8 | `results/clean_v3_web/test/` |
+| B1: yalnız iddia metni (K-6), tam | %100 | 400 | %56,3 | 0,562 | 117/200 | 108/200 | `results/facturk_baseline_k6/` |
+
+Sistemin cevapladığı 29 iddiada eşleştirilmiş karşılaştırma: sistem − B1 için ΔF1 = +0,09
+[−0,23, +0,41], McNemar p = 0,18. Sistem − çoğunluk sınıfı için ΔF1 = +0,19 [−0,02, +0,37].
+Hiçbir fark anlamlı değil. Ayrıntı: `docs/reports/2026-12-10_sizinti_giderme_ve_temiz_degerlendirme.md`.
+
+### Arşiv: FACTurk-500 koşumları v5–v17 (sızıntılı korpus, geçersiz)
+
+Aşağıdaki koşular `local_csv_20260913_v2` (veya öncesi) korpusuyla yapıldı. Bu korpus teyit
+kuruluşlarının etiketli kararlarını içerdiği için sayılar performans kanıtı değildir.
+Yalnız tarihsel kayıt olarak tutulur.
 
 | Koşum | Açıklama | Cevaplanan İddia (Kapsama) | Çekimser (RET) | Doğru / Cevaplanan | Cevaplanan Doğruluk | Macro-F1 | Bootstrap %95 GA | Durum |
 |:---:|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -103,12 +131,12 @@ Sistem, bağımsız **FACTurk-500** benchmark veri seti üzerinde test edilmiş 
 | **v14** | Aday Sınırı 40 + Karar Modeli | 285 / 500 (%57.0) | 215 (%43.0) | 177 / 285 | %62.11 | 0.6197 | [0.5625, 0.6750] | Analiz Edildi |
 | **v15** | Kesin Filtreli Yüksek Doğruluk Koşumu | 168 / 500 (%33.6) | 332 (%66.4) | 126 / 168 | **%75.00** | **0.7487** | [0.6818, 0.8132] | Maksimum Doğruluk |
 | **v16** | Esnek Web Fallback Koşumu | 217 / 500 (%43.4) | 283 (%56.6) | 157 / 217 | **%72.35** | **0.7235** | [0.6620, 0.7793] | Yüksek Denge |
-| **v17** | **Gelişmiş Varlık ve Framing Temizlemeli Sistem** | **230 / 500 (%46.0)** | **270 (%54.0)** | **163 / 230** | **%70.87** | **0.7078** | **[0.6490, 0.7668]** | 🏆 **Resmi Altın Oran (Final)** |
+| **v17** | **Gelişmiş Varlık ve Framing Temizlemeli Sistem** | **230 / 500 (%46.0)** | **270 (%54.0)** | **163 / 230** | **%70.87** | **0.7078** | **[0.6490, 0.7668]** | Arşiv (sızıntılı) |
 
-> **Önemli Bulgular ve Çıkarımlar:**
-> 1. **Seçici Tahmin Başarısı:** v17 koşumu, 500 iddiadan 230'una cevap vererek **%70.87 doğruluk** ve **%70.78 Macro-F1** ile projenin en dengeli üretim konfigürasyonunu oluşturmuştur.
-> 2. **Sınıf Dengesi:** DOĞRU Precision %77.88, YALAN Recall %75.00 olarak gerçekleşmiş; model tek taraflı doğrulamaya veya yalanlamaya kaymadan dengeli çalışmıştır.
-> 3. **Tam Tekrarlanabilirlik:** Tüm değerlendirme artefaktları `results/facturk_full_v17/` dizininde hash doğrulamalı olarak yer almaktadır.
+> **Not:** v17'nin 230 cevabının 79'u teyit kayıtlarına (doğruluk %80), 133'ü eski web katmanına
+> (doğruluk %66) dayanıyordu. Eski web katmanı teyit tarihinden 30 gün sonrasına kadar ve tarihsiz
+> haberleri de alıyordu, yani teyit sonrası haberleri görebiliyordu. Etiket kopyalayan B2 taban
+> çizgisi, benzerliğin yüksek olduğu iddialarda v17'yi geçiyordu (`results/d1b_v1/`).
 
 ---
 
@@ -130,16 +158,17 @@ Projeye dahil olan araştırmacı ve geliştiricilerin aradıkları dosyalara ko
 │
 ├── results/                  # 📊 Deney ve Değerlendirme Artefaktları
 │   ├── README.md             # Tüm benchmark koşumlarının özet haritası
-│   ├── facturk_full_v8/      # 🏆 Resmi Nihai Sistem Benchmark Çıktıları
-│   ├── facturk_full_v6/      # K-4 Düzeltme Doğrulama Koşumu
-│   ├── facturk_full_v5/      # Eski Temel (Baseline) Koşumu
+│   ├── clean_v3_test/        # Güncel: temiz korpus, web yok (ön kayıtlı)
+│   ├── clean_v3_web/         # Güncel: temiz korpus + tarihli web, web önbelleği
+│   ├── leakage_audit_v2/     # Tüm korpus sızıntı denetimi
+│   ├── facturk_full_v5..v17/ # Arşiv: sızıntılı korpusla koşular (geçersiz)
 │   ├── facturk_ablation_v1/  # İzolasyon ve Ablasyon Deneyleri
 │   ├── k4_fix_v1/            # K-4 NLI Matematiksel Doğrulama Raporu (Gate 1 & 2)
 │   ├── selective_v1/         # Hata Taksonomisi ve Seçici Tahmin Analizi
 │   └── latency_v1/           # GPU/CPU Donanım Seviyesi Gecikme Ölçümleri
 │
 ├── data/                     # 💾 Veri Setleri ve Korpus
-│   ├── corpus_snapshots/     # Dondurulmuş haber korpusu (30.487 kayıt)
+│   ├── corpus_snapshots/     # news_only_20261210_v3 (13.048 haber kaydı, güncel); v1/v2 arşiv
 │   ├── external_benchmark/   # Bağımsız FACTurk-500 test seti
 │   └── deprecated/           # Geri çekilen eski sentetik test setleri
 │
