@@ -1,0 +1,4 @@
+{
+  "note": "D3 development protocol section 2: all K5 thresholds off so every claim with evidence gets a direction; variants are computed offline from the logged signals.",
+  "policy": {"min_evidence_strength": 0.0, "min_nli_probability": 0.0, "min_nli_margin": 0.0, "max_risk": 1.0, "top_k": 3, "min_top_rerank": 0.0}
+}
