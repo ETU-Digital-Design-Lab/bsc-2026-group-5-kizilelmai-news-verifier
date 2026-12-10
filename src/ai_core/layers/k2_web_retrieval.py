@@ -138,6 +138,7 @@ class TemporalWebRetriever:
         allow_undated: Optional[bool] = None,
         cache_path: Optional[str] = None,
         cache_mode: Optional[str] = None,
+        multi_query: Optional[bool] = None,
     ):
         """
         max_days_after_claim: newest evidence date allowed, relative to the claim
@@ -152,7 +153,12 @@ class TemporalWebRetriever:
             (read hits, fetch and append misses), "replay" (never touch the
             network; a miss returns no evidence). Env KIZILELMAI_WEB_CACHE and
             KIZILELMAI_WEB_CACHE_MODE.
+        multi_query: search several queries per claim (claim core, named
+            entities and numbers, short head) and merge the hits. Default off
+            (env KIZILELMAI_WEB_MULTI_QUERY=1).
         """
+        self.multi_query = (os.environ.get("KIZILELMAI_WEB_MULTI_QUERY", "0") == "1"
+                            if multi_query is None else multi_query)
         self.max_days_after_claim = int(os.environ.get("KIZILELMAI_WEB_MAX_DAYS_AFTER", "0")
                                         if max_days_after_claim is None else max_days_after_claim)
         self.allow_undated = (os.environ.get("KIZILELMAI_WEB_ALLOW_UNDATED", "0") == "1"
@@ -212,6 +218,37 @@ class TemporalWebRetriever:
         if len(words) <= 4:
             return clean_q
         return " ".join(words[:4])
+
+    def build_queries(self, claim_text: str) -> List[str]:
+        """Queries for multi-query search, most specific first, duplicates removed.
+
+        1. the cleaned claim core (allegation framing removed);
+        2. named entities and numbers of the core (capitalised words after the
+           first, tokens with digits), which finds coverage worded differently;
+        3. the short head of query 1.
+        """
+        from src.shared.attribution import claim_core
+
+        core = claim_core(claim_text)
+        first = self.extract_clean_query(core) or self.extract_clean_query(claim_text)
+        entities: List[str] = []
+        for position, token in enumerate(core.split()):
+            # Turkish marks proper-noun suffixes with an apostrophe ("İngiltere'de").
+            has_apostrophe = bool(re.search(r"\w['’]\w", token))
+            word = re.sub(r"[^\w]", "", re.split(r"['’]", token)[0], flags=re.UNICODE)
+            if not word:
+                continue
+            is_entity = (has_apostrophe or (word.isupper() and len(word) >= 2)
+                         or (position > 0 and word[:1].isupper()) or any(ch.isdigit() for ch in word))
+            if is_entity and word.lower() not in TURKISH_STOPWORDS and word not in entities:
+                entities.append(word)
+        second = " ".join(entities[:5]) if len(entities) >= 2 else ""
+        third = " ".join(first.split()[:4])
+        queries: List[str] = []
+        for query in (first, second, third):
+            if query and query not in queries:
+                queries.append(query)
+        return queries
 
     def is_blacklisted(self, url: str) -> bool:
         """URL teyit sitesi veya yasaklı domain içeriyor mu?"""
@@ -463,6 +500,8 @@ class TemporalWebRetriever:
         config = {"claim": claim_text, "date": claim_date or "", "max_days_after": self.max_days_after_claim,
                   "allow_undated": self.allow_undated, "max_results": self.max_search_results,
                   "max_chunks": self.max_chunks_per_doc}
+        if self.multi_query:  # only added when on, so single-query cache keys stay valid
+            config["multi_query"] = True
         return hashlib.sha256(json.dumps(config, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
 
     def _record(self, key: str, claim_text: str, claim_date: Optional[str], evidence: List[Dict[str, Any]]) -> None:
@@ -476,13 +515,29 @@ class TemporalWebRetriever:
                                          "evidence": evidence}, ensure_ascii=False) + "\n")
             self.cache_stats["recorded"] += 1
 
+    def _multi_query_hits(self, claim_text: str, claim_date: Optional[str]) -> List[Dict[str, Any]]:
+        """Round-robin merge of the hits of every query; the date filter applies per query."""
+        per_query = [self.search_news(q, claim_date=claim_date) for q in self.build_queries(claim_text)]
+        merged: List[Dict[str, Any]] = []
+        seen = set()
+        limit = self.max_search_results + 3
+        for rank in range(max((len(h) for h in per_query), default=0)):
+            for hits in per_query:
+                if rank < len(hits) and hits[rank]["url"] not in seen:
+                    seen.add(hits[rank]["url"])
+                    merged.append(hits[rank])
+        return merged[:limit]
+
     def _search_evidence_live(self, claim_text: str, claim_date: Optional[str]) -> List[Dict[str, Any]]:
         query = self.extract_clean_query(claim_text)
         fallback_query = self.extract_fallback_query(claim_text)
         if not query:
             return []
 
-        search_hits = self.search_news(query, claim_date=claim_date, fallback_query=fallback_query)
+        if self.multi_query:
+            search_hits = self._multi_query_hits(claim_text, claim_date)
+        else:
+            search_hits = self.search_news(query, claim_date=claim_date, fallback_query=fallback_query)
         if not search_hits:
             return []
 

@@ -86,6 +86,10 @@ def main():
                    help="record: fetch misses and append them; replay: never touch the network")
     p.add_argument("--web-max-days-after", type=int, default=0,
                    help="Newest web evidence allowed, in days after the FACTurk (fact-check) date. Default 0.")
+    p.add_argument("--web-multi-query", action="store_true",
+                   help="Search several queries per claim (claim core, entities, short head) and merge hits")
+    p.add_argument("--dev-policy", type=Path,
+                   help="Development runs only: K5 policy JSON ({'policy': {...}}) used while exporting features")
     p.add_argument("--allow-missing-k6", action="store_true",
                    help="Run without the K-6 checkpoint. K-6 is advisory only and does not change verdicts; "
                         "the manifest records that it was absent.")
@@ -96,6 +100,8 @@ def main():
         raise ValueError("--enable-web-retrieval needs --web-cache so the web evidence can be replayed.")
     if bool(args.decision_policy) == bool(args.development_feature_export):
         raise ValueError("Provide --decision-policy for a test run, or --development-feature-export for the development-only feature run.")
+    if args.dev_policy and not args.development_feature_export:
+        raise ValueError("--dev-policy is only allowed with --development-feature-export.")
     if args.overwrite and args.output_dir.exists():
         for item in args.output_dir.iterdir():
             if item.is_file() or item.is_symlink():
@@ -110,7 +116,8 @@ def main():
     corpus_path = args.corpus_dir / "corpus.csv"
     inputs = [args.claims, corpus_path, args.corpus_dir / "snapshot_report.json", args.models,
               ROOT / "data/processed/knowledge_base.json"] + ([args.decision_policy] if args.decision_policy else []) \
-             + ([args.web_cache] if args.web_cache and args.web_cache_mode == "replay" else [])
+             + ([args.web_cache] if args.web_cache and args.web_cache_mode == "replay" else []) \
+             + ([args.dev_policy] if args.dev_policy else [])
     record = manifest(__file__, inputs, {"seed": args.seed, "bootstrap_resamples": args.bootstrap_resamples,
                       "task": "FACTurk external claim-only full engine with fixed local corpus",
                       "retrieval_backend": "in_memory_cosine_and_BM25", "cache": "bypassed; engine entry point",
@@ -161,6 +168,7 @@ def main():
             os.environ["KIZILELMAI_WEB_CACHE_MODE"] = args.web_cache_mode
             os.environ["KIZILELMAI_WEB_MAX_DAYS_AFTER"] = str(args.web_max_days_after)
             os.environ["KIZILELMAI_WEB_ALLOW_UNDATED"] = "0"
+            os.environ["KIZILELMAI_WEB_MULTI_QUERY"] = "1" if args.web_multi_query else "0"
         os.environ["HF_HUB_OFFLINE"] = "1"
         os.environ["TRANSFORMERS_OFFLINE"] = "1"
         sys.path.insert(0, str(ROOT / ".runtime" / "python"))
@@ -183,8 +191,8 @@ def main():
             start = time.perf_counter()
             engine_paths = {**{role: item["path"] for role, item in models.items()},
                             "classifier": str(args.checkpoint.resolve())}
-            if args.decision_policy:
-                engine_paths["decision_policy"] = str(args.decision_policy.resolve())
+            if args.decision_policy or args.dev_policy:
+                engine_paths["decision_policy"] = str((args.decision_policy or args.dev_policy).resolve())
             engine = KizilelmaEngine(corpus_path=corpus_path, model_paths=engine_paths,
                                      enable_web_retrieval=args.enable_web_retrieval)
             record["engine_initialization_ms"] = (time.perf_counter() - start) * 1000
@@ -198,8 +206,10 @@ def main():
             if args.enable_web_retrieval:
                 record["config"]["web"] = {"cache": args.web_cache.as_posix(), "cache_mode": args.web_cache_mode,
                                            "max_days_after_claim_date": args.web_max_days_after,
-                                           "allow_undated": False}
-            record["config"]["decision_policy"] = policy_document or {"mode": "development_feature_export"}
+                                           "allow_undated": False, "multi_query": args.web_multi_query}
+            record["config"]["decision_policy"] = policy_document or {
+                "mode": "development_feature_export",
+                "dev_policy": json.loads(args.dev_policy.read_text(encoding="utf-8")) if args.dev_policy else None}
             record["status"] = "RUNNING"
             write_json(out / "run_manifest.json", record)
             # Semantic overlap scan uses the very embeddings/index used for inference.

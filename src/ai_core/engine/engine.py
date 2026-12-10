@@ -489,7 +489,41 @@ class KizilelmaEngine(TextAnalysisMixin, KnowledgeStoreMixin, ResponseGeneratorM
         return {"status": status, "msg": msg, "desc": desc,
                 "conf": decision["confidence"], "risk": decision["risk"],
                 "cat": category, "decision_reason": decision["reason"],
-                "evidence_scores": decision["evidence"], "nli_margin": decision["nli_margin"]}
+                "evidence_scores": decision["evidence"], "nli_margin": decision["nli_margin"],
+                "evidence_signals": [{k: v for k, v in row.items() if k not in {"text", "claim"}}
+                                     for row in evidence_signals]}
+
+    def _evidence_signals(self, raw_query, clean_query, sources):
+        """Per-passage decision inputs.
+
+        NLI is computed for two hypotheses: the normalised claim (historical
+        behaviour) and the claim core without social-media / allegation framing.
+        The policy's ``strip_claim_framing`` picks which one the decision uses;
+        both are logged so development runs can compare them without a rerun.
+        ``attribution_only`` is always computed and only used when the policy's
+        ``attribution_guard`` is on.
+        """
+        from src.ai_core.layers.k4_nli import run_nli_batch
+        from src.shared.attribution import claim_core, is_attribution_only
+
+        core_query = self.temizle_ve_normallestir(claim_core(raw_query))
+        texts = [candidate['text'] for candidate in sources]
+        rows = run_nli_batch([(q, t) for q in (clean_query, core_query) for t in texts], self.nli_model)
+        raw_rows, core_rows = rows[:len(texts)], rows[len(texts):]
+        use_core = bool((getattr(self, "decision_policy", None) or {}).get("strip_claim_framing"))
+        signals = []
+        for candidate, raw_probs, core_probs in zip(sources, raw_rows, core_rows):
+            raw_probs = [float(v) for v in raw_probs]
+            core_probs = [float(v) for v in core_probs]
+            signals.append({
+                "nli_probs": core_probs if use_core else raw_probs,
+                "nli_probs_raw": raw_probs, "nli_probs_core": core_probs,
+                "sim": float(candidate["sim"]), "sig_rerank": float(candidate.get("sig_rerank", 0.0)),
+                "authority": float(candidate.get("authority", 0.60)), "source_id": candidate["id"],
+                "attribution_only": is_attribution_only(candidate['text'], raw_query),
+                "text": candidate['text'], "claim": raw_query,
+            })
+        return signals
 
     def ask(self, raw_query, *, claim_date=None, include_trace=False, independent=False):
         if independent and not self.frozen_corpus_path:
@@ -793,16 +827,8 @@ class KizilelmaEngine(TextAnalysisMixin, KnowledgeStoreMixin, ResponseGeneratorM
 
         # Aggregate NLI across the top evidence set. This intentionally happens
         # even for a near-duplicate retrieval: retrieval relevance is not proof.
-        from src.ai_core.layers.k4_nli import run_nli_batch
-        nli_rows = run_nli_batch(
-            [(clean_query, candidate['text']) for candidate in top_sources], self.nli_model
-        )
-        evidence_signals = [{
-            "nli_probs": candidate_probs, "sim": candidate["sim"],
-            "sig_rerank": candidate.get("sig_rerank", 0.0),
-            "authority": candidate.get("authority", 0.60), "source_id": candidate["id"],
-        } for candidate, candidate_probs in zip(top_sources, nli_rows)]
-        probs = np.array(nli_rows[0], dtype=np.float32)
+        evidence_signals = self._evidence_signals(raw_query, clean_query, top_sources)
+        probs = np.array(evidence_signals[0]["nli_probs"], dtype=np.float32)
         if trace is not None:
             trace["nli_probs"] = [float(p) for p in probs]
 
@@ -850,7 +876,8 @@ class KizilelmaEngine(TextAnalysisMixin, KnowledgeStoreMixin, ResponseGeneratorM
                         raw_query, best_cand, probs,
                         best_cand['sim'], best_cand.get('sig_rerank', 0.0),
                         k6_prediction=classifier_prediction,
-                        k9_consensus=web_consensus
+                        k9_consensus=web_consensus,
+                        evidence_signals=self._evidence_signals(raw_query, clean_query, web_candidates[:3]),
                     )
                     res['consensus'] = web_consensus
         
