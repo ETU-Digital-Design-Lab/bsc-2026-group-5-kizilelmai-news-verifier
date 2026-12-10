@@ -77,6 +77,8 @@ def main():
     p.add_argument("--status", type=str, default="COMPLETED_WITH_PROVENANCE_LIMITATIONS", help="Final status to set in run manifest if completed")
     p.add_argument("--publication-eligible", action="store_true", help="Mark publication_eligible as True in manifest")
     p.add_argument("--enable-web-retrieval", action="store_true", help="Enable K-2 temporal web retrieval fallback for uncovered claims")
+    p.add_argument("--allow-missing-k6", action="store_true",
+                   help="D2: K-6 checkpoint yoksa yine de kos. K-6 v17'de hicbir hukmu degistirmedi (k6_influence_audit_v1).")
     args = p.parse_args()
     if args.overwrite and args.output_dir.exists():
         for item in args.output_dir.iterdir():
@@ -122,7 +124,11 @@ def main():
         record["models"] = models
         checkpoint_files = {f.relative_to(args.checkpoint).as_posix(): sha256(f) for f in args.checkpoint.rglob("*") if f.is_file()}
         if not checkpoint_files or "model.safetensors" not in checkpoint_files:
-            raise ValueError("K-6 checkpoint is required for this full-system runtime.")
+            if not args.allow_missing_k6:
+                raise ValueError("K-6 checkpoint is required for this full-system runtime.")
+            record.setdefault("deviations", []).append(
+                "K-6 checkpoint missing; run without K-6. In v17 K-6 changed no verdict (results/k6_influence_audit_v1).")
+            checkpoint_files = None
         record["classifier_checkpoint_sha256"] = checkpoint_files
         os.environ["HF_HUB_OFFLINE"] = "1"
         os.environ["TRANSFORMERS_OFFLINE"] = "1"
@@ -148,7 +154,10 @@ def main():
                                                                         "classifier": str(args.checkpoint.resolve())},
                                      enable_web_retrieval=args.enable_web_retrieval)
             record["engine_initialization_ms"] = (time.perf_counter() - start) * 1000
-            if engine.classifier_model is None or engine.classifier_tokenizer is None:
+            record["d2_ablation_env"] = {k: os.environ.get(k, "") for k in (
+                "KIZILELMAI_NO_LABEL_GATE", "KIZILELMAI_NO_NLI_BYPASS", "KIZILELMAI_WEB_REPLAY")}
+            record["decision_classifier_loaded"] = bool(getattr(engine.decision_classifier, "is_loaded", False))
+            if (engine.classifier_model is None or engine.classifier_tokenizer is None) and not args.allow_missing_k6:
                 raise ValueError("K-6 failed to load; refuse to call a reduced runtime full system.")
             record["hardware"] = hardware(torch)
             record["config"]["candidate_limit"] = 20 if torch.cuda.is_available() else 5
@@ -203,7 +212,12 @@ def main():
                     if row["benchmark_id"] in done_ids:
                         continue
                     claim_date = row.get("date_published") or row.get("claim_date") or row.get("date") or None
-                    response = engine.ask(row["claim"], claim_date=claim_date, include_trace=True, independent=True)
+                    from src.ai_core.engine.engine import current_claim_id
+                    _cid_token = current_claim_id.set(row["benchmark_id"])
+                    try:
+                        response = engine.ask(row["claim"], claim_date=claim_date, include_trace=True, independent=True)
+                    finally:
+                        current_claim_id.reset(_cid_token)
                     trace = response["trace"]
                     if response.get("classifier", {}).get("error"):
                         raise ValueError("K-6 inference failed; incomplete runtime.")

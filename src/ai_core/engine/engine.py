@@ -36,6 +36,14 @@ if hasattr(sys.stdout, "reconfigure"):
 
 _evaluation_trace = ContextVar("evaluation_trace", default=None)
 
+# D2 ablasyonu. On kayit: docs/preregistration/2026-12-10_D2_etiket_kapisi_ablasyonu_on_kayit.md
+# Varsayilan degerlerle davranis v17 ile birebir aynidir.
+NO_LABEL_GATE = os.environ.get("KIZILELMAI_NO_LABEL_GATE", "0") == "1"
+NO_NLI_BYPASS = os.environ.get("KIZILELMAI_NO_NLI_BYPASS", "0") == "1"
+WEB_REPLAY_ARCHIVE = os.environ.get("KIZILELMAI_WEB_REPLAY", "")
+current_claim_id = ContextVar("current_claim_id", default=None)
+_web_replay_index = None
+
 from .text_heuristics import (
     TextAnalysisMixin, turkish_lower, to_ascii_tr, split_numbers_letters
 )
@@ -452,7 +460,8 @@ class KizilelmaEngine(TextAnalysisMixin, KnowledgeStoreMixin, ResponseGeneratorM
         desc = res.get("desc", "")
 
         # 1. K-9 Konsensüs Analizi
-        if k9_consensus and isinstance(k9_consensus, dict):
+        # D2: korpus etiketi cogunluguna bakan K-9 blogu ablasyonda kapali.
+        if k9_consensus and isinstance(k9_consensus, dict) and not NO_LABEL_GATE:
             has_conflict = k9_consensus.get("has_conflict", False)
             majority_label = k9_consensus.get("label")
             total_sources = k9_consensus.get("total_sources", 1)
@@ -547,7 +556,8 @@ class KizilelmaEngine(TextAnalysisMixin, KnowledgeStoreMixin, ResponseGeneratorM
             }
 
         # --- LABEL 1: DOĞRU HABERLER ---
-        if db_label == 1:
+        # D2: ablasyonda saklı etiket okunmaz; her kayıt çıkarım dalından geçer.
+        if NO_LABEL_GATE or db_label == 1:
             # A. Olumsuzluk farkı kontrolü
             user_neg = self.detect_negation(user_query)
             source_relevant_text = self.get_relevant_sentences(user_query, db_text, top_n=1)
@@ -943,7 +953,7 @@ class KizilelmaEngine(TextAnalysisMixin, KnowledgeStoreMixin, ResponseGeneratorM
         # Fark yoksa, semantik uyuşma çok yüksekse ve kaynak yalanlama içermiyorsa NLI bypass et
         cand_text_lower = best_cand['text'].lower()
         has_debunk_kw = any(w in cand_text_lower for w in ["yalan", "iddia", "asılsız", "sahte", "montaj", "şüphe", "iddiası"])
-        if diff_user is None and diff_source is None and best_cand['sim'] >= 0.88 and not has_debunk_kw and best_cand.get('label') == 1:
+        if diff_user is None and diff_source is None and best_cand['sim'] >= 0.88 and not has_debunk_kw and (NO_LABEL_GATE or best_cand.get('label') == 1) and not NO_NLI_BYPASS:
             print("⚡ NLP Mantıksal Bypass: Eşleşmede fark tespit edilmedi, NLI modeli atlandı (Bypass).")
             probs = np.array([1.0, 0.0, 0.0], dtype=np.float32)  # Kanonik: [entailment=1, neutral=0, contradiction=0]
             if trace is not None:
@@ -1049,17 +1059,52 @@ class KizilelmaEngine(TextAnalysisMixin, KnowledgeStoreMixin, ResponseGeneratorM
             prediction["error"] = type(e).__name__
             return prediction
 
+    def _replay_web_evidence(self):
+        """D2: v17 web kanit arsivinden cevrimdisi tekrar oynatma.
+
+        v17'de secilen web parcasi tam metniyle arsivlidir. Ayni aday sozlugu
+        uretilir; benzerlik ve yeniden siralama puanlari _try_web_retrieval
+        icinde ayni modellerle yeniden hesaplanir. Arsivde olmayan iddia icin
+        bos liste doner (v17'de webden kanit secilmedigi durum).
+        """
+        global _web_replay_index
+        if _web_replay_index is None:
+            with open(WEB_REPLAY_ARCHIVE, encoding="utf-8") as f:
+                _web_replay_index = {r["claim_id"]: r for r in json.load(f)}
+        cid = current_claim_id.get()
+        trace = _evaluation_trace.get()
+        if trace is not None:
+            trace.setdefault("web_replay_requests", 0)
+            trace["web_replay_requests"] += 1
+        rec = _web_replay_index.get(cid)
+        if trace is not None:
+            trace["web_replay_hit"] = rec is not None
+        if rec is None:
+            return []
+        from src.ai_core.layers.k2_web_retrieval import TemporalWebRetriever
+        authority = TemporalWebRetriever.get_domain_authority(None, rec["source_url"])
+        return [{
+            "id": rec["evidence_id"] + "_0", "text": rec["raw_text"], "label": 1,
+            "sim": 0.85, "rerank_score": 1.5, "sig_rerank": 0.82, "authority": authority,
+            "source_url": rec["source_url"], "publisher": rec["publisher"],
+            "published_at": rec["published_at"], "evidence_id": rec["evidence_id"],
+            "label_provenance": "temporal_web_retrieval_replay",
+            "ingested_at": rec["retrieval_timestamp"],
+        }]
+
     def _try_web_retrieval(self, query: str, claim_date: Optional[str] = None):
         """
         K-2 Web Fallback: Yerel korpus yetersiz kaldığında veya güncel iddialarda
         tarih kısıtlı birincil haber/resmi kaynak araması yapar ve kanıt adayları üretir.
         """
         try:
-            if getattr(self, "_web_retriever", None) is None:
-                from src.ai_core.layers.k2_web_retrieval import TemporalWebRetriever
-                self._web_retriever = TemporalWebRetriever()
-
-            web_evidence = self._web_retriever.search_evidence(query, claim_date=claim_date)
+            if WEB_REPLAY_ARCHIVE:
+                web_evidence = self._replay_web_evidence()
+            else:
+                if getattr(self, "_web_retriever", None) is None:
+                    from src.ai_core.layers.k2_web_retrieval import TemporalWebRetriever
+                    self._web_retriever = TemporalWebRetriever()
+                web_evidence = self._web_retriever.search_evidence(query, claim_date=claim_date)
             if not web_evidence:
                 return []
 
