@@ -466,7 +466,7 @@ class KizilelmaEngine(TextAnalysisMixin, KnowledgeStoreMixin, ResponseGeneratorM
         from src.ai_core.layers.k5_decision import make_evidence_decision
 
         evidence_signals = evidence_signals or [{
-            "nli_probs": nli_probs, "sim": sim_score,
+            "nli_probs": [float(v) for v in nli_probs], "sim": sim_score,
             "sig_rerank": sig_rerank, "authority": db_record.get("authority", 0.60),
         }]
         decision = make_evidence_decision(

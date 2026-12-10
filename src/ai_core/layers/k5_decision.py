@@ -68,7 +68,8 @@ def aggregate_evidence(
 
     entailment = contradiction = neutral = strength = 0.0
     for row, weight in zip(rows, weights):
-        probs = row.get("nli_probs") or []
+        probs = row.get("nli_probs")
+        probs = [] if probs is None else [float(v) for v in probs]  # numpy arrays have no truth value
         entailment += weight * _clip(probs[IDX_ENTAILMENT] if len(probs) > IDX_ENTAILMENT else 0.0)
         neutral += weight * _clip(probs[IDX_NEUTRAL] if len(probs) > IDX_NEUTRAL else 1.0)
         contradiction += weight * _clip(probs[IDX_CONTRADICTION] if len(probs) > IDX_CONTRADICTION else 0.0)

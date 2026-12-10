@@ -132,3 +132,11 @@ def test_cache_record_then_replay(tmp_path):
 def test_cache_mode_requires_path():
     with pytest.raises(ValueError):
         TemporalWebRetriever(cache_mode="replay")
+
+
+def test_k5_accepts_numpy_nli_probs():
+    import numpy as np
+    from src.ai_core.layers.k5_decision import make_evidence_decision
+    probs = np.array([0.9, 0.05, 0.05], dtype=np.float32)
+    decision = make_evidence_decision([{"nli_probs": probs, "sim": 0.9, "sig_rerank": 0.9, "authority": 0.9}])
+    assert decision["status"] in {"ONAY", "RED", "RET"}
