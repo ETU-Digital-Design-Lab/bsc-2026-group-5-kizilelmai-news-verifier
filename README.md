@@ -97,7 +97,24 @@ graph TD
 
 ## 🔬 Değerlendirme Sonuçları ve Benchmark Karşılaştırması
 
-### Güncel sonuç (2026-12-10, ön kayıtlı)
+### Güncel sonuç: D3 (2026-12-10, ön kayıtlı, donmuş 500 iddia)
+
+Çekimserlik kuralı, aktarım koruması ve sorgu varyantları, test kümesiyle iddia kümesi ve
+sözcük düzeyinde ayrık 1.000 iddialık FACTurk geliştirme kümesinde seçildi
+(`data/external_benchmark/facturk_dev_1000.csv`). Seçim protokolü ve test ön kaydı:
+`docs/preregistration/2026-12-10_D3_gelistirme_protokolu.md`,
+`docs/preregistration/2026-12-10_D3_test_on_kayit.md`. Test bir kez koşuldu.
+
+| Kurulum | Kapsama | Cevaplanan | Doğruluk | Dengeli doğruluk [%95 GA] | Makro-F1 | YALAN recall | Artefakt |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|---|
+| D3: temiz korpus + tarihli web + aktarım koruması | %5,8 | 29 / 500 | %62,1 | 0,566 [0,424; 0,714] | 0,542 | 3/12 | `results/d3_test/` |
+
+Ön kayıtlı yorum: **sonuçsuz** (cevaplanan iddia sayısı 30'un altında) ve şanstan ayırt
+edilemez. Temiz korpusta yeniden sıralayıcı puanı doğruluğu öngörmüyor: AUROC geliştirmede
+0,43, testte 0,40. v17'deki öngörü gücü sızıntılı kayıtlardan geliyordu. Ayrıntı:
+`docs/reports/2026-12-10_D3_ve_ekip_notlari_raporu.md`.
+
+### Önceki temiz sonuç (2026-12-10, ön kayıtlı)
 
 Ön kayıt: `docs/preregistration/2026-12-10_temiz_korpus_on_kayit.md`. Korpus: `news_only_20261210_v3`.
 Bölme: 100 geliştirme / 400 test iddiası (`data/evaluation_splits/facturk_binary_500_v1/`).
@@ -158,8 +175,10 @@ Projeye dahil olan araştırmacı ve geliştiricilerin aradıkları dosyalara ko
 │
 ├── results/                  # 📊 Deney ve Değerlendirme Artefaktları
 │   ├── README.md             # Tüm benchmark koşumlarının özet haritası
-│   ├── clean_v3_test/        # Güncel: temiz korpus, web yok (ön kayıtlı)
-│   ├── clean_v3_web/         # Güncel: temiz korpus + tarihli web, web önbelleği
+│   ├── d3_dev/               # D3 geliştirme koşuları, seçim eğrileri, eşdeğerlik kontrolü
+│   ├── d3_test/              # Güncel: D3 tek test koşusu (donmuş 500), web önbelleği
+│   ├── clean_v3_test/        # Temiz korpus, web yok (ön kayıtlı)
+│   ├── clean_v3_web/         # Temiz korpus + tarihli web, web önbelleği
 │   ├── leakage_audit_v2/     # Tüm korpus sızıntı denetimi
 │   ├── facturk_full_v5..v17/ # Arşiv: sızıntılı korpusla koşular (geçersiz)
 │   ├── facturk_ablation_v1/  # İzolasyon ve Ablasyon Deneyleri
