@@ -1,0 +1,28 @@
+{
+  "selection_split": "held_out_development",
+  "selection_file": "results/d3_dev/selection/d3_selection.json",
+  "web_multi_query": false,
+  "development_point": {
+    "tau": 0.27125170826911926,
+    "coverage": 0.068,
+    "n_answered": 68,
+    "accuracy": 0.6176470588235294,
+    "balanced_accuracy": 0.6077922077922078,
+    "macro_f1": 0.5632411067193677,
+    "recall_false": 0.2727272727272727,
+    "recall_true": 0.9428571428571428,
+    "answered_true": 35,
+    "answered_false": 33
+  },
+  "policy": {
+    "min_evidence_strength": 0.0,
+    "min_nli_probability": 0.0,
+    "min_nli_margin": 0.0,
+    "max_risk": 1.0,
+    "top_k": 3,
+    "min_top_rerank": 0.27125170826911926,
+    "require_non_neutral_argmax": true,
+    "strip_claim_framing": false,
+    "attribution_guard": true
+  }
+}

@@ -6,8 +6,9 @@ Web search is network-bound (about 5 s per claim) while the engine is GPU-bound
 running the engine in ``--web-cache-mode replay``, keeps both busy and makes
 the engine run exactly reproducible from the committed cache.
 
-The cache keys are those the engine uses: the raw claim text and the claim's
-``date_published``, with the same retriever settings.
+The cache keys are those the engine uses: the claim text after the engine's
+``split_numbers_letters`` normalisation (the engine searches with that text)
+and the claim's ``date_published``, with the same retriever settings.
 """
 
 from __future__ import annotations
@@ -23,6 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
+from src.ai_core.engine.text_heuristics import split_numbers_letters  # noqa: E402
 from src.ai_core.layers.k2_web_retrieval import TemporalWebRetriever  # noqa: E402
 
 
@@ -37,6 +39,8 @@ def main() -> int:
 
     with args.claims.open(encoding="utf-8-sig", newline="") as handle:
         rows = list(csv.DictReader(handle))
+    for row in rows:
+        row["claim"] = split_numbers_letters(row["claim"])  # what the engine passes to K2
     retriever = TemporalWebRetriever(max_days_after_claim=args.max_days_after, allow_undated=False,
                                      cache_path=str(args.cache), cache_mode="record",
                                      multi_query=args.multi_query)

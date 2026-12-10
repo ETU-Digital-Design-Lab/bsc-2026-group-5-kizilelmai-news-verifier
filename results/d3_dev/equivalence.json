@@ -1,0 +1,16 @@
+{
+  "policy": "results\\d3_dev\\selection\\policy.json",
+  "open_run": "results\\d3_dev\\run_single",
+  "engine_run": "results\\d3_dev\\run_equivalence",
+  "claims_compared": 1000,
+  "differences": 1,
+  "engine_answered": 69,
+  "offline_answered": 68,
+  "difference_rows": [
+    {
+      "claim_id": "FACTURK-DEV-0461",
+      "offline": "YETERSİZ VERİ",
+      "engine": "DOĞRU"
+    }
+  ]
+}
