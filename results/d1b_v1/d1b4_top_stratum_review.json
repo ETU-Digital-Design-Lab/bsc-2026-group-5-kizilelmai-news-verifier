@@ -24,7 +24,11 @@
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-True",
       "class": "yakın kopya",
-      "note": ""
+      "note": "",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": null,
+      "human_note": ""
     },
     {
       "claim_id": "FACTURK-0089",
@@ -42,7 +46,11 @@
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-True",
       "class": "yakın kopya",
-      "note": ""
+      "note": "",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": null,
+      "human_note": ""
     },
     {
       "claim_id": "FACTURK-0104",
@@ -60,7 +68,11 @@
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-True",
       "class": "yakın kopya",
-      "note": ""
+      "note": "",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": null,
+      "human_note": ""
     },
     {
       "claim_id": "FACTURK-0107",
@@ -78,7 +90,11 @@
       "b2_record_publisher": "MIDE22 Research Dataset",
       "b2_record_label_provenance_url": "https://huggingface.co/datasets/ogozcelik/turkish-fake-news-detection",
       "class": "yakın kopya",
-      "note": "B2 kaydı NN kaydından farklı (Koşu C'de üst tabakada değil). İki kayıt da aynı önerme. Kayıt kaynağı MIDE22 veri kümesi."
+      "note": "B2 kaydı NN kaydından farklı (Koşu C'de üst tabakada değil). İki kayıt da aynı önerme. Kayıt kaynağı MIDE22 veri kümesi.",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": null,
+      "human_note": ""
     },
     {
       "claim_id": "FACTURK-0108",
@@ -96,7 +112,11 @@
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-True",
       "class": "yakın kopya",
-      "note": ""
+      "note": "",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": null,
+      "human_note": ""
     },
     {
       "claim_id": "FACTURK-0125",
@@ -114,7 +134,11 @@
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-True",
       "class": "yakın kopya",
-      "note": ""
+      "note": "",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": null,
+      "human_note": ""
     },
     {
       "claim_id": "FACTURK-0179",
@@ -132,7 +156,11 @@
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-True",
       "class": "yakın kopya",
-      "note": ""
+      "note": "",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": null,
+      "human_note": ""
     },
     {
       "claim_id": "FACTURK-0247",
@@ -150,7 +178,11 @@
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-False",
       "class": "yakın kopya (sınırda)",
-      "note": "Kayıt ek bir alt önerme taşıyor ('sahneden atıldığı'). Çekirdek önerme aynı."
+      "note": "Kayıt ek bir alt önerme taşıyor ('sahneden atıldığı'). Çekirdek önerme aynı.",
+      "llm_class": "yakın kopya (sınırda)",
+      "llm_class_3way": "sınırda",
+      "human_class": null,
+      "human_note": ""
     },
     {
       "claim_id": "FACTURK-0252",
@@ -168,7 +200,11 @@
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-False",
       "class": "yakın kopya",
-      "note": ""
+      "note": "",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": null,
+      "human_note": ""
     },
     {
       "claim_id": "FACTURK-0296",
@@ -186,7 +222,11 @@
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-True",
       "class": "yakın kopya",
-      "note": ""
+      "note": "",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": null,
+      "human_note": ""
     },
     {
       "claim_id": "FACTURK-0312",
@@ -204,7 +244,11 @@
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-True",
       "class": "yakın kopya",
-      "note": ""
+      "note": "",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": null,
+      "human_note": ""
     },
     {
       "claim_id": "FACTURK-0316",
@@ -222,7 +266,11 @@
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-True",
       "class": "yakın kopya",
-      "note": ""
+      "note": "",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": null,
+      "human_note": ""
     },
     {
       "claim_id": "FACTURK-0321",
@@ -240,7 +288,11 @@
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-False",
       "class": "yakın kopya",
-      "note": ""
+      "note": "",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": null,
+      "human_note": ""
     },
     {
       "claim_id": "FACTURK-0344",
@@ -258,7 +310,11 @@
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-True",
       "class": "yakın kopya",
-      "note": ""
+      "note": "",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": null,
+      "human_note": ""
     },
     {
       "claim_id": "FACTURK-0371",
@@ -276,7 +332,11 @@
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-True",
       "class": "yakın kopya",
-      "note": ""
+      "note": "",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": null,
+      "human_note": ""
     },
     {
       "claim_id": "FACTURK-0393",
@@ -294,7 +354,11 @@
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-True",
       "class": "yakın kopya",
-      "note": ""
+      "note": "",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": null,
+      "human_note": ""
     },
     {
       "claim_id": "FACTURK-0413",
@@ -312,7 +376,11 @@
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-True",
       "class": "yakın kopya",
-      "note": ""
+      "note": "",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": null,
+      "human_note": ""
     },
     {
       "claim_id": "FACTURK-0474",
@@ -330,7 +398,11 @@
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-True",
       "class": "yakın kopya (sınırda)",
-      "note": "İddia metni başlık gibi belirsiz ('sayıları hakkındaki iddialar'). Kayıt somut önermeyi veriyor. Aynı doğrulama konusu."
+      "note": "İddia metni başlık gibi belirsiz ('sayıları hakkındaki iddialar'). Kayıt somut önermeyi veriyor. Aynı doğrulama konusu.",
+      "llm_class": "yakın kopya (sınırda)",
+      "llm_class_3way": "sınırda",
+      "human_class": null,
+      "human_note": ""
     },
     {
       "claim_id": "FACTURK-0500",
@@ -348,7 +420,23 @@
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-True",
       "class": "yakın kopya",
-      "note": ""
+      "note": "",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": null,
+      "human_note": ""
     }
-  ]
+  ],
+  "human_review": {
+    "status": "bekliyor",
+    "reviewer": null,
+    "date": null,
+    "classes": [
+      "açık yakın kopya",
+      "sınırda",
+      "farklı önerme"
+    ],
+    "rule": "İnsan kararı geçerlidir. Dil modeliyle uyuşmayan satırlar raporda yazılır.",
+    "disagreements": null
+  }
 }
