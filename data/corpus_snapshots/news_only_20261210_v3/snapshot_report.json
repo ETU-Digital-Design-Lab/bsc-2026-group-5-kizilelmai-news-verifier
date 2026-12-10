@@ -1,0 +1,35 @@
+{
+  "snapshot_id": "news_only_20261210_v3",
+  "derived_from": {
+    "snapshot_id": "local_csv_20260913_v2",
+    "corpus_sha256": "fe3a2e3e3034b991a7d9e976f0d2fe22695b3c47729320f4d021155d21cc173b"
+  },
+  "corpus_path": "data/corpus_snapshots/news_only_20261210_v3/corpus.csv",
+  "corpus_sha256": "ab2994c0f34a3d83b9ffc1865ad5b41d1a2c96595c2903cde610fd62b0fe6d63",
+  "record_count": 13048,
+  "removed_count": 17439,
+  "removed_by_reason": {
+    "untrusted_provenance:unknown": 348,
+    "clickbait_headline_not_evidence": 12161,
+    "fact_check_verdict": 3429,
+    "annotated_claim_not_evidence": 1501
+  },
+  "kept_by_publisher": {
+    "Evrensel": 8019,
+    "Diken": 4919,
+    "trthaber.com": 50,
+    "aa.com.tr": 60
+  },
+  "kept_label_distribution": {
+    "1": 13046,
+    "0": 2
+  },
+  "embedding_model": "intfloat/multilingual-e5-large",
+  "embedding_dim": 1024,
+  "notes": [
+    "News-only evidence corpus. Fact-check verdicts, annotated claims and clickbait headlines removed.",
+    "The 'label' column is kept only for backward compatibility and for retrieval baselines (B2).",
+    "In this corpus 'label' encodes the publisher, not the truth of any claim; it is not evidence.",
+    "Filter uses provenance metadata only; benchmark claims and gold labels were not read."
+  ]
+}

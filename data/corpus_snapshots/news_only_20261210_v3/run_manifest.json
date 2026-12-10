@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-12-10T08:10:26.280739+00:00",
+  "script": "C:\\Users\\sinan\\OneDrive - Erzurum Teknik Üniversitesi\\bsc-2026-group-5-kizilelmai-news-verifier\\scripts\\data\\build_clean_corpus.py",
+  "git": {
+    "commit": "ea27a8b8886dd9b6e88e55776cf483741b8dea68",
+    "dirty": true
+  },
+  "input_sha256": {
+    "data/corpus_snapshots/local_csv_20260913_v2/corpus.csv": "fe3a2e3e3034b991a7d9e976f0d2fe22695b3c47729320f4d021155d21cc173b",
+    "data/corpus_snapshots/local_csv_20260913_v2/snapshot_report.json": "b923ccf16273e2e7c69cfbb64e994c9b4539ac534240ec1955810888226bf9b2"
+  },
+  "config": {
+    "keep_provenance": [
+      "publisher_assumed_true_not_fact_checked",
+      "rss_factcheck_publisher_attributed",
+      "verified_news_archive"
+    ],
+    "fact_check_publishers": [
+      "dogrula.org",
+      "dogruluk payi",
+      "dogrulukpayi.com",
+      "doğrula",
+      "doğruluk payı",
+      "günün yalanları",
+      "malumatfurus.org",
+      "malumatfuruş",
+      "teyit",
+      "teyit / dogruluk payi arşivi",
+      "teyit.org",
+      "yalansavar"
+    ]
+  },
+  "code_sha256": {
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/scripts/data/build_clean_corpus.py": "d38513ce70863fa25259e78f3517ab7596be5620764c50e5ed82101393ddb11d",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/scripts/evaluation/evaluation_common.py": "8339a812aee445533d617c669d61a9ffb903b2c67c08b5766951d13cd1853753",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/ai_core/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/ai_core/engine/classifier.py": "6efe73cfd53c2ef5fc3aa9b54bae072317cbce18614cf381f2c05d0ee011c37e",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/ai_core/engine/engine.py": "57d49a7aa1c5c394e3728d196952aeed129460d00d5dc5abf462048f4148a32f",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/ai_core/engine/knowledge_store.py": "886838a3ae9ec7a0508f600034e58e0632ae83b9346bd3a0918ec4de8f684a44",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/ai_core/engine/response_generator.py": "93317147ca0b3fb71b05fa75d57f321a3e3d44a64f7c6863d3f116bfa29948fa",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/ai_core/engine/text_heuristics.py": "7768dd6d0324be0c50ab79f253dbe0759c2a0bca516530924f4c2ecf73a7b00e",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/ai_core/evaluate.py": "5d257379d81445041ccde5a2768f4f7e82ae294390b9ebb9f44b4215f8b4e37f",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/ai_core/ingest/auto_scraper.py": "53e0c65fd41e9d29bb61d64189c3406ea45f2f8329a283855bfbe4ceaabd34f9",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/ai_core/ingest/fast_populate_db.py": "369a8df1a463025656e595dd444377f594a738703b81d8aca05b3fd7223a571f",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/ai_core/ingest/label_and_train.py": "392745cb321b7515a33767ac988e3dfb11736fe20436c8ffe1a309887611b349",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/ai_core/ingest/prep_30k_data.py": "60d1b87cf74ff0fbb9c02b640c71b7cf6c80c5dd4716073ca588f186b0f7d8b7",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/ai_core/ingest/processor.py": "8dbbd8295915e052e81d80551405983aa757b5128f465015a737d693289c59b4",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/ai_core/layers/__init__.py": "ba9128848c2f0354a665e21ebff7a790606c0615693c53641179b0ebaf93c47f",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/ai_core/layers/constants.py": "0ee6d17f25384fa305699616fd3c140c2cefcb154d754767dd8001f0b75317c8",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/ai_core/layers/k10_response.py": "6d945b5527aa2d9161a08adf155cc87719e8ec4f72093d777aceed4d4926e53f",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/ai_core/layers/k1_intent.py": "ca8dba696daf18ec74b11f4c4f9d778077da0b704c69db03df0992403f8dae86",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/ai_core/layers/k2_retrieval.py": "fc6057e2d6473d4a4fd2573bd876f8416e5d0949d17d3820ade5bfc4cf9c81d2",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/ai_core/layers/k2_web_retrieval.py": "2b05c73d4c8120873d870977769415d7928bcacbcd3bc39143ec80da55900830",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/ai_core/layers/k3_reranker.py": "274857fcaa9f99162f5e54e7f5afe77578f98e3877190a491ac0da3e33bb8ff7",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/ai_core/layers/k4_nli.py": "fe90e340704f8facd434234002999ff737b749941ca8c5f288f543caaab86d84",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/ai_core/layers/k5_decision.py": "c787eda2fe9f22478d29c64665676cb2720fc0528c2280796cf2870013ec60ca",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/ai_core/layers/k6_classifier.py": "ec23c2fe2f4e0bf2ef4bbb3c64cf74e8e4983aaa4cde9f6ca436a3566b187f46",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/ai_core/layers/k8_authority.py": "bc7e57d669c990d94ab7429536742eaace915c7d0ebaa0eb9957c3f1cbba0bd0",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/ai_core/layers/k9_consensus.py": "a852756988f5497747a707d7054021601ffd12f14cdc16a1e9f4c87bbf5d90c4",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/ai_core/train_model.py": "02f760bf1ad16dd2081654f350388e0bf1c7b70e3b4476da4f38f7509ccb8b45",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/backend/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/backend/app.py": "129eae3adebe7e77838b6f6fb73423931e27ffceda2ff6dd9ebd484eacd39a93",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/backend/auth.py": "edbee572cac5cd4fabe890d3e04eae950e307540cb4ef068267da6702064a1cd",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/backend/middleware/__init__.py": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/backend/middleware/cache.py": "350d759d45750edd47e89f50fbcfc40203e905cbd955c9f22abdb2d7fbe811f9",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/backend/routers/__init__.py": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/backend/routers/admin.py": "44648ef859a6a3968f423735bc6029594f074ce35a53f9161f3b97818fdb4fb8",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/backend/routers/auth.py": "b0e8c0bc8d4eaf7ddcacd51795f68b6b5ac199e332ab10f25c5ba3b3f1f14f9e",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/backend/routers/verify.py": "19c65988dfc07fe05e7880df13bbf39ff02f5078579c0c4044a8c5689bbabab0",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/shared/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/shared/evidence_filter.py": "81d5d19199b0343b0c455fe1bd9b81f54c24d8806290171ac67aff3e483e6261",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/shared/evidence_schema.py": "344ba45a13b01b2acb5518aedf703746065fd5e436632bbd264c121fa0878772",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/src/shared/preprocess.py": "677c3d617f10cf825d9922f4297c6dbb15cfc47b2ef98049474c4cff0baaa53f",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/scripts/__init__.py": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/scripts/d1_strata.py": "bc1f09f6531ac8fa73c883f533a7d3949df3fb380c391a103b95a262006055a4",
+    "C:/Users/sinan/OneDrive - Erzurum Teknik Üniversitesi/bsc-2026-group-5-kizilelmai-news-verifier/scripts/d1b_curve.py": "da963115453cc759a1597d94b2bfab7878e57614acde425419d9d8cb2050a34b"
+  },
+  "environment": {
+    "python": "3.10.11",
+    "os": "Windows-10-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "logical_cpus": 12,
+    "packages": {
+      "torch": "2.5.1+cu121",
+      "transformers": "5.16.1",
+      "sentence-transformers": "6.0.1",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.7.2",
+      "sqlalchemy": "2.0.59"
+    }
+  },
+  "publication_eligible": false,
+  "output_sha256": {
+    "corpus.csv": "ab2994c0f34a3d83b9ffc1865ad5b41d1a2c96595c2903cde610fd62b0fe6d63",
+    "removed_records.csv": "5b8d893a66886d2b5df8658c73002f5f74e295fe48ef5a60b9bfaefad75d67ae",
+    "snapshot_report.json": "2113fbb99740e976a2dc3db4a3f2e952053172247ddce7e0142eea2cdb6cda77"
+  }
+}
