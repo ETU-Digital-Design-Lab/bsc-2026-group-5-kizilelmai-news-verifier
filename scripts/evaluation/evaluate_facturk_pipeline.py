@@ -81,9 +81,19 @@ def main():
     p.add_argument("--status", type=str, default="COMPLETED_WITH_PROVENANCE_LIMITATIONS", help="Final status to set in run manifest if completed")
     p.add_argument("--publication-eligible", action="store_true", help="Rejected: a single binary run is not publication eligible")
     p.add_argument("--enable-web-retrieval", action="store_true", help="Enable K-2 temporal web retrieval fallback for uncovered claims")
+    p.add_argument("--web-cache", type=Path, help="JSONL web evidence cache; required with --enable-web-retrieval")
+    p.add_argument("--web-cache-mode", choices=["record", "replay"], default="record",
+                   help="record: fetch misses and append them; replay: never touch the network")
+    p.add_argument("--web-max-days-after", type=int, default=0,
+                   help="Newest web evidence allowed, in days after the FACTurk (fact-check) date. Default 0.")
+    p.add_argument("--allow-missing-k6", action="store_true",
+                   help="Run without the K-6 checkpoint. K-6 is advisory only and does not change verdicts; "
+                        "the manifest records that it was absent.")
     args = p.parse_args()
     if args.publication_eligible:
         raise ValueError("A single binary FACTurk run cannot be marked publication eligible; use evaluate_multicorpus.py after all registered runs.")
+    if args.enable_web_retrieval and not args.web_cache:
+        raise ValueError("--enable-web-retrieval needs --web-cache so the web evidence can be replayed.")
     if bool(args.decision_policy) == bool(args.development_feature_export):
         raise ValueError("Provide --decision-policy for a test run, or --development-feature-export for the development-only feature run.")
     if args.overwrite and args.output_dir.exists():
@@ -99,7 +109,8 @@ def main():
         out = fresh_dir(args.output_dir)
     corpus_path = args.corpus_dir / "corpus.csv"
     inputs = [args.claims, corpus_path, args.corpus_dir / "snapshot_report.json", args.models,
-              ROOT / "data/processed/knowledge_base.json"] + ([args.decision_policy] if args.decision_policy else [])
+              ROOT / "data/processed/knowledge_base.json"] + ([args.decision_policy] if args.decision_policy else []) \
+             + ([args.web_cache] if args.web_cache and args.web_cache_mode == "replay" else [])
     record = manifest(__file__, inputs, {"seed": args.seed, "bootstrap_resamples": args.bootstrap_resamples,
                       "task": "FACTurk external claim-only full engine with fixed local corpus",
                       "retrieval_backend": "in_memory_cosine_and_BM25", "cache": "bypassed; engine entry point",
@@ -135,10 +146,21 @@ def main():
                                   "Any overlaps are reported without silently dropping FACTurk items."]
         models = validate_models(args.models)
         record["models"] = models
-        checkpoint_files = {f.relative_to(args.checkpoint).as_posix(): sha256(f) for f in args.checkpoint.rglob("*") if f.is_file()}
-        if not checkpoint_files or "model.safetensors" not in checkpoint_files:
-            raise ValueError("K-6 checkpoint is required for this full-system runtime.")
+        checkpoint_files = ({f.relative_to(args.checkpoint).as_posix(): sha256(f) for f in args.checkpoint.rglob("*") if f.is_file()}
+                            if args.checkpoint.is_dir() else {})
+        k6_present = bool(checkpoint_files) and "model.safetensors" in checkpoint_files
+        if not k6_present and not args.allow_missing_k6:
+            raise ValueError("K-6 checkpoint is required for this full-system runtime (or pass --allow-missing-k6).")
         record["classifier_checkpoint_sha256"] = checkpoint_files
+        record["k6_available"] = k6_present
+        if not k6_present:
+            record["limitations"].append("K-6 checkpoint absent: advisory classifier output is empty. "
+                                         "K-6 never changes the K5 verdict, so verdicts are unaffected.")
+        if args.enable_web_retrieval:
+            os.environ["KIZILELMAI_WEB_CACHE"] = str(args.web_cache.resolve())
+            os.environ["KIZILELMAI_WEB_CACHE_MODE"] = args.web_cache_mode
+            os.environ["KIZILELMAI_WEB_MAX_DAYS_AFTER"] = str(args.web_max_days_after)
+            os.environ["KIZILELMAI_WEB_ALLOW_UNDATED"] = "0"
         os.environ["HF_HUB_OFFLINE"] = "1"
         os.environ["TRANSFORMERS_OFFLINE"] = "1"
         sys.path.insert(0, str(ROOT / ".runtime" / "python"))
@@ -166,13 +188,17 @@ def main():
             engine = KizilelmaEngine(corpus_path=corpus_path, model_paths=engine_paths,
                                      enable_web_retrieval=args.enable_web_retrieval)
             record["engine_initialization_ms"] = (time.perf_counter() - start) * 1000
-            if engine.classifier_model is None or engine.classifier_tokenizer is None:
+            if k6_present and (engine.classifier_model is None or engine.classifier_tokenizer is None):
                 raise ValueError("K-6 failed to load; refuse to call a reduced runtime full system.")
             record["hardware"] = hardware(torch)
             record["config"]["candidate_limit"] = 20 if torch.cuda.is_available() else 5
             record["config"]["authority_weight"] = engine.AUTHORITY_WEIGHT
             record["config"]["retrieval_threshold"] = engine.RETRIEVAL_THRESHOLD
             record["config"]["enable_web_retrieval"] = args.enable_web_retrieval
+            if args.enable_web_retrieval:
+                record["config"]["web"] = {"cache": args.web_cache.as_posix(), "cache_mode": args.web_cache_mode,
+                                           "max_days_after_claim_date": args.web_max_days_after,
+                                           "allow_undated": False}
             record["config"]["decision_policy"] = policy_document or {"mode": "development_feature_export"}
             record["status"] = "RUNNING"
             write_json(out / "run_manifest.json", record)
@@ -254,6 +280,9 @@ def main():
         write_json(out / "metrics.json", bootstrap_metrics(truths, predictions, args.seed, args.bootstrap_resamples, selective=True))
         record["status"] = "DEVELOPMENT_FEATURES_ONLY" if args.development_feature_export else args.status
         record["completed_claims"] = len(predictions)
+        retriever = getattr(engine, "_web_retriever", None)
+        if retriever is not None:
+            record["web_cache_stats"] = dict(retriever.cache_stats)
         record["publication_eligible"] = False
     except Exception as exc:
         record["status"] = "BLOCKED_OR_FAILED"

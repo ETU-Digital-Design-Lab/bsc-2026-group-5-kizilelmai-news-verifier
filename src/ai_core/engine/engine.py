@@ -42,12 +42,13 @@ from .text_heuristics import (
 from .knowledge_store import KnowledgeStoreMixin, PROVENANCE_FIELDS
 from .response_generator import ResponseGeneratorMixin
 from .classifier import LearnedDecisionClassifier
+from src.shared.evidence_filter import is_evidence_record
 
 # K-8: Kaynak bazlı otorite tablosu (çeşitlendirilmiş güvenilirlik skorları)
+# Fact-checkers (teyit.org, malumatfurus.org, Doğruluk Payı) are deliberately
+# absent: FACTurk is built from their verdicts, so ranking them first would
+# rank the answer key first. They are excluded from the evidence corpus too.
 SOURCE_AUTHORITY_TABLE = {
-    "teyit.org": 0.98,
-    "malumatfurus.org": 0.97,
-    "dogruluk payi": 0.97,
     "cumhurbaskanligi": 0.97,
     "tbmm": 0.96,
     "t.c. iletisim baskanligi": 0.96,
@@ -189,9 +190,9 @@ class KizilelmaEngine(TextAnalysisMixin, KnowledgeStoreMixin, ResponseGeneratorM
             except Exception:
                 pass
 
-        # Varsayılan korpus: v2 snapshot (e5-large precomputed vektörlü)
-        v2_corpus = os.path.join(self.root_dir, 'data', 'corpus_snapshots', 'local_csv_20260913_v2', 'corpus.csv')
-        default_csv = v2_corpus if os.path.exists(v2_corpus) else os.path.join(self.root_dir, 'data', 'processed', 'egitim_verisi_final.csv')
+        # Varsayılan korpus: yalnız haber içeren v3 snapshot. v2 ve egitim_verisi_final.csv
+        # teyit kararları ve clickbait başlıkları da içerir; bunlar kanıt değildir.
+        default_csv = os.path.join(self.root_dir, 'data', 'corpus_snapshots', 'news_only_20261210_v3', 'corpus.csv')
         self.csv_path = os.environ.get("KIZILELMAI_CSV_PATH", default_csv)
 
         self.local_model_path = os.path.join(self.root_dir, 'src', 'ai_core', 'models', 'kizilelma_model_v1')
@@ -226,10 +227,10 @@ class KizilelmaEngine(TextAnalysisMixin, KnowledgeStoreMixin, ResponseGeneratorM
             if self.frozen_corpus_path:
                 raise RuntimeError("Frozen corpus could not be read; fallback is forbidden.") from e
             loaded = False
-            for path in [self.csv_path, os.path.join(self.root_dir, 'data', 'processed', 'egitim_verisi_30k.csv')]:
+            for path in [self.csv_path]:
                 if os.path.exists(path):
                     try:
-                        self.df = pd.read_csv(path)
+                        self.df = pd.read_csv(path, keep_default_na=False)
                         if 'id' not in self.df.columns:
                             self.df['id'] = range(1, len(self.df) + 1)
                         if 'authority' not in self.df.columns:
@@ -308,7 +309,9 @@ class KizilelmaEngine(TextAnalysisMixin, KnowledgeStoreMixin, ResponseGeneratorM
         # Embeddings Hesapla (Eğer PostgreSQL bağlı değilse RAM'e yükle - Hızlı Başlangıç Önbellekli)
         if not getattr(self, 'db_connected', False) and self.texts:
             # Faz 2: e5-large precomputed embeddings önce kontrol et
-            _snapshot_dir = os.path.join(self.root_dir, 'data', 'corpus_snapshots', 'local_csv_20260913_v2')
+            # Precomputed vectors must belong to the corpus actually loaded.
+            _snapshot_dir = (os.path.dirname(os.path.abspath(self.frozen_corpus_path)) if self.frozen_corpus_path
+                             else os.path.join(self.root_dir, 'data', 'corpus_snapshots', 'local_csv_20260913_v2'))
             _e5_large_npy = os.path.join(_snapshot_dir, 'embeddings_e5_large.npy')
             npy_path = self.csv_path.replace('.csv', '_embeddings.npy')
 
@@ -451,68 +454,14 @@ class KizilelmaEngine(TextAnalysisMixin, KnowledgeStoreMixin, ResponseGeneratorM
                 return auth
         return float(record.get('authority', 0.85))
 
-    def _calibrate_decision(self, res, k6_prediction, k9_consensus, db_label, sim_score):
-        """K-6 (sınıflandırıcı) ve K-9 (çoklu kaynak konsensüsü) sinyalleri ile nihai kararı kalibre eder."""
-        if not res or not isinstance(res, dict):
-            return res
-
-        status = res.get("status")
-        conf = float(res.get("conf", 0))
-        risk = float(res.get("risk", 0))
-        desc = res.get("desc", "")
-
-        # 1. K-9 Konsensüs Analizi
-        if k9_consensus and isinstance(k9_consensus, dict):
-            has_conflict = k9_consensus.get("has_conflict", False)
-            majority_label = k9_consensus.get("label")
-            total_sources = k9_consensus.get("total_sources", 1)
-            agreement_count = k9_consensus.get("agreement_count", 1)
-
-            # Eğer birden fazla kaynak varsa ve konsensüs çoğunluğu en iyi adayla çelişiyorsa
-            if total_sources >= 2 and majority_label is not None and majority_label != db_label:
-                res["k9_majority_override"] = True
-                conf = max(40.0, conf - 25.0)
-                risk = min(90.0, risk + 25.0)
-                desc += f" (⚠️ Çoklu kaynak konsensüsünde {total_sources} kaynaktan {agreement_count}'i aksi yönde etiketlenmiştir.)"
-                if status == "ONAY":
-                    status = "KISMI"
-                    res["msg"] = "⚠️ **KAYNAK UYUŞMAZLIĞI / ÇELİŞKİLİ KONSENSÜS**"
-            elif has_conflict:
-                conf = max(50.0, conf - 10.0)
-                risk = min(85.0, risk + 15.0)
-                desc += " (Kaynaklar arasında kısmi görüş ayrılığı mevcuttur.)"
-
-        # 2. K-6 Model Tahmini ile Kalibrasyon
-        if k6_prediction and isinstance(k6_prediction, dict) and k6_prediction.get("available"):
-            k6_label = k6_prediction.get("predicted_label")  # 0: yalan, 1: doğru
-            k6_conf = float(k6_prediction.get("confidence") or 0.0)
-
-            if k6_conf >= 0.70:
-                # NLI ve K-6 uyumlu ise güven pekiştirilir
-                if (status in ("RED", "UYARI") and k6_label == 0) or (status == "ONAY" and k6_label == 1):
-                    conf = min(99.0, conf + 5.0)
-                    risk = max(5.0, risk - 5.0) if status == "ONAY" else min(95.0, risk + 5.0)
-                # NLI ONAY demiş ama K-6 yüksek güvenle YALAN diyorsa
-                elif status == "ONAY" and k6_label == 0 and k6_conf >= 0.85:
-                    conf = max(55.0, conf - 20.0)
-                    risk = max(risk, 55.0)
-                    desc += " (⚠️ Yardımcı sınıflandırıcı metin yapısını şüpheli buldu.)"
-
-        res["status"] = status
-        res["conf"] = round(conf, 1)
-        res["risk"] = round(risk, 1)
-        res["desc"] = desc
-        return res
-
     def karar_motoru(self, user_query, db_record, nli_probs, sim_score, sig_rerank=0.0,
                      k6_prediction=None, k9_consensus=None, evidence_signals=None,
                      critical_mismatch=False):
         """Make a verdict from evidence relations, never from a corpus record label.
 
         ``db_record['label']`` used to route this method into separate true/false
-        branches. That was a nearest-record label-copying shortcut, so the legacy
-        implementation is retained below only for archaeology and is no longer
-        reachable from the serving or evaluation paths.
+        branches. That was a nearest-record label-copying shortcut; the legacy
+        implementation was deleted (see git history before 2026-12-10).
         """
         from src.ai_core.layers.k5_decision import make_evidence_decision
 
@@ -541,159 +490,6 @@ class KizilelmaEngine(TextAnalysisMixin, KnowledgeStoreMixin, ResponseGeneratorM
                 "conf": decision["confidence"], "risk": decision["risk"],
                 "cat": category, "decision_reason": decision["reason"],
                 "evidence_scores": decision["evidence"], "nli_margin": decision["nli_margin"]}
-
-    def _raw_karar_motoru(self, user_query, db_record, nli_probs, sim_score, sig_rerank=0.0):
-        db_text = db_record['text']
-        db_label = db_record['label']
-        
-        # 1. KELİME ÇAPASI
-        is_relevant, missing_words = self.kelime_capasi_kontrolu(user_query, db_text, sim_score, sig_rerank)
-        if not is_relevant:
-            missing_str = ", ".join([w.upper() for w in missing_words])
-            return {
-                "status": "RET", "msg": "ℹ️ **BULUNAMADI / ALAKASIZ**",
-                "desc": f"Veri tabanımda **'{missing_str}'** ile ilgili kayıt yok.", "conf": 0, "risk": 0, "cat": "YOK"
-            }
-
-        # 2. FARK ANALİZİ
-        diff_user, diff_source, diff_match_score, diff_cat = self.akilli_fark_analizi(user_query, db_text)
-        diff_msg = ""
-        if diff_user and diff_source:
-            diff_msg = f"\n⚠️ **Farklı Detay:** Siz **'{diff_user.upper()}'** dediniz, kaynakta **'{diff_source.upper()}'** geçiyor."
-
-        # 3. NLI ANALİZİ — K-4 Kanonik Sıra: [entailment=0, neutral=1, contradiction=2]
-        from src.ai_core.layers.k4_nli import IDX_ENTAILMENT, IDX_NEUTRAL, IDX_CONTRADICTION
-        score_entail = nli_probs[IDX_ENTAILMENT]
-        score_neutral = nli_probs[IDX_NEUTRAL]
-        score_contra = nli_probs[IDX_CONTRADICTION]
-        confidence = max(score_contra, score_neutral, score_entail) * 100
-        
-        # NLI modeli Nötr (Alakasız) diyorsa reddet.
-        # Kritik fark kontrolü (YER, KİŞİ, SAYI), ancak belge ile iddia arasında asgari bir
-        # anlamsal bağ varsa anlamlıdır. Tamamen alakasız bir belgedeki sayı/kişi farkı
-        # bilgi yanlışlığı değil, alakasızlıktır.
-        has_relevance = (sig_rerank >= 0.55 or sim_score >= 0.55)
-        has_critical_mismatch = (
-            has_relevance and
-            diff_user is not None and 
-            diff_source is not None and 
-            diff_cat in ["YER", "KİŞİ", "SAYI", "KRİTİK UNVAN", "KİŞİ/YER/UNVAN"]
-        )
-
-        neutral_threshold = 0.65
-        if sig_rerank > 0.65 or sim_score > 0.65:
-            neutral_threshold = 0.80  # Güvenli eşleşmelerde eşiği esnetiyoruz
-            
-        if score_neutral > neutral_threshold and not has_critical_mismatch:
-            return {
-                "status": "RET", "msg": "ℹ️ **BULUNAMADI / ALAKASIZ**",
-                "desc": "Veri tabanımda bu iddiayı doğrulayacak veya yalanlayacak mantıksal bir kayıt yok.", "conf": 0, "risk": 0, "cat": "GENEL"
-            }
-
-        # --- LABEL 1: DOĞRU HABERLER ---
-        if db_label == 1:
-            # A. Olumsuzluk farkı kontrolü
-            user_neg = self.detect_negation(user_query)
-            source_relevant_text = self.get_relevant_sentences(user_query, db_text, top_n=1)
-            source_neg = self.detect_negation(source_relevant_text)
-            if user_neg != source_neg:
-                return {
-                    "status": "RED", "msg": "❌ **BİLGİ YANLIŞLIĞI**",
-                    "desc": "Yalanlandı, iddianızın olumluluk/olumsuzluk yapısı kaynakla örtüşmüyor.",
-                    "conf": 95, "risk": 85, "cat": "OLAY_OLUMSUZLUK"
-                }
-
-            # B. Hiçbir fark bulunamadıysa veya NLI entailment güçlüyse doğrula
-            if score_entail >= 0.60 or ((not diff_user and not diff_source) and score_entail >= 0.40 and score_entail >= score_contra):
-                return {
-                    "status": "ONAY", "msg": "✅ **DOĞRULANDI**",
-                    "desc": "Doğrulandı, bilgi güvenilir kaynaklarla uyuşuyor.",
-                    "conf": max(int(sim_score * 100), 95), "risk": 5, "cat": "GENEL"
-                }
-
-            # C. Kritik Fark Kontrolleri (Yalnızca NLI güçlü bir entailment vermediyse devreye girer)
-            if diff_user and diff_source and score_entail < 0.70:
-                if diff_cat == "SAYI":
-                    return {
-                        "status": "RED", "msg": "❌ **BİLGİ YANLIŞLIĞI**",
-                        "desc": f"Yalanlandı, sayısal değerde hata var. Siz '{diff_user}' dediniz, kaynakta '{diff_source}' geçiyor.",
-                        "conf": 99, "risk": 75, "cat": "SAYI"
-                    }
-                elif diff_cat == "KRİTİK UNVAN":
-                    return {
-                        "status": "RED", "msg": "🚨 **KRİTİK UNVAN HATASI**",
-                        "desc": f"Yalanlandı, unvanda kritik hata tespit edildi. {diff_msg}",
-                        "conf": 95, "risk": 85, "cat": "KRİTİK UNVAN"
-                    }
-                elif diff_cat == "ZAMAN AŞIMI":
-                    return {
-                        "status": "KISMI", "msg": "⏳ **GÜNCEL DEĞİL / ZAMAN AŞIMI**",
-                        "desc": f"Kısmen doğru, ancak bu bilgi artık geçerliliğini yitirmiş olabilir. {diff_msg}",
-                        "conf": 85, "risk": 45, "cat": "ZAMAN AŞIMI"
-                    }
-                elif diff_cat in ["YER", "KİŞİ", "KİŞİ/YER/UNVAN"]:
-                    return {
-                        "status": "RED", "msg": "❌ **BİLGİ YANLIŞLIĞI**",
-                        "desc": f"Yalanlandı, kişi, yer veya unvan bilgisinde hata var. {diff_msg}",
-                        "conf": 95, "risk": 70, "cat": diff_cat
-                    }
-
-            # C. NLI Kararı (Fark yoksa NLI modeline güvenebiliriz)
-            if score_contra > 0.50:
-                 return { "status": "RED", "msg": "❌ **BİLGİ YANLIŞLIĞI**", "desc": "Yalanlandı, bilgi güvenilir kaynaklarla çelişiyor.", "conf": max(confidence, 85), "risk": 60, "cat": diff_cat }
-            if score_entail > 0.40 and score_entail >= score_contra:
-                # DENGELİ RİSK: Onaylandığında risk düşük olmalı
-                return { "status": "ONAY", "msg": "✅ **DOĞRULANDI**", "desc": "Doğrulandı, bilgi güvenilir kaynaklarla uyuşuyor.", "conf": confidence, "risk": max(10, 100 - confidence), "cat": diff_cat }
-            elif sim_score > 0.60:
-                # Diğer ufak anlamsal farklar
-                msg = "⚠️ **KISMİ DOĞRU / DETAY HATASI**"
-                desc = f"Kısmen doğru, ancak detaylarda hata var.{diff_msg}"
-                
-                if diff_match_score > self.SEMANTIC_SHIFT_THRESHOLD:
-                    return { "status": "KISMI", "msg": msg, "desc": desc, "conf": sim_score * 100, "risk": 45, "cat": diff_cat }
-                else:
-                     return { "status": "RED", "msg": "❌ **BİLGİ YANLIŞLIĞI**", "desc": f"Yalanlandı, detaylar güvenilir kaynaklarla uyuşmuyor.{diff_msg}", "conf": 80, "risk": 65, "cat": diff_cat }
-            else:
-                 return { "status": "RET", "msg": "ℹ️ **BULUNAMADI**", "desc": "Kaynaklarda eşleşme bulunamadı.", "conf": 0, "risk": 0, "cat": "BELİRSİZ" }
-
-        # --- LABEL 0: YALAN HABERLER ---
-        else:
-            # A. Olumsuzluk farkı kontrolü (Yalan habere karşı olumsuzluk kontrolü)
-            user_neg = self.detect_negation(user_query)
-            source_relevant_text = self.get_relevant_sentences(user_query, db_text, top_n=1)
-            source_neg = self.detect_negation(source_relevant_text)
-            if user_neg != source_neg:
-                # Yalan haberi "olumsuz" sorduysa (örn: yalanlanmış bir şeyi yapılmadı dedi) durum değişir
-                # Ancak güvenli tarafta kalıp uyarı göstermek mantıklıdır
-                pass
-
-            # B. Hiçbir fark bulunamadıysa (kullanıcı yalan haberi aynen tekrarlıyorsa)
-            if not diff_user and not diff_source:
-                user_is_skeptic = any(w in turkish_lower(user_query) for w in self.SKEPTIC_KEYWORDS)
-                if user_is_skeptic:
-                    return {
-                        "status": "ONAY", "msg": "✅ **DOĞRU TESPİT**",
-                        "desc": "Doğrulandı, şüpheleriniz haklı. Bu haber aslısız/yalan olarak teyit edilmiştir.",
-                        "conf": 99, "risk": 10, "cat": "GENEL"
-                    }
-                else:
-                    return {
-                        "status": "UYARI", "msg": "❌ **HAYIR / ASILSIZ İDDİA**",
-                        "desc": "Yalanlandı, bu iddia gerçeği yansıtmıyor. Kaynaklar bu bilginin aslısız olduğunu gösteriyor.",
-                        "conf": 99, "risk": 95, "cat": "GENEL"
-                    }
-
-            user_is_skeptic = any(w in turkish_lower(user_query) for w in self.SKEPTIC_KEYWORDS)
-            if user_is_skeptic and score_entail > 0.40:
-                 return { "status": "ONAY", "msg": "✅ **DOĞRU TESPİT**", "desc": "Doğrulandı, şüpheleriniz haklı. Bu haberin yalan olduğu kaynakta kayıtlıdır.", "conf": 95, "risk": 15, "cat": diff_cat }
-            
-            if score_entail > 0.45:
-                return { "status": "UYARI", "msg": "❌ **HAYIR / ASILSIZ İDDİA**", "desc": "Yalanlandı, bu bilgi aslısız haber olarak işaretlenmiştir.", "conf": 99, "risk": 90, "cat": diff_cat }
-            
-            if score_contra > 0.45:
-                return { "status": "ONAY", "msg": "✅ **DOĞRU TESPİT**", "desc": "Doğrulandı, karşı çıktığınız iddia zaten aslısız haber olarak işaretlenmiştir.", "conf": 99, "risk": 10, "cat": diff_cat }
-            
-            return { "status": "RET", "msg": "ℹ️ **YETERLİ VERİ YOK**", "desc": "Kaynaklarda net eşleşme bulunamadı.", "conf": 50, "risk": 40, "cat": "YOK" }
 
     def ask(self, raw_query, *, claim_date=None, include_trace=False, independent=False):
         if independent and not self.frozen_corpus_path:
@@ -908,6 +704,10 @@ class KizilelmaEngine(TextAnalysisMixin, KnowledgeStoreMixin, ResponseGeneratorM
         for cand in ranked_candidates:
             idx = cand['idx']
             s_score = cand['sig_rerank']
+            # Fact-check verdicts, annotated claims and clickbait are not evidence,
+            # even if a live database still holds them.
+            if not is_evidence_record(self.df.iloc[idx]):
+                continue
             
             if s_score >= RERANK_VETO_THRESHOLD:
                 if cand['dense_sim'] > self.RETRIEVAL_THRESHOLD or cand['bm25_score'] > 1.5:
@@ -1044,7 +844,7 @@ class KizilelmaEngine(TextAnalysisMixin, KnowledgeStoreMixin, ResponseGeneratorM
                         "has_conflict": False,
                         "total_sources": len(web_candidates),
                         "agreement_count": len(web_candidates),
-                        "label": 1
+                        "evidence_only": True,
                     }
                     res = self.karar_motoru(
                         raw_query, best_cand, probs,
@@ -1140,13 +940,6 @@ class KizilelmaEngine(TextAnalysisMixin, KnowledgeStoreMixin, ResponseGeneratorM
                     c["rerank_score"] = rerank_scores[i]
                     c["sig_rerank"] = sig_scores[i]
                     
-                    t_lower = c["text"].lower()
-                    is_debunk = any(k in t_lower for k in [
-                        "yalanlandı", "asılsız", "iddiası yalan", "gerçeği yansıtmıyor", 
-                        "dezenformasyon", "doğru değil", "montaj olduğu", "kurgu olduğu", 
-                        "sahte olduğu", "iddialar asılsız", "iddiaları yalanladı"
-                    ])
-                    c["label"] = 0 if is_debunk else 1
                     scored_candidates.append(c)
 
             scored_candidates.sort(key=lambda x: x["sig_rerank"], reverse=True)

@@ -102,6 +102,11 @@ class KnowledgeStoreMixin:
         """
         if getattr(self, "frozen_corpus_path", None):
             raise RuntimeError("Cannot inject into a frozen evaluation corpus.")
+        from src.shared.evidence_filter import removal_reason
+        reason = removal_reason({"publisher": publisher, "source_url": source_url,
+                                 "label_provenance": label_provenance})
+        if reason == "fact_check_verdict":
+            raise ValueError("Fact-check verdicts are not evidence and cannot be injected.")
         self.load_search_model()
         new_emb = self.search_model.encode([f"passage: {input_text}"], convert_to_numpy=True)[0].astype(np.float32)
         provenance = {"source_url": source_url or "", "publisher": publisher or "", "published_at": published_at or None,

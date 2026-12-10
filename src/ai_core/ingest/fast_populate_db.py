@@ -25,19 +25,31 @@ class KnowledgeRecord(EvidenceColumns, Base):
     text = Column(Text, nullable=False)
     label = Column(Integer, nullable=False)
     authority = Column(Float, nullable=False, default=0.85)
-    embedding = Column(Vector(384))
+    embedding = Column(Vector(1024))  # multilingual-e5-large
 
 def main():
-    csv_path = ROOT_DIR / "data" / "processed" / "egitim_verisi_final.csv"
-    npy_path = ROOT_DIR / "data" / "processed" / "egitim_verisi_final_embeddings.npy"
+    # News-only evidence corpus. egitim_verisi_final.csv also holds fact-check
+    # verdicts and clickbait, which are not evidence (see src/shared/evidence_filter.py).
+    snapshot_dir = Path(os.getenv("KIZILELMAI_SNAPSHOT_DIR",
+                                  ROOT_DIR / "data" / "corpus_snapshots" / "news_only_20261210_v3"))
+    csv_path = snapshot_dir / "corpus.csv"
+    npy_path = snapshot_dir / "embeddings_e5_large.npy"
 
-    if not csv_path.exists() or not npy_path.exists():
-        print(f"Hata: Dosyalar bulunamadi: {csv_path}, {npy_path}")
+    if not csv_path.exists():
+        print(f"Hata: Korpus bulunamadi: {csv_path}")
         return
 
-    print("Veri ve onceden hesaplanmis embeddingler yukleniyor...")
-    df = pd.read_csv(csv_path)
-    embeddings = np.load(npy_path)
+    print("Veri yukleniyor...")
+    df = pd.read_csv(csv_path, keep_default_na=False)
+    if npy_path.exists():
+        embeddings = np.load(npy_path)
+    else:
+        from sentence_transformers import SentenceTransformer
+        print("Onceden hesaplanmis vektor yok; e5-large ile hesaplaniyor...")
+        model = SentenceTransformer("intfloat/multilingual-e5-large")
+        embeddings = model.encode(["passage: " + str(t) for t in df["text"]], batch_size=64,
+                                  convert_to_numpy=True, show_progress_bar=True).astype(np.float32)
+        np.save(npy_path, embeddings)
 
     print(f"Veri boyutu: {len(df)}, Embedding boyutu: {embeddings.shape}")
     if len(df) > len(embeddings):
@@ -69,7 +81,7 @@ def main():
         session.query(KnowledgeRecord).delete()
         session.commit()
 
-    print(f"30,331 kayit veritabanina aktariliyor...")
+    print(f"{len(df)} kayit veritabanina aktariliyor...")
     batch_size = 2000
     total = len(df)
     
@@ -86,7 +98,10 @@ def main():
                     text=str(row.text),
                     label=int(row.label),
                     authority=float(row.authority) if hasattr(row, 'authority') and not pd.isna(row.authority) else 0.85,
-                    embedding=batch_emb[i].tolist()
+                    embedding=batch_emb[i].tolist(),
+                    source_url=getattr(row, 'source_url', None) or None,
+                    publisher=getattr(row, 'publisher', None) or None,
+                    label_provenance=getattr(row, 'label_provenance', None) or 'unknown',
                 )
             )
         session.bulk_save_objects(records)
@@ -104,7 +119,7 @@ def main():
         print(f"Indeks olusturma notu: {e}")
 
     session.close()
-    print("=== TAMAMLANDI: 30,331 KAYIT POSTGRESQL/PGVECTOR VERITABANINA AKTARILDI! ===")
+    print(f"=== TAMAMLANDI: {len(df)} KAYIT POSTGRESQL/PGVECTOR VERITABANINA AKTARILDI! ===")
 
 if __name__ == "__main__":
     main()

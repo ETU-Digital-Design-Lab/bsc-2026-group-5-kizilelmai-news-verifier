@@ -10,14 +10,16 @@ yalnızca ham haber metinleri ve resmi bildiriler NLI katmanına sunulur.
 
 from __future__ import annotations
 
+import hashlib
+import json
 import os
 import re
 import logging
+import threading
 import urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from typing import List, Dict, Any, Optional
-from uuid import uuid4
 
 import requests
 import trafilatura
@@ -76,7 +78,25 @@ BLACKLIST_DOMAINS = [
     "factcheck.org",
     "politifact.com",
     "snopes.com",
+    "dmm.gov.tr",                          # İletişim Başkanlığı Dezenformasyonla Mücadele Merkezi
+    "iletisim.gov.tr/turkce/dezenformasyon",
+    "gununyalanlari.com",
+    "yalansavar.org",
 ]
+
+# A news article that quotes a fact-checker's verdict is the verdict, not evidence.
+_FACT_CHECK_CITATION_CI = re.compile(
+    r"teyit\.org|malumatfuru[sş]|do[gğ]ruluk pay[iı]|do[gğ]rula\.org|"
+    r"dezenformasyonla m[uü]cadele merkezi|yalansavar|g[uü]n[uü]n yalanlar[iı]",
+    re.IGNORECASE,
+)
+# Case-sensitive: the organisation "Teyit" / "DMM", not the verb "teyit etmek".
+_FACT_CHECK_CITATION_CS = re.compile(r"\bTeyit(?:'(?:in|e|ten|ın|a))?\b(?! et)|\bDMM\b")
+
+
+def cites_fact_checker(text: str) -> bool:
+    """True if a passage quotes a fact-checker; such a passage carries the verdict."""
+    return bool(_FACT_CHECK_CITATION_CI.search(text) or _FACT_CHECK_CITATION_CS.search(text))
 
 # Türkçe arama için gürültülü bağlaçlar ve sosyal medya / teyit framing kelimeleri
 TURKISH_STOPWORDS = {
@@ -114,7 +134,45 @@ class TemporalWebRetriever:
         max_chunks_per_doc: int = 3,
         min_chunk_length: int = 60,
         max_chunk_length: int = 600,
+        max_days_after_claim: Optional[int] = None,
+        allow_undated: Optional[bool] = None,
+        cache_path: Optional[str] = None,
+        cache_mode: Optional[str] = None,
     ):
+        """
+        max_days_after_claim: newest evidence date allowed, relative to the claim
+            date. FACTurk's date is the fact-check's publication date, so any
+            positive value admits coverage of the debunk itself. Default 0
+            (env KIZILELMAI_WEB_MAX_DAYS_AFTER).
+        allow_undated: keep hits with no parseable date when a claim date is
+            given. Default False: an undated hit cannot be shown to precede the
+            verdict (env KIZILELMAI_WEB_ALLOW_UNDATED=1 to allow).
+        cache_path / cache_mode: JSONL cache of finished evidence lists so an
+            evaluation can be replayed byte-for-byte. Modes: "off", "record"
+            (read hits, fetch and append misses), "replay" (never touch the
+            network; a miss returns no evidence). Env KIZILELMAI_WEB_CACHE and
+            KIZILELMAI_WEB_CACHE_MODE.
+        """
+        self.max_days_after_claim = int(os.environ.get("KIZILELMAI_WEB_MAX_DAYS_AFTER", "0")
+                                        if max_days_after_claim is None else max_days_after_claim)
+        self.allow_undated = (os.environ.get("KIZILELMAI_WEB_ALLOW_UNDATED", "0") == "1"
+                              if allow_undated is None else allow_undated)
+        self.cache_path = cache_path or os.environ.get("KIZILELMAI_WEB_CACHE") or None
+        self.cache_mode = (cache_mode or os.environ.get("KIZILELMAI_WEB_CACHE_MODE")
+                           or ("record" if self.cache_path else "off"))
+        if self.cache_mode not in {"off", "record", "replay"}:
+            raise ValueError(f"Unknown web cache mode: {self.cache_mode}")
+        if self.cache_mode != "off" and not self.cache_path:
+            raise ValueError("A web cache mode needs a cache path.")
+        self.cache_stats = {"hits": 0, "misses": 0, "recorded": 0}
+        self._cache: Dict[str, List[Dict[str, Any]]] = {}
+        self._cache_lock = threading.Lock()
+        if self.cache_path and os.path.exists(self.cache_path):
+            with open(self.cache_path, encoding="utf-8") as handle:
+                for line in handle:
+                    if line.strip():
+                        entry = json.loads(line)
+                        self._cache[entry["key"]] = entry["evidence"]
         self.timeout = request_timeout
         self.max_search_results = max_search_results
         self.max_chunks_per_doc = max_chunks_per_doc
@@ -199,7 +257,8 @@ class TemporalWebRetriever:
                 c_dt = self.parse_date(claim_date)
                 if c_dt:
                     start_date = c_dt - timedelta(days=2) # 2 gün öncesinden
-                    end_date = c_dt + timedelta(days=7) # 7 gün sonrasına kadar
+                    # Google's "before:" is exclusive, so add one day to include the end date.
+                    end_date = c_dt + timedelta(days=self.max_days_after_claim + 1)
                     search_query += f" after:{start_date.strftime('%Y-%m-%d')} before:{end_date.strftime('%Y-%m-%d')}"
                     
             encoded_q = urllib.parse.quote(search_query)
@@ -292,20 +351,21 @@ class TemporalWebRetriever:
                     if not any(x["url"] == hit["url"] for x in search_results):
                         search_results.append(hit)
 
-        # 2. Tarihsiz doğrudan arama (tarih kısıtı sonuç vermediyse veya yetersizse)
-        if len(search_results) < 2:
+        # 2. Tarihsiz doğrudan arama. Bir iddia tarihi varsa yapılmaz: tarihsiz arama
+        #    teyit kararından sonra yazılmış haberleri de getirir (zamansal sızıntı).
+        if not claim_date and len(search_results) < 2:
             no_date_hits = self.search_google_news_rss(query, claim_date=None)
             for hit in no_date_hits:
                 if not any(x["url"] == hit["url"] for x in search_results):
                     search_results.append(hit)
 
-        if len(search_results) < 2 and fallback_query and fallback_query != query:
+        if not claim_date and len(search_results) < 2 and fallback_query and fallback_query != query:
             fb_hits = self.search_google_news_rss(fallback_query, claim_date=None)
             for hit in fb_hits:
                 if not any(x["url"] == hit["url"] for x in search_results):
                     search_results.append(hit)
 
-        # 3. DuckDuckGo araması (hala yetersizse)
+        # 3. DuckDuckGo araması (hala yetersizse; tarih filtresi aşağıda uygulanır)
         if len(search_results) < 2:
             ddg_hits = self.search_duckduckgo(query)
             for hit in ddg_hits:
@@ -315,15 +375,17 @@ class TemporalWebRetriever:
         if claim_date:
             c_dt = self.parse_date(claim_date)
             if c_dt:
-                cutoff_future = c_dt + timedelta(days=30)
+                cutoff_future = c_dt + timedelta(days=self.max_days_after_claim + 1)
                 filtered = []
                 for r in search_results:
                     art_dt = self.parse_date(r.get("date"))
-                    if art_dt and art_dt > cutoff_future:
+                    if art_dt is None and not self.allow_undated:
+                        continue
+                    if art_dt and art_dt >= cutoff_future:
                         continue
                     filtered.append(r)
-                if filtered:
-                    search_results = filtered
+                # Never fall back to the unfiltered list: that re-admits post-verdict articles.
+                search_results = filtered
 
         return search_results[:self.max_search_results]
 
@@ -382,6 +444,39 @@ class TemporalWebRetriever:
         Returns:
             engine.py'deki 'candidates' sözlük yapısıyla %100 uyumlu liste.
         """
+        key = self.cache_key(claim_text, claim_date)
+        if self.cache_mode != "off":
+            with self._cache_lock:
+                cached = self._cache.get(key)
+            if cached is not None:
+                self.cache_stats["hits"] += 1
+                return [dict(c) for c in cached]
+            self.cache_stats["misses"] += 1
+            if self.cache_mode == "replay":
+                return []
+        candidates = self._search_evidence_live(claim_text, claim_date)
+        if self.cache_mode == "record":
+            self._record(key, claim_text, claim_date, candidates)
+        return candidates
+
+    def cache_key(self, claim_text: str, claim_date: Optional[str]) -> str:
+        config = {"claim": claim_text, "date": claim_date or "", "max_days_after": self.max_days_after_claim,
+                  "allow_undated": self.allow_undated, "max_results": self.max_search_results,
+                  "max_chunks": self.max_chunks_per_doc}
+        return hashlib.sha256(json.dumps(config, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
+
+    def _record(self, key: str, claim_text: str, claim_date: Optional[str], evidence: List[Dict[str, Any]]) -> None:
+        with self._cache_lock:
+            self._cache[key] = evidence
+            directory = os.path.dirname(os.path.abspath(self.cache_path))
+            os.makedirs(directory, exist_ok=True)
+            with open(self.cache_path, "a", encoding="utf-8") as handle:
+                handle.write(json.dumps({"key": key, "claim": claim_text, "claim_date": claim_date,
+                                         "recorded_at": datetime.now(timezone.utc).isoformat(),
+                                         "evidence": evidence}, ensure_ascii=False) + "\n")
+            self.cache_stats["recorded"] += 1
+
+    def _search_evidence_live(self, claim_text: str, claim_date: Optional[str]) -> List[Dict[str, Any]]:
         query = self.extract_clean_query(claim_text)
         fallback_query = self.extract_fallback_query(claim_text)
         if not query:
@@ -408,12 +503,12 @@ class TemporalWebRetriever:
             if not chunks and hit.get("snippet") and len(hit["snippet"]) >= self.min_chunk_length:
                 chunks = [hit["snippet"]]
 
+            chunks = [c for c in chunks if not cites_fact_checker(c)]
+            doc_id = hashlib.sha1(url.encode("utf-8")).hexdigest()[:10]
             for i, chunk in enumerate(chunks):
-                doc_uuid = uuid4().hex[:8]
                 candidates.append({
-                    "id": f"web_{doc_uuid}_{i}",
+                    "id": f"web_{doc_id}_{i}",
                     "text": chunk,
-                    "label": 1,  # Birincil haber/resmi kaynak doğru olgu kabul edilir
                     "sim": 0.85,
                     "rerank_score": 1.5,
                     "sig_rerank": 0.82,
@@ -421,7 +516,7 @@ class TemporalWebRetriever:
                     "source_url": url,
                     "publisher": publisher,
                     "published_at": published_at,
-                    "evidence_id": f"web_{doc_uuid}",
+                    "evidence_id": f"web_{doc_id}",
                     "label_provenance": "temporal_web_retrieval",
                     "ingested_at": datetime.now(timezone.utc).isoformat()
                 })
