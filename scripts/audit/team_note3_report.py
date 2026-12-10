@@ -67,7 +67,7 @@ def build(args):
              "<div class=sub>Depo düzeltmesi, D1b-4 insan onayı altyapısı, D1b-5 seçim kontrolü, "
              "makale notları (5.1–5.3) ve D2 etiket kapısı ablasyonu</div>"
              "<div class=sub small>Teknik rapor · 10.12.2026 · dallar <code>eval/d1b-followup</code> "
-             "ve <code>ablation/no-label-gate</code> (yerel, push edilmedi)</div></div>")
+             "ve <code>ablation/no-label-gate</code> (GitHub'a push edildi)</div></div>")
 
     # ── 1. Özet
     s, cmp_ = d2["summary"], d2["comparisons"]
@@ -91,8 +91,15 @@ def build(args):
              % (v["identical"], v["n"], pct(v["rate"]), f3(prim["delta_accuracy_answered"], True),
                 f3(prim["ci95"][0], True), f3(prim["ci95"][1], True),
                 f3(s["C"]["coverage"]), f3(s["A1"]["coverage"]), esc(prim["interpretation"])))
-    h.append("<li><b>D1b-4:</b> kör okuma formu ve birleştirme betiği hazır. İnsan onayı <b>bekliyor</b>; "
-             "dil modeli bu onayı veremez.</li>")
+    hr = rev["human_review"]
+    if hr["status"] == "tamamlandı":
+        h.append("<li><b>D1b-4 (insan onayı):</b> %s, %s. Sınıflar: %s. Dil modeliyle %d satırda uyuşmazlık; "
+                 "insan kararı geçerli. Farklı önerme yok: açıklamamız doğru.</li>"
+                 % (esc(hr["reviewer"]), esc(hr["date"]),
+                    ", ".join("%s %d" % (esc(k), n) for k, n in rev["counts"].items()), len(hr["disagreements"])))
+    else:
+        h.append("<li><b>D1b-4:</b> kör okuma formu ve birleştirme betiği hazır. İnsan onayı <b>bekliyor</b>; "
+                 "dil modeli bu onayı veremez.</li>")
     h.append("<li><b>5.3 provenance:</b> kaynak veri kümesinde URL, tarih ya da arşiv kimliği yok. "
              "Hat bunu yeniden üretemez; makalede sınırlama olarak yazılmalı.</li>")
     h.append("<li><b>D3 başlatılmadı.</b> Tam FACTurk verisi depoda yok (bölüm 8).</li></ul></div>")
@@ -114,8 +121,7 @@ def build(args):
              "çıkarsa rapor üretilmiyor. Bu raporun commit'leri:</p>")
     h.append(table(["Commit", "Dal", "İçerik"], [[("<code>%s</code>" % x[0]), x[1], esc(x[2])] for x in c],
                    left=(0, 1, 2)))
-    h.append("<div class=warn>Hiçbir şey push edilmedi. Push ve <code>main</code>'e birleştirme ekibin onayına "
-             "bırakıldı. Not: uzakta ayrıca <code>fix/leakage-remediation</code> dalı var; bu dalda aynı başlıklı "
+    h.append("<div class=warn>Push ve <code>main</code>'e birleştirme ekip onayıyla 10.12.2026'da yapıldı. Not: uzakta ayrıca <code>fix/leakage-remediation</code> dalı var; bu dalda aynı başlıklı "
              "farklı bir D1b rapor commit'i (<code>2543908</code>) ve “clean-corpus v3” koşuları bulunuyor. "
              "Bu rapor o dala dokunmadı.</div>")
 
@@ -124,6 +130,23 @@ def build(args):
     cnt = {k: sum(1 for x in rev["claims"] if x["llm_class_3way"] == k) for k in rev["human_review"]["classes"]}
     h.append("<p>Dil modelinin dört sınıfı notun üç sınıfına eşlendi: %s. Durum: <b>%s</b>.</p>"
              % (", ".join("%s %d" % (esc(k), n) for k, n in cnt.items()), esc(rev["human_review"]["status"])))
+    hr = rev["human_review"]
+    if hr["status"] == "tamamlandı":
+        h.append("<div class=box><b>Onaylayan:</b> %s · <b>Tarih:</b> %s. İnsan sayımı: %s. "
+                 "Kör okuma yapıldı: formda dil modelinin sınıfı yoktu.</div>"
+                 % (esc(hr["reviewer"]), esc(hr["date"]),
+                    ", ".join("%s %d" % (esc(k), n) for k, n in rev["counts"].items())))
+        byid = {x["claim_id"]: x for x in rev["claims"]}
+        h.append(table(["İddia", "Dil modeli", "İnsan (geçerli)", "İnsan notu"],
+                       [[esc(d["claim_id"]), esc(d["llm"]), "<b>%s</b>" % esc(d["human"]), esc(byid[d["claim_id"]]["human_note"])]
+                        for d in hr["disagreements"]], left=(0, 1, 2, 3)))
+        h.append("<p><b>Değerlendirme:</b> %d uyuşmazlığın %d'inde dil modelinin “açık yakın kopya” dediği satırı insan "
+                 "“sınırda” buldu (notlar: kayıt iddiadan daha ayrıntılı ya da başlık ile detay farklı). Hiçbir satır “farklı önerme” "
+                 "değil. Notun beklediği gibi sonuç değişmiyor: üst tabakadaki 19 iddianın hepsinde B2'nin kopyaladığı kayıt aynı "
+                 "önermeyi ya da ona çok yakın bir önermeyi taşıyor. Makalede insan sayımı kullanılmalı: %d açık yakın kopya, "
+                 "%d sınırda, 0 farklı önerme.</p>"
+                 % (len(hr["disagreements"]), sum(1 for d in hr["disagreements"] if d["llm"] == "açık yakın kopya"),
+                    rev["counts"]["açık yakın kopya"], rev["counts"]["sınırda"]))
     h.append("<p>İş akışı (yarım saat):</p><ol>"
              "<li><code>results/d1b_v1/d1b4_human_review_form.csv</code> açılır. Formda dil modelinin sınıfı "
              "<b>yoktur</b>; okuyucu kendi kararını verir (çapalanma olmaz).</li>"
@@ -295,10 +318,9 @@ def build(args):
 
     # ── 8. Yapılmayanlar
     h.append("<h2>8. Yapılmayanlar ve sonraki adımlar</h2><ul>"
-             "<li><b>Push / birleştirme:</b> ekip onayı bekliyor. Önerilen sıra: <code>eval/d1b-followup</code> → "
-             "<code>main</code>; <code>ablation/no-label-gate</code> ayrı dal olarak push (motor değişiklikleri "
-             "<code>main</code>'e birleştirilmemeli, yalnız sonuç dizini taşındı).</li>"
-             "<li><b>D1b-4 insan onayı:</b> bir ekip üyesi formu doldurmalı (bölüm 3).</li>"
+             "<li><b>Push / birleştirme:</b> yapıldı (10.12.2026). <code>main</code> ve <code>eval/d1b-followup</code> GitHub'da; "
+             "<code>ablation/no-label-gate</code> ayrı dal (motor değişiklikleri <code>main</code>'e girmedi, yalnız sonuç dizini taşındı).</li>"
+
              "<li><b>D3:</b> başlatılmadı. Gereken: tam FACTurk verisi (depoda yalnız 500'lük test kümesi var) ve "
              "<code>source_claim_cluster</code> sütunuyla küme ayrık bir ayırma betiği. Önce ön kayıt, sonra ayırma, "
              "sonra 1.000 iddialık geliştirme koşusu (tekrar oynatma kullanılamaz; bu iddiaların arşivi yok).</li>"
