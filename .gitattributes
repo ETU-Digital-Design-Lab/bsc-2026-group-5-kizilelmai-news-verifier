@@ -3,3 +3,6 @@
 
 # Frozen corpora are hashed byte-for-byte; never convert line endings.
 data/corpus_snapshots/**/*.csv -text
+
+# D3 development split is hashed in its manifest.
+data/external_benchmark/facturk_dev_1000.csv -text
