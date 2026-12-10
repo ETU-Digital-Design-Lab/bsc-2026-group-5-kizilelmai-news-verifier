@@ -3,6 +3,7 @@
 Tarih: 10 Aralık 2026 · Dal: `main` · Hazırlayan: KızılelmAI ekibi
 
 Ön kayıtlar:
+
 * `docs/preregistration/2026-12-10_temiz_korpus_on_kayit.md`
 * `docs/preregistration/2026-12-10_D3_gelistirme_protokolu.md`
 * `docs/preregistration/2026-12-10_D3_test_on_kayit.md`
@@ -14,9 +15,11 @@ Tarih: 10 Aralık 2026 · Dal: `main` · Hazırlayan: KızılelmAI ekibi
    v17'nin %70,87 doğruluk / %46 kapsama sonucu korunamıyor.
 2. **Temiz kurulumda ölçülen sistem** (temiz haber korpusu, iddia tarihine kadar yayımlanmış web
    haberleri, geliştirme kümesinde seçilmiş kural) donmuş 500 iddiada şu sonucu verdi:
-   * 29 iddiaya cevap verdi (%5,8).
-   * Bu iddialarda doğruluk %62,1, dengeli doğruluk 0,566 [%95 GA 0,424; 0,714].
-   * Ön kayıtlı yorum: **sonuçsuz**, şanstan ayırt edilemez.
+
+    * 29 iddiaya cevap verdi (%5,8).
+    * Bu iddialarda doğruluk %62,1, dengeli doğruluk 0,566 [%95 GA 0,424; 0,714].
+    * Ön kayıtlı yorum: **sonuçsuz**, şanstan ayırt edilemez.
+
 3. **Yeni bir bulgu:** temiz korpusta yeniden sıralayıcı puanı kararın doğruluğunu öngörmüyor.
    AUROC geliştirmede 0,43, testte 0,40. Ekip notu 2'deki "doğru kararlarda medyan 0,50,
    yanlışlarda 0,21" ilişkisi sızıntılı kayıtlardan geliyordu. Bu bulgu makalenin ana tezini
@@ -107,12 +110,14 @@ ve tarihten sonraki haberler) gelmesidir. Temiz korpus sonuçları (§4, §6) bu
   **Sapma:** yalnız 416 DOĞRU küme uygun olduğu için küme dengeli değil. Bu yüzden seçim
   dengeli doğrulukla yapıldı.
 * **Yeni bileşenler:**
-  * Aktarım koruması: iddiaya en yakın cümle onu yalnızca aktarıyorsa ("iddia edildi",
+
+    * Aktarım koruması: iddiaya en yakın cümle onu yalnızca aktarıyorsa ("iddia edildi",
     "paylaşıldı", "sosyal medyada" vb.), o pasaj destek sayılmaz; çelişki sayılmaya devam eder.
-  * İddia çekirdeği NLI: "Bir X hesabı tarafından paylaşılan…" ve "… iddia edildi" çerçevesi
+    * İddia çekirdeği NLI: "Bir X hesabı tarafından paylaşılan…" ve "… iddia edildi" çerçevesi
     NLI hipotezinden atılır.
-  * Çoklu sorgulu web araması: iddia çekirdeği, özel adlar ve sayılar, kısa baş sorgusu.
-  * Yeniden sıralama kapısı: ekip notu 2'deki öneri.
+    * Çoklu sorgulu web araması: iddia çekirdeği, özel adlar ve sayılar, kısa baş sorgusu.
+    * Yeniden sıralama kapısı: ekip notu 2'deki öneri.
+
 * **Protokol:** çalışma noktası, sonuç görülmeden yazılan bir kuralla seçildi. Kural: en az 50
   cevaplanan iddiada dengeli doğruluk ≥ 0,70 olan en yüksek kapsama; olmazsa en yüksek dengeli
   doğruluk.
@@ -167,11 +172,13 @@ Sistemin cevapladığı 29 iddiada eşleştirilmiş karşılaştırma (`results/
 | Sistem − B0 / B2-dense (v3) | %58,6 | +0,17 [−0,03; +0,34] | 1,00 |
 
 Referans (aynı iddialar üzerinde, yalnız bağlam için):
+
 * v17 (sızıntılı): 230/500 cevap, %70,9 doğruluk.
 * 10 Aralık temiz web koşusu: 29/400 cevap, %75,9 doğruluk, YANLIŞ recall 2/8. O koşunun
   eşikleri 100 iddialık küçük bir dev kümesinde seçilmişti.
 
 İkincil analizler (`results/d3_test/secondary_ranking.json`):
+
 * Yeniden sıralayıcı puanı ile doğruluk arasında AUROC 0,40. Dev değeri 0,43 olduğu için
   bulgu doğrulandı.
 * Aktarım koruması kapalı olsaydı aynı koşu 39 iddiaya %51,3 doğrulukla cevap verirdi.
