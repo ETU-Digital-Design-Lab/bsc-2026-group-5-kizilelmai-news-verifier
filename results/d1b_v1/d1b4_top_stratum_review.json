@@ -1,11 +1,10 @@
 {
   "description": "D1b-4 üst tabaka nitel kontrolü. Ölçüt ön kayıtta (docs/preregistration/2026-12-09_D1b_on_kayit.md) metinlere bakılmadan sabitlendi.",
-  "annotator": "Claude (dil modeli) tarafından okunup sınıflandırıldı; ekip üyesinin elle onayı bekleniyor.",
+  "annotator": "İnsan: İbrahim Sinan Akbulut (2026-12-10). Dil modeli sınıfları llm_class alanında korunur.",
   "counts": {
-    "yakın kopya": 17,
-    "yakın kopya (sınırda)": 2,
-    "aynı konu, farklı önerme": 0,
-    "ilgisiz": 0
+    "açık yakın kopya": 13,
+    "sınırda": 6,
+    "farklı önerme": 0
   },
   "claims": [
     {
@@ -23,8 +22,12 @@
       "b2_record_text": "TRT Spor'da yayınlanan Fas - Kanada maçının devre arasında karşılaşmanın spikeri değiştirilmiş.",
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-True",
-      "class": "yakın kopya",
-      "note": ""
+      "class": "açık yakın kopya",
+      "note": "",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": "açık yakın kopya",
+      "human_note": "söylenen ve kanıt aynı"
     },
     {
       "claim_id": "FACTURK-0089",
@@ -41,8 +44,12 @@
       "b2_record_text": "Çin'in Doğu Türkistan politikaları ile ilgili meclise sunulan araştırma önergesinin AK Partili vekillerce reddedildiği iddia edildi.",
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-True",
-      "class": "yakın kopya",
-      "note": ""
+      "class": "açık yakın kopya",
+      "note": "",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": "açık yakın kopya",
+      "human_note": "söylenen ve kanıt aynı"
     },
     {
       "claim_id": "FACTURK-0104",
@@ -59,8 +66,12 @@
       "b2_record_text": "Sosyal medyada paylaşılan video ile, Japonya’da metronun yoğun saatlerinde görevlilerin yolcuları metroya sığdırmaya çalıştığı iddia edildi",
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-True",
-      "class": "yakın kopya",
-      "note": ""
+      "class": "sınırda",
+      "note": "",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": "sınırda",
+      "human_note": "başlık ile detay farklı"
     },
     {
       "claim_id": "FACTURK-0107",
@@ -77,8 +88,12 @@
       "b2_record_text": "Eski Ukrayna güzeli Anastasiia Lenna, Rusya'ya karşı üşkesi Ukrayna'yı savunmak üzere eline silah aldı. Lenna, orduya katıldığını Instagram hesabından duyurdu.Ukraynalı güzellik kraliçesi Anastasiia Lenna, Rus işgaline karşı savaşmak için orduya katıldı.",
       "b2_record_publisher": "MIDE22 Research Dataset",
       "b2_record_label_provenance_url": "https://huggingface.co/datasets/ogozcelik/turkish-fake-news-detection",
-      "class": "yakın kopya",
-      "note": "B2 kaydı NN kaydından farklı (Koşu C'de üst tabakada değil). İki kayıt da aynı önerme. Kayıt kaynağı MIDE22 veri kümesi."
+      "class": "sınırda",
+      "note": "B2 kaydı NN kaydından farklı (Koşu C'de üst tabakada değil). İki kayıt da aynı önerme. Kayıt kaynağı MIDE22 veri kümesi.",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": "sınırda",
+      "human_note": "içerik daha ayrıntılı"
     },
     {
       "claim_id": "FACTURK-0108",
@@ -95,8 +110,12 @@
       "b2_record_text": "Sosyal medyada paylaşılan videonun, iki Türk’ün ABD’deki bir mahkemede yargılandığını gösterdiği iddia edildi.",
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-True",
-      "class": "yakın kopya",
-      "note": ""
+      "class": "açık yakın kopya",
+      "note": "",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": "açık yakın kopya",
+      "human_note": "içerik başlık aynı"
     },
     {
       "claim_id": "FACTURK-0125",
@@ -113,8 +132,12 @@
       "b2_record_text": "Sosyal medyada paylaşılan bir resmin, Bulgar ve Yunan askerleri Türk askerin fesine haç çizerken gösterdiği iddia edildi.",
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-True",
-      "class": "yakın kopya",
-      "note": ""
+      "class": "açık yakın kopya",
+      "note": "",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": "açık yakın kopya",
+      "human_note": "içerik ve başlık aynı"
     },
     {
       "claim_id": "FACTURK-0179",
@@ -131,8 +154,12 @@
       "b2_record_text": "Mekke'de günlerce süren yağışların ardından ovalar ve dağların yeşillendiği iddia edildi.",
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-True",
-      "class": "yakın kopya",
-      "note": ""
+      "class": "açık yakın kopya",
+      "note": "",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": "açık yakın kopya",
+      "human_note": "içerik ve başlık aynı"
     },
     {
       "claim_id": "FACTURK-0247",
@@ -149,8 +176,12 @@
       "b2_record_text": "Sosyal medyada paylaşılan videodaki bir rahibin “Şişman kadınlar cennete gidemez” dediği için sahneden atıldığı iddia edildi.",
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-False",
-      "class": "yakın kopya (sınırda)",
-      "note": "Kayıt ek bir alt önerme taşıyor ('sahneden atıldığı'). Çekirdek önerme aynı."
+      "class": "açık yakın kopya",
+      "note": "Kayıt ek bir alt önerme taşıyor ('sahneden atıldığı'). Çekirdek önerme aynı.",
+      "llm_class": "yakın kopya (sınırda)",
+      "llm_class_3way": "sınırda",
+      "human_class": "açık yakın kopya",
+      "human_note": "içerik ve başlık aynı"
     },
     {
       "claim_id": "FACTURK-0252",
@@ -167,8 +198,12 @@
       "b2_record_text": "Sosyal medyada sıklıkla paylaşılan haberlerde NASA astronotu Sunita Williams’ın, Ay’dan döndükten sonra din değiştirdiği ve Müslüman olduğu iddia edildi.",
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-False",
-      "class": "yakın kopya",
-      "note": ""
+      "class": "açık yakın kopya",
+      "note": "",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": "açık yakın kopya",
+      "human_note": "içerik ve başlık aynı"
     },
     {
       "claim_id": "FACTURK-0296",
@@ -185,8 +220,12 @@
       "b2_record_text": "Sosyal medyada ve haber sitelerinde 1954’te kurulan Tuzla Cip Fabrikası’yla ilgili iddialar yayıldı.",
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-True",
-      "class": "yakın kopya",
-      "note": ""
+      "class": "açık yakın kopya",
+      "note": "",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": "açık yakın kopya",
+      "human_note": "içerik ve başlık aynı"
     },
     {
       "claim_id": "FACTURK-0312",
@@ -203,8 +242,12 @@
       "b2_record_text": "Haber sitelerinde paylaşılan bir iddiaya göre vegan beslenen iş insanı Ali Bıdı dışkısını bağışlayarak öğrencilere burs sağlıyor.",
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-True",
-      "class": "yakın kopya",
-      "note": ""
+      "class": "sınırda",
+      "note": "",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": "sınırda",
+      "human_note": "içerik açıklanmış"
     },
     {
       "claim_id": "FACTURK-0316",
@@ -221,8 +264,12 @@
       "b2_record_text": "Sosyal medya ve haber sitelerinde yer alan bir paylaşıma göre TRT Haber televizyonu ekranında 19 Mayıs Cumhuriyet Bayramı kutlu olsun ibaresi yer aldı.",
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-True",
-      "class": "yakın kopya",
-      "note": ""
+      "class": "açık yakın kopya",
+      "note": "",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": "açık yakın kopya",
+      "human_note": "içerik ve başlık aynı"
     },
     {
       "claim_id": "FACTURK-0321",
@@ -239,8 +286,12 @@
       "b2_record_text": "Paylaşılan videonun Britanya’da uygulanan ‘domuz terapisini’ gösterdiği iddia edildi.",
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-False",
-      "class": "yakın kopya",
-      "note": ""
+      "class": "açık yakın kopya",
+      "note": "",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": "açık yakın kopya",
+      "human_note": "içerik ve başlık aynı"
     },
     {
       "claim_id": "FACTURK-0344",
@@ -257,8 +308,12 @@
       "b2_record_text": "Sosyal medyada bir hesap tarafından paylaşılan iddiaya göre Star TV bülteni sırasında Etnospor Kültür Festivali için “16 ülkeden 10 sporcu katılıyor” şeklinde bir alt bant kullandı.",
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-True",
-      "class": "yakın kopya",
-      "note": ""
+      "class": "sınırda",
+      "note": "",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": "sınırda",
+      "human_note": "içerik daha ayrıntılı"
     },
     {
       "claim_id": "FACTURK-0371",
@@ -275,8 +330,12 @@
       "b2_record_text": "Sedat Peker ve Hadi Özışık arasında geçen görüntülü konuşma güncel. Mekandaki detaylar incelendiğinde Özışık’ın Social Lounge kafede olduğu teyit edilebiliyor.",
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-True",
-      "class": "yakın kopya",
-      "note": ""
+      "class": "sınırda",
+      "note": "",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": "sınırda",
+      "human_note": "etiket sohbette bildirildi (10.12.2026)"
     },
     {
       "claim_id": "FACTURK-0393",
@@ -293,8 +352,12 @@
       "b2_record_text": "Sosyal medyada Adalet Mitingi'nin fotoğrafını paylaşmak isteyen bazı CHP milletvekillerinin yanlışlıkla Kazlıçeşme Mitingi fotoğrafı paylaştığı iddia edildi",
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-True",
-      "class": "yakın kopya",
-      "note": ""
+      "class": "açık yakın kopya",
+      "note": "",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": "açık yakın kopya",
+      "human_note": "içerik ve başlık aynı"
     },
     {
       "claim_id": "FACTURK-0413",
@@ -311,8 +374,12 @@
       "b2_record_text": "Bir süredir sosyal medyada dolaşan paylaşımlarda tasarruflu ampullerin cıva içerdiği ve kırılması durumunda zehirlenmeye sebep olabileceği iddia edildi.",
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-True",
-      "class": "yakın kopya",
-      "note": ""
+      "class": "açık yakın kopya",
+      "note": "",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": "açık yakın kopya",
+      "human_note": "içerik ve başlık aynı"
     },
     {
       "claim_id": "FACTURK-0474",
@@ -329,8 +396,12 @@
       "b2_record_text": "Sosyal medyada paylaşılan bir iddiaya göre, Türkiye’de bulunan Starbucks şubeleri diğer Avrupa ülkelerinde bulunan şubelere göre çok daha fazla.",
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-True",
-      "class": "yakın kopya (sınırda)",
-      "note": "İddia metni başlık gibi belirsiz ('sayıları hakkındaki iddialar'). Kayıt somut önermeyi veriyor. Aynı doğrulama konusu."
+      "class": "sınırda",
+      "note": "İddia metni başlık gibi belirsiz ('sayıları hakkındaki iddialar'). Kayıt somut önermeyi veriyor. Aynı doğrulama konusu.",
+      "llm_class": "yakın kopya (sınırda)",
+      "llm_class_3way": "sınırda",
+      "human_class": "sınırda",
+      "human_note": "içerik daha ayrıntılı"
     },
     {
       "claim_id": "FACTURK-0500",
@@ -347,8 +418,60 @@
       "b2_record_text": "Sosyal medyada paylaşılan fotoğrafların Pakistan’da poşetlerle evlere taşınan doğalgazı gösterdiği iddia edildi.",
       "b2_record_publisher": "Teyit / Dogruluk Payi Arşivi",
       "b2_record_label_provenance_url": "https://TeyitOrg-True",
-      "class": "yakın kopya",
-      "note": ""
+      "class": "açık yakın kopya",
+      "note": "",
+      "llm_class": "yakın kopya",
+      "llm_class_3way": "açık yakın kopya",
+      "human_class": "açık yakın kopya",
+      "human_note": "içerik ve başlık aynı"
     }
-  ]
+  ],
+  "human_review": {
+    "status": "tamamlandı",
+    "reviewer": "İbrahim Sinan Akbulut",
+    "date": "2026-12-10",
+    "classes": [
+      "açık yakın kopya",
+      "sınırda",
+      "farklı önerme"
+    ],
+    "rule": "İnsan kararı geçerlidir. Dil modeliyle uyuşmayan satırlar raporda yazılır.",
+    "disagreements": [
+      {
+        "claim_id": "FACTURK-0104",
+        "llm": "açık yakın kopya",
+        "human": "sınırda"
+      },
+      {
+        "claim_id": "FACTURK-0107",
+        "llm": "açık yakın kopya",
+        "human": "sınırda"
+      },
+      {
+        "claim_id": "FACTURK-0247",
+        "llm": "sınırda",
+        "human": "açık yakın kopya"
+      },
+      {
+        "claim_id": "FACTURK-0312",
+        "llm": "açık yakın kopya",
+        "human": "sınırda"
+      },
+      {
+        "claim_id": "FACTURK-0344",
+        "llm": "açık yakın kopya",
+        "human": "sınırda"
+      },
+      {
+        "claim_id": "FACTURK-0371",
+        "llm": "açık yakın kopya",
+        "human": "sınırda"
+      }
+    ]
+  },
+  "counts_llm_3way": {
+    "açık yakın kopya": 17,
+    "sınırda": 2,
+    "farklı önerme": 0
+  }
 }

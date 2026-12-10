@@ -1,0 +1,31 @@
+kosu   cev.  kapsama dogruluk  makroF1
+v17     230   0.4600   0.7087   0.7078
+C       228   0.4560   0.7149   0.7140
+A1      255   0.5100   0.6980   0.6980
+A2      252   0.5040   0.6944   0.6944
+
+Gecerlilik C~v17: 482/500 ayni (0.9640) -> GECTI
+A1-C    dAcc -0.0169 [-0.0705; +0.0347]  dKapsama +0.0540  McNemar p=0.1637 (n=217)
+A2-C    dAcc -0.0205 [-0.0710; +0.0321]  dKapsama +0.0480  McNemar p=0.1227 (n=217)
+A1-v17  dAcc -0.0107 [-0.0653; +0.0439]  dKapsama +0.0500  McNemar p=0.1637 (n=217)
+A2-A1   dAcc -0.0036 [-0.0238; +0.0149]  dKapsama -0.0060  McNemar p=1.0000 (n=245)
+
+Birincil yorum: belirsiz
+
+Kosu B dilimleri (dilim, n, kapsama, dogruluk, makroF1, dF1 vs B2, GA, p):
+  v17  sim <= 0.8385               167  0.389  0.708  0.707  +0.258 [0.1072; 0.4051] 0.00459
+  v17  0.8385 < sim <= 0.8553      167  0.353  0.644  0.640  +0.300 [0.1073; 0.4791] 0.00684
+  v17  sim > 0.8553                166  0.639  0.745  0.740  -0.135 [-0.2431; -0.0195] 0.03496
+  C    sim <= 0.8385               167  0.383  0.719  0.718  +0.262 [0.1121; 0.4073] 0.00459
+  C    0.8385 < sim <= 0.8553      167  0.365  0.639  0.634  +0.291 [0.1143; 0.4657] 0.00684
+  C    sim > 0.8553                166  0.621  0.757  0.751  -0.131 [-0.2436; -0.022] 0.04252
+  A1   sim <= 0.8385               167  0.407  0.735  0.734  +0.281 [0.1354; 0.4263] 0.00191
+  A1   0.8385 < sim <= 0.8553      167  0.431  0.667  0.639  +0.241 [0.0812; 0.3897] 0.00617
+  A1   sim > 0.8553                166  0.693  0.696  0.690  -0.197 [-0.2967; -0.0959] 0.00066
+  A2   sim <= 0.8385               167  0.401  0.731  0.730  +0.282 [0.1297; 0.4237] 0.00191
+  A2   0.8385 < sim <= 0.8553      167  0.413  0.667  0.629  +0.214 [0.0464; 0.3715] 0.01402
+  A2   sim > 0.8553                166  0.699  0.690  0.684  -0.204 [-0.3041; -0.1025] 0.00043
+
+Web tekrar oynatma: {"C": {"claims_requesting_web": 399, "claims_using_web_evidence": 187, "v17_claims_using_web_evidence": 187, "requested_but_no_archive": 212, "used_web_here_not_in_v17": 0, "used_web_in_v17_not_here": 0}, "A1": {"claims_requesting_web": 368, "claims_using_web_evidence": 171, "v17_claims_using_web_evidence": 187, "requested_but_no_archive": 197, "used_web_here_not_in_v17": 0, "used_web_in_v17_not_here": 16}, "A2": {"claims_requesting_web": 366, "claims_using_web_evidence": 171, "v17_claims_using_web_evidence": 187, "requested_but_no_archive": 195, "used_web_here_not_in_v17": 0, "used_web_in_v17_not_here": 16}}
+
+-> results/ablation_nolabel_v1/d2_comparison.json

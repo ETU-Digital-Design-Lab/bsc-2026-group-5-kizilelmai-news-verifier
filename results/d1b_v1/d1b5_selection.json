@@ -1,0 +1,114 @@
+{
+  "prereg": "docs/preregistration/2026-12-10_D1b5_secim_kontrolu_on_kayit.md",
+  "seed": 20260908,
+  "n_perm": 2000,
+  "cuts": [
+    0.8385393619537354,
+    0.8553047180175781
+  ],
+  "n_claims": 500,
+  "p_definition": "(1 + #{|null-E| >= |obs-E|}) / (n_perm + 1), E = stratum accuracy",
+  "baselines": {
+    "B2": [
+      {
+        "n_stratum": 167,
+        "n_answered": 65,
+        "n_abstained": 102,
+        "acc_answered_observed": 0.4615,
+        "acc_abstained": 0.549,
+        "acc_stratum_expected": 0.515,
+        "diff_observed_minus_expected": -0.0534,
+        "null_q025": 0.4154,
+        "null_q975": 0.6,
+        "null_mean": 0.5132,
+        "n_null_as_or_more_extreme": 658,
+        "p_two_sided": 0.32934,
+        "label": "sim <= 0.8385",
+        "p_holm": 0.65868
+      },
+      {
+        "n_stratum": 167,
+        "n_answered": 59,
+        "n_abstained": 108,
+        "acc_answered_observed": 0.3559,
+        "acc_abstained": 0.537,
+        "acc_stratum_expected": 0.4731,
+        "diff_observed_minus_expected": -0.1171,
+        "null_q025": 0.3729,
+        "null_q975": 0.5763,
+        "null_mean": 0.4732,
+        "n_null_as_or_more_extreme": 59,
+        "p_two_sided": 0.02999,
+        "label": "0.8385 < sim <= 0.8553",
+        "p_holm": 0.08997
+      },
+      {
+        "n_stratum": 166,
+        "n_answered": 106,
+        "n_abstained": 60,
+        "acc_answered_observed": 0.8774,
+        "acc_abstained": 0.8167,
+        "acc_stratum_expected": 0.8554,
+        "diff_observed_minus_expected": 0.0219,
+        "null_q025": 0.8208,
+        "null_q975": 0.8962,
+        "null_mean": 0.8556,
+        "n_null_as_or_more_extreme": 732,
+        "p_two_sided": 0.36632,
+        "label": "sim > 0.8553",
+        "p_holm": 0.65868
+      }
+    ],
+    "B2-dense": [
+      {
+        "n_stratum": 167,
+        "n_answered": 65,
+        "n_abstained": 102,
+        "acc_answered_observed": 0.4923,
+        "acc_abstained": 0.5098,
+        "acc_stratum_expected": 0.503,
+        "diff_observed_minus_expected": -0.0107,
+        "null_q025": 0.4,
+        "null_q975": 0.6,
+        "null_mean": 0.5016,
+        "n_null_as_or_more_extreme": 1732,
+        "p_two_sided": 0.86607,
+        "label": "sim <= 0.8385",
+        "p_holm": 0.86607
+      },
+      {
+        "n_stratum": 167,
+        "n_answered": 59,
+        "n_abstained": 108,
+        "acc_answered_observed": 0.4576,
+        "acc_abstained": 0.6111,
+        "acc_stratum_expected": 0.5569,
+        "diff_observed_minus_expected": -0.0993,
+        "null_q025": 0.4576,
+        "null_q975": 0.661,
+        "null_mean": 0.5573,
+        "n_null_as_or_more_extreme": 152,
+        "p_two_sided": 0.07646,
+        "label": "0.8385 < sim <= 0.8553",
+        "p_holm": 0.22938
+      },
+      {
+        "n_stratum": 166,
+        "n_answered": 106,
+        "n_abstained": 60,
+        "acc_answered_observed": 0.8868,
+        "acc_abstained": 0.7833,
+        "acc_stratum_expected": 0.8494,
+        "diff_observed_minus_expected": 0.0374,
+        "null_q025": 0.8113,
+        "null_q975": 0.8962,
+        "null_mean": 0.8494,
+        "n_null_as_or_more_extreme": 229,
+        "p_two_sided": 0.11494,
+        "label": "sim > 0.8553",
+        "p_holm": 0.22988
+      }
+    ]
+  },
+  "primary": "B2"
+}

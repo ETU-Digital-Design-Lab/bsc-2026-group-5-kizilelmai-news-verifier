@@ -168,8 +168,14 @@ def pct_list(xs):
 
 def build() -> str:
     prereg_commit = git("log", "-1", "--format=%h %cd", "--date=format:%d.%m.%Y %H:%M", "--", PREREG)
-    head = git("rev-parse", "--short", "HEAD")
-    runs = {k: (load(STRATA / (old + ".json")), load(OUT / (new + ".json"))) for k, _, old, new in RUNS}
+    # Sonuc commit'i: sonuc JSON'larini son degistiren commit. HEAD kullanilmaz;
+    # rapor sonuclar commit'lenmeden uretilirse HEAD on kayit commit'ini gosterir
+    # (ekip notu 3, bolum 2). Iki hash farkli degilse rapor uretilmez.
+    head = git("log", "-1", "--format=%h %cd", "--date=format:%d.%m.%Y %H:%M", "--",
+               str(OUT / "curve_nn_b2.json"), str(OUT / "dense_run_B.json"))
+    if not head or head.split()[0] == prereg_commit.split()[0]:
+        raise SystemExit("Sonuclar on kayittan ayri bir commit'te degil; once sonuclari commit'leyin.")
+    runs ={k: (load(STRATA / (old + ".json")), load(OUT / (new + ".json"))) for k, _, old, new in RUNS}
     dense = load(OUT / "b2_dense_summary.json")
     c_main = load(OUT / "curve_nn_b2.json")
     c_dense = load(OUT / "curve_nn_b2dense.json")
@@ -187,7 +193,7 @@ def build() -> str:
     h = ["<!DOCTYPE html><html lang=tr><head><meta charset=utf-8><title>D1b Test Raporu</title><style>%s</style></head><body>" % CSS]
     h.append("<div class=cover><h1>KızılelmAI — D1b Test Raporu</h1>"
              "<div class=sub>Ekip notu 2, bölüm 2: sürekli eğri, bağımsız B2 varyantı, birincil tabakalayıcı, üst tabaka nitel kontrolü</div>"
-             "<div class=sub small>%s · dal <code>eval/d1b</code> · HEAD <code>%s</code> · ön kayıt commit'i <code>%s</code></div></div>"
+             "<div class=sub small>%s · dal <code>main</code> · sonuç commit'i <code>%s</code> · ön kayıt commit'i <code>%s</code></div></div>"
              % (today, esc(head), esc(prereg_commit)))
 
     # ── 1. Özet
