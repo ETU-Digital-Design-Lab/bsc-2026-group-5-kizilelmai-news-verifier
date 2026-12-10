@@ -1,2 +1,5 @@
 *.safetensors filter=lfs diff=lfs merge=lfs -text
 *.npy filter=lfs diff=lfs merge=lfs -text
+
+# Frozen corpora are hashed byte-for-byte; never convert line endings.
+data/corpus_snapshots/**/*.csv -text
