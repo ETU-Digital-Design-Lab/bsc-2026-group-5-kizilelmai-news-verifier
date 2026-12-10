@@ -1,0 +1,2006 @@
+{
+  "threshold": 0.95,
+  "neighbors": [
+    {
+      "claim_id": "FACTURK-0481",
+      "record_id": "18274",
+      "cosine_similarity": 0.8349196314811707
+    },
+    {
+      "claim_id": "FACTURK-0361",
+      "record_id": "6412",
+      "cosine_similarity": 0.8349992632865906
+    },
+    {
+      "claim_id": "FACTURK-0094",
+      "record_id": "5418",
+      "cosine_similarity": 0.8297192454338074
+    },
+    {
+      "claim_id": "FACTURK-0319",
+      "record_id": "8291",
+      "cosine_similarity": 0.8170722723007202
+    },
+    {
+      "claim_id": "FACTURK-0260",
+      "record_id": "17910",
+      "cosine_similarity": 0.8379175066947937
+    },
+    {
+      "claim_id": "FACTURK-0082",
+      "record_id": "4452",
+      "cosine_similarity": 0.8424105644226074
+    },
+    {
+      "claim_id": "FACTURK-0439",
+      "record_id": "25194",
+      "cosine_similarity": 0.8368206024169922
+    },
+    {
+      "claim_id": "FACTURK-0344",
+      "record_id": "7650",
+      "cosine_similarity": 0.8263139128684998
+    },
+    {
+      "claim_id": "FACTURK-0130",
+      "record_id": "20413",
+      "cosine_similarity": 0.8318369388580322
+    },
+    {
+      "claim_id": "FACTURK-0191",
+      "record_id": "12175",
+      "cosine_similarity": 0.8258140683174133
+    },
+    {
+      "claim_id": "FACTURK-0466",
+      "record_id": "20506",
+      "cosine_similarity": 0.8281535506248474
+    },
+    {
+      "claim_id": "FACTURK-0230",
+      "record_id": "9813",
+      "cosine_similarity": 0.8242501616477966
+    },
+    {
+      "claim_id": "FACTURK-0051",
+      "record_id": "25581",
+      "cosine_similarity": 0.8221970200538635
+    },
+    {
+      "claim_id": "FACTURK-0448",
+      "record_id": "10141",
+      "cosine_similarity": 0.8266714811325073
+    },
+    {
+      "claim_id": "FACTURK-0414",
+      "record_id": "23684",
+      "cosine_similarity": 0.8241661787033081
+    },
+    {
+      "claim_id": "FACTURK-0262",
+      "record_id": "4452",
+      "cosine_similarity": 0.8337125778198242
+    },
+    {
+      "claim_id": "FACTURK-0287",
+      "record_id": "9633",
+      "cosine_similarity": 0.8280935287475586
+    },
+    {
+      "claim_id": "FACTURK-0306",
+      "record_id": "24043",
+      "cosine_similarity": 0.8409926891326904
+    },
+    {
+      "claim_id": "FACTURK-0386",
+      "record_id": "9101",
+      "cosine_similarity": 0.8379718661308289
+    },
+    {
+      "claim_id": "FACTURK-0447",
+      "record_id": "12671",
+      "cosine_similarity": 0.8122940063476562
+    },
+    {
+      "claim_id": "FACTURK-0300",
+      "record_id": "20439",
+      "cosine_similarity": 0.8342547416687012
+    },
+    {
+      "claim_id": "FACTURK-0380",
+      "record_id": "24184",
+      "cosine_similarity": 0.8386719226837158
+    },
+    {
+      "claim_id": "FACTURK-0493",
+      "record_id": "20769",
+      "cosine_similarity": 0.8502825498580933
+    },
+    {
+      "claim_id": "FACTURK-0356",
+      "record_id": "2889",
+      "cosine_similarity": 0.8287860155105591
+    },
+    {
+      "claim_id": "FACTURK-0357",
+      "record_id": "22896",
+      "cosine_similarity": 0.8314158916473389
+    },
+    {
+      "claim_id": "FACTURK-0132",
+      "record_id": "29016",
+      "cosine_similarity": 0.8414525985717773
+    },
+    {
+      "claim_id": "FACTURK-0463",
+      "record_id": "7178",
+      "cosine_similarity": 0.8375542163848877
+    },
+    {
+      "claim_id": "FACTURK-0367",
+      "record_id": "12005",
+      "cosine_similarity": 0.868150532245636
+    },
+    {
+      "claim_id": "FACTURK-0492",
+      "record_id": "20023",
+      "cosine_similarity": 0.8168843984603882
+    },
+    {
+      "claim_id": "FACTURK-0092",
+      "record_id": "2549",
+      "cosine_similarity": 0.84276282787323
+    },
+    {
+      "claim_id": "FACTURK-0226",
+      "record_id": "6733",
+      "cosine_similarity": 0.8420257568359375
+    },
+    {
+      "claim_id": "FACTURK-0383",
+      "record_id": "16238",
+      "cosine_similarity": 0.8265425562858582
+    },
+    {
+      "claim_id": "FACTURK-0413",
+      "record_id": "21717",
+      "cosine_similarity": 0.8317101001739502
+    },
+    {
+      "claim_id": "FACTURK-0299",
+      "record_id": "16959",
+      "cosine_similarity": 0.8269414305686951
+    },
+    {
+      "claim_id": "FACTURK-0014",
+      "record_id": "19120",
+      "cosine_similarity": 0.8403207659721375
+    },
+    {
+      "claim_id": "FACTURK-0488",
+      "record_id": "6412",
+      "cosine_similarity": 0.8286105394363403
+    },
+    {
+      "claim_id": "FACTURK-0012",
+      "record_id": "29516",
+      "cosine_similarity": 0.8237788677215576
+    },
+    {
+      "claim_id": "FACTURK-0424",
+      "record_id": "19707",
+      "cosine_similarity": 0.8421770334243774
+    },
+    {
+      "claim_id": "FACTURK-0057",
+      "record_id": "29516",
+      "cosine_similarity": 0.8313889503479004
+    },
+    {
+      "claim_id": "FACTURK-0243",
+      "record_id": "15072",
+      "cosine_similarity": 0.8257227540016174
+    },
+    {
+      "claim_id": "FACTURK-0029",
+      "record_id": "824",
+      "cosine_similarity": 0.8160388469696045
+    },
+    {
+      "claim_id": "FACTURK-0189",
+      "record_id": "19871",
+      "cosine_similarity": 0.82328861951828
+    },
+    {
+      "claim_id": "FACTURK-0139",
+      "record_id": "29516",
+      "cosine_similarity": 0.8160069584846497
+    },
+    {
+      "claim_id": "FACTURK-0115",
+      "record_id": "4452",
+      "cosine_similarity": 0.8333271741867065
+    },
+    {
+      "claim_id": "FACTURK-0237",
+      "record_id": "26201",
+      "cosine_similarity": 0.8232410550117493
+    },
+    {
+      "claim_id": "FACTURK-0196",
+      "record_id": "18352",
+      "cosine_similarity": 0.8303605318069458
+    },
+    {
+      "claim_id": "FACTURK-0027",
+      "record_id": "16866",
+      "cosine_similarity": 0.8472734689712524
+    },
+    {
+      "claim_id": "FACTURK-0008",
+      "record_id": "15500",
+      "cosine_similarity": 0.8422290086746216
+    },
+    {
+      "claim_id": "FACTURK-0377",
+      "record_id": "13246",
+      "cosine_similarity": 0.8336791396141052
+    },
+    {
+      "claim_id": "FACTURK-0158",
+      "record_id": "4965",
+      "cosine_similarity": 0.824285626411438
+    },
+    {
+      "claim_id": "FACTURK-0364",
+      "record_id": "11120",
+      "cosine_similarity": 0.8337326049804688
+    },
+    {
+      "claim_id": "FACTURK-0358",
+      "record_id": "27211",
+      "cosine_similarity": 0.8240388631820679
+    },
+    {
+      "claim_id": "FACTURK-0221",
+      "record_id": "4963",
+      "cosine_similarity": 0.8289824724197388
+    },
+    {
+      "claim_id": "FACTURK-0172",
+      "record_id": "29620",
+      "cosine_similarity": 0.8272725343704224
+    },
+    {
+      "claim_id": "FACTURK-0007",
+      "record_id": "4452",
+      "cosine_similarity": 0.8328026533126831
+    },
+    {
+      "claim_id": "FACTURK-0393",
+      "record_id": "25190",
+      "cosine_similarity": 0.8465852737426758
+    },
+    {
+      "claim_id": "FACTURK-0266",
+      "record_id": "15367",
+      "cosine_similarity": 0.8223612904548645
+    },
+    {
+      "claim_id": "FACTURK-0379",
+      "record_id": "6832",
+      "cosine_similarity": 0.8380846381187439
+    },
+    {
+      "claim_id": "FACTURK-0307",
+      "record_id": "14201",
+      "cosine_similarity": 0.8294493556022644
+    },
+    {
+      "claim_id": "FACTURK-0065",
+      "record_id": "20876",
+      "cosine_similarity": 0.824670135974884
+    },
+    {
+      "claim_id": "FACTURK-0199",
+      "record_id": "6195",
+      "cosine_similarity": 0.833645224571228
+    },
+    {
+      "claim_id": "FACTURK-0075",
+      "record_id": "2331",
+      "cosine_similarity": 0.8267092704772949
+    },
+    {
+      "claim_id": "FACTURK-0284",
+      "record_id": "4452",
+      "cosine_similarity": 0.844279408454895
+    },
+    {
+      "claim_id": "FACTURK-0151",
+      "record_id": "15990",
+      "cosine_similarity": 0.8166012167930603
+    },
+    {
+      "claim_id": "FACTURK-0371",
+      "record_id": "4452",
+      "cosine_similarity": 0.8214899897575378
+    },
+    {
+      "claim_id": "FACTURK-0407",
+      "record_id": "22834",
+      "cosine_similarity": 0.8290724754333496
+    },
+    {
+      "claim_id": "FACTURK-0170",
+      "record_id": "5396",
+      "cosine_similarity": 0.8195539712905884
+    },
+    {
+      "claim_id": "FACTURK-0253",
+      "record_id": "14814",
+      "cosine_similarity": 0.8265966176986694
+    },
+    {
+      "claim_id": "FACTURK-0165",
+      "record_id": "15975",
+      "cosine_similarity": 0.8466253280639648
+    },
+    {
+      "claim_id": "FACTURK-0349",
+      "record_id": "29745",
+      "cosine_similarity": 0.8405286073684692
+    },
+    {
+      "claim_id": "FACTURK-0272",
+      "record_id": "20683",
+      "cosine_similarity": 0.8385377526283264
+    },
+    {
+      "claim_id": "FACTURK-0417",
+      "record_id": "16841",
+      "cosine_similarity": 0.8372959494590759
+    },
+    {
+      "claim_id": "FACTURK-0474",
+      "record_id": "25711",
+      "cosine_similarity": 0.8263348937034607
+    },
+    {
+      "claim_id": "FACTURK-0278",
+      "record_id": "22785",
+      "cosine_similarity": 0.8264331221580505
+    },
+    {
+      "claim_id": "FACTURK-0009",
+      "record_id": "12431",
+      "cosine_similarity": 0.8210185766220093
+    },
+    {
+      "claim_id": "FACTURK-0385",
+      "record_id": "16885",
+      "cosine_similarity": 0.8040037751197815
+    },
+    {
+      "claim_id": "FACTURK-0301",
+      "record_id": "4452",
+      "cosine_similarity": 0.8241353631019592
+    },
+    {
+      "claim_id": "FACTURK-0396",
+      "record_id": "17036",
+      "cosine_similarity": 0.8467966914176941
+    },
+    {
+      "claim_id": "FACTURK-0117",
+      "record_id": "13649",
+      "cosine_similarity": 0.8257293701171875
+    },
+    {
+      "claim_id": "FACTURK-0297",
+      "record_id": "3750",
+      "cosine_similarity": 0.8166592717170715
+    },
+    {
+      "claim_id": "FACTURK-0411",
+      "record_id": "26505",
+      "cosine_similarity": 0.8381360769271851
+    },
+    {
+      "claim_id": "FACTURK-0024",
+      "record_id": "11451",
+      "cosine_similarity": 0.830687940120697
+    },
+    {
+      "claim_id": "FACTURK-0459",
+      "record_id": "29502",
+      "cosine_similarity": 0.8112815618515015
+    },
+    {
+      "claim_id": "FACTURK-0451",
+      "record_id": "3682",
+      "cosine_similarity": 0.853027880191803
+    },
+    {
+      "claim_id": "FACTURK-0398",
+      "record_id": "29590",
+      "cosine_similarity": 0.841773509979248
+    },
+    {
+      "claim_id": "FACTURK-0030",
+      "record_id": "9533",
+      "cosine_similarity": 0.8388428688049316
+    },
+    {
+      "claim_id": "FACTURK-0155",
+      "record_id": "11911",
+      "cosine_similarity": 0.819542646408081
+    },
+    {
+      "claim_id": "FACTURK-0070",
+      "record_id": "29516",
+      "cosine_similarity": 0.8220378160476685
+    },
+    {
+      "claim_id": "FACTURK-0054",
+      "record_id": "24311",
+      "cosine_similarity": 0.8187952041625977
+    },
+    {
+      "claim_id": "FACTURK-0156",
+      "record_id": "7761",
+      "cosine_similarity": 0.8279316425323486
+    },
+    {
+      "claim_id": "FACTURK-0231",
+      "record_id": "4452",
+      "cosine_similarity": 0.8352715373039246
+    },
+    {
+      "claim_id": "FACTURK-0060",
+      "record_id": "12725",
+      "cosine_similarity": 0.8464046716690063
+    },
+    {
+      "claim_id": "FACTURK-0184",
+      "record_id": "25543",
+      "cosine_similarity": 0.8316824436187744
+    },
+    {
+      "claim_id": "FACTURK-0177",
+      "record_id": "4452",
+      "cosine_similarity": 0.8365234136581421
+    },
+    {
+      "claim_id": "FACTURK-0436",
+      "record_id": "6684",
+      "cosine_similarity": 0.8316088318824768
+    },
+    {
+      "claim_id": "FACTURK-0419",
+      "record_id": "20884",
+      "cosine_similarity": 0.8187006711959839
+    },
+    {
+      "claim_id": "FACTURK-0334",
+      "record_id": "861",
+      "cosine_similarity": 0.8181422352790833
+    },
+    {
+      "claim_id": "FACTURK-0264",
+      "record_id": "26716",
+      "cosine_similarity": 0.8541848659515381
+    },
+    {
+      "claim_id": "FACTURK-0028",
+      "record_id": "1539",
+      "cosine_similarity": 0.8435766696929932
+    },
+    {
+      "claim_id": "FACTURK-0471",
+      "record_id": "14158",
+      "cosine_similarity": 0.8189984560012817
+    },
+    {
+      "claim_id": "FACTURK-0370",
+      "record_id": "2402",
+      "cosine_similarity": 0.8126692771911621
+    },
+    {
+      "claim_id": "FACTURK-0182",
+      "record_id": "1120",
+      "cosine_similarity": 0.8370691537857056
+    },
+    {
+      "claim_id": "FACTURK-0384",
+      "record_id": "29698",
+      "cosine_similarity": 0.8463038206100464
+    },
+    {
+      "claim_id": "FACTURK-0409",
+      "record_id": "385",
+      "cosine_similarity": 0.824667751789093
+    },
+    {
+      "claim_id": "FACTURK-0444",
+      "record_id": "30193",
+      "cosine_similarity": 0.8504900336265564
+    },
+    {
+      "claim_id": "FACTURK-0157",
+      "record_id": "22569",
+      "cosine_similarity": 0.8175541162490845
+    },
+    {
+      "claim_id": "FACTURK-0108",
+      "record_id": "29634",
+      "cosine_similarity": 0.8393698334693909
+    },
+    {
+      "claim_id": "FACTURK-0468",
+      "record_id": "24184",
+      "cosine_similarity": 0.8366004228591919
+    },
+    {
+      "claim_id": "FACTURK-0174",
+      "record_id": "3856",
+      "cosine_similarity": 0.8315681219100952
+    },
+    {
+      "claim_id": "FACTURK-0496",
+      "record_id": "7854",
+      "cosine_similarity": 0.8356323838233948
+    },
+    {
+      "claim_id": "FACTURK-0291",
+      "record_id": "1923",
+      "cosine_similarity": 0.8186243176460266
+    },
+    {
+      "claim_id": "FACTURK-0432",
+      "record_id": "24888",
+      "cosine_similarity": 0.8388655185699463
+    },
+    {
+      "claim_id": "FACTURK-0460",
+      "record_id": "30134",
+      "cosine_similarity": 0.8328166604042053
+    },
+    {
+      "claim_id": "FACTURK-0369",
+      "record_id": "20683",
+      "cosine_similarity": 0.8085175156593323
+    },
+    {
+      "claim_id": "FACTURK-0021",
+      "record_id": "25046",
+      "cosine_similarity": 0.8357748985290527
+    },
+    {
+      "claim_id": "FACTURK-0427",
+      "record_id": "28765",
+      "cosine_similarity": 0.8154520392417908
+    },
+    {
+      "claim_id": "FACTURK-0389",
+      "record_id": "6178",
+      "cosine_similarity": 0.8277772665023804
+    },
+    {
+      "claim_id": "FACTURK-0222",
+      "record_id": "6049",
+      "cosine_similarity": 0.8255016803741455
+    },
+    {
+      "claim_id": "FACTURK-0245",
+      "record_id": "27382",
+      "cosine_similarity": 0.8364720940589905
+    },
+    {
+      "claim_id": "FACTURK-0428",
+      "record_id": "2900",
+      "cosine_similarity": 0.8392865061759949
+    },
+    {
+      "claim_id": "FACTURK-0102",
+      "record_id": "29516",
+      "cosine_similarity": 0.8166561126708984
+    },
+    {
+      "claim_id": "FACTURK-0453",
+      "record_id": "16732",
+      "cosine_similarity": 0.850350022315979
+    },
+    {
+      "claim_id": "FACTURK-0469",
+      "record_id": "2995",
+      "cosine_similarity": 0.8138080835342407
+    },
+    {
+      "claim_id": "FACTURK-0252",
+      "record_id": "9543",
+      "cosine_similarity": 0.8288768529891968
+    },
+    {
+      "claim_id": "FACTURK-0058",
+      "record_id": "22377",
+      "cosine_similarity": 0.820425271987915
+    },
+    {
+      "claim_id": "FACTURK-0138",
+      "record_id": "17814",
+      "cosine_similarity": 0.8251140117645264
+    },
+    {
+      "claim_id": "FACTURK-0136",
+      "record_id": "27788",
+      "cosine_similarity": 0.8154460787773132
+    },
+    {
+      "claim_id": "FACTURK-0224",
+      "record_id": "20527",
+      "cosine_similarity": 0.8023183345794678
+    },
+    {
+      "claim_id": "FACTURK-0325",
+      "record_id": "6437",
+      "cosine_similarity": 0.8418588638305664
+    },
+    {
+      "claim_id": "FACTURK-0071",
+      "record_id": "10645",
+      "cosine_similarity": 0.8458892107009888
+    },
+    {
+      "claim_id": "FACTURK-0461",
+      "record_id": "10106",
+      "cosine_similarity": 0.848031222820282
+    },
+    {
+      "claim_id": "FACTURK-0228",
+      "record_id": "6823",
+      "cosine_similarity": 0.8433106541633606
+    },
+    {
+      "claim_id": "FACTURK-0105",
+      "record_id": "26716",
+      "cosine_similarity": 0.822996973991394
+    },
+    {
+      "claim_id": "FACTURK-0134",
+      "record_id": "7237",
+      "cosine_similarity": 0.8220966458320618
+    },
+    {
+      "claim_id": "FACTURK-0316",
+      "record_id": "25194",
+      "cosine_similarity": 0.836857795715332
+    },
+    {
+      "claim_id": "FACTURK-0289",
+      "record_id": "9543",
+      "cosine_similarity": 0.8352459669113159
+    },
+    {
+      "claim_id": "FACTURK-0052",
+      "record_id": "13979",
+      "cosine_similarity": 0.8174013495445251
+    },
+    {
+      "claim_id": "FACTURK-0033",
+      "record_id": "1971",
+      "cosine_similarity": 0.8192203044891357
+    },
+    {
+      "claim_id": "FACTURK-0206",
+      "record_id": "20323",
+      "cosine_similarity": 0.8406227827072144
+    },
+    {
+      "claim_id": "FACTURK-0148",
+      "record_id": "14814",
+      "cosine_similarity": 0.8232529759407043
+    },
+    {
+      "claim_id": "FACTURK-0403",
+      "record_id": "4452",
+      "cosine_similarity": 0.8130975961685181
+    },
+    {
+      "claim_id": "FACTURK-0031",
+      "record_id": "25623",
+      "cosine_similarity": 0.8311476707458496
+    },
+    {
+      "claim_id": "FACTURK-0351",
+      "record_id": "19065",
+      "cosine_similarity": 0.8455834984779358
+    },
+    {
+      "claim_id": "FACTURK-0435",
+      "record_id": "9228",
+      "cosine_similarity": 0.8388552665710449
+    },
+    {
+      "claim_id": "FACTURK-0064",
+      "record_id": "3788",
+      "cosine_similarity": 0.8379794359207153
+    },
+    {
+      "claim_id": "FACTURK-0247",
+      "record_id": "9073",
+      "cosine_similarity": 0.8311479091644287
+    },
+    {
+      "claim_id": "FACTURK-0207",
+      "record_id": "27818",
+      "cosine_similarity": 0.850210428237915
+    },
+    {
+      "claim_id": "FACTURK-0394",
+      "record_id": "27881",
+      "cosine_similarity": 0.8219410181045532
+    },
+    {
+      "claim_id": "FACTURK-0212",
+      "record_id": "8674",
+      "cosine_similarity": 0.8040411472320557
+    },
+    {
+      "claim_id": "FACTURK-0049",
+      "record_id": "13470",
+      "cosine_similarity": 0.845362663269043
+    },
+    {
+      "claim_id": "FACTURK-0342",
+      "record_id": "15070",
+      "cosine_similarity": 0.816643476486206
+    },
+    {
+      "claim_id": "FACTURK-0205",
+      "record_id": "20529",
+      "cosine_similarity": 0.8171494007110596
+    },
+    {
+      "claim_id": "FACTURK-0295",
+      "record_id": "11602",
+      "cosine_similarity": 0.8233642578125
+    },
+    {
+      "claim_id": "FACTURK-0446",
+      "record_id": "22721",
+      "cosine_similarity": 0.8183566927909851
+    },
+    {
+      "claim_id": "FACTURK-0321",
+      "record_id": "18925",
+      "cosine_similarity": 0.8396406173706055
+    },
+    {
+      "claim_id": "FACTURK-0332",
+      "record_id": "9822",
+      "cosine_similarity": 0.8394027948379517
+    },
+    {
+      "claim_id": "FACTURK-0250",
+      "record_id": "10575",
+      "cosine_similarity": 0.8323470950126648
+    },
+    {
+      "claim_id": "FACTURK-0111",
+      "record_id": "22130",
+      "cosine_similarity": 0.8095879554748535
+    },
+    {
+      "claim_id": "FACTURK-0197",
+      "record_id": "21515",
+      "cosine_similarity": 0.8386088609695435
+    },
+    {
+      "claim_id": "FACTURK-0135",
+      "record_id": "4909",
+      "cosine_similarity": 0.8212519884109497
+    },
+    {
+      "claim_id": "FACTURK-0073",
+      "record_id": "29572",
+      "cosine_similarity": 0.8068678975105286
+    },
+    {
+      "claim_id": "FACTURK-0227",
+      "record_id": "9671",
+      "cosine_similarity": 0.8276754021644592
+    },
+    {
+      "claim_id": "FACTURK-0484",
+      "record_id": "22512",
+      "cosine_similarity": 0.8378931283950806
+    },
+    {
+      "claim_id": "FACTURK-0131",
+      "record_id": "2629",
+      "cosine_similarity": 0.8358367681503296
+    },
+    {
+      "claim_id": "FACTURK-0133",
+      "record_id": "24990",
+      "cosine_similarity": 0.8297407627105713
+    },
+    {
+      "claim_id": "FACTURK-0279",
+      "record_id": "10764",
+      "cosine_similarity": 0.8284313678741455
+    },
+    {
+      "claim_id": "FACTURK-0164",
+      "record_id": "18915",
+      "cosine_similarity": 0.812632143497467
+    },
+    {
+      "claim_id": "FACTURK-0378",
+      "record_id": "1530",
+      "cosine_similarity": 0.8183526992797852
+    },
+    {
+      "claim_id": "FACTURK-0359",
+      "record_id": "9740",
+      "cosine_similarity": 0.8248938322067261
+    },
+    {
+      "claim_id": "FACTURK-0309",
+      "record_id": "16423",
+      "cosine_similarity": 0.852908730506897
+    },
+    {
+      "claim_id": "FACTURK-0116",
+      "record_id": "4452",
+      "cosine_similarity": 0.8086269497871399
+    },
+    {
+      "claim_id": "FACTURK-0198",
+      "record_id": "7649",
+      "cosine_similarity": 0.8513066172599792
+    },
+    {
+      "claim_id": "FACTURK-0374",
+      "record_id": "20056",
+      "cosine_similarity": 0.8271681070327759
+    },
+    {
+      "claim_id": "FACTURK-0006",
+      "record_id": "21477",
+      "cosine_similarity": 0.8314197063446045
+    },
+    {
+      "claim_id": "FACTURK-0074",
+      "record_id": "29209",
+      "cosine_similarity": 0.8361065983772278
+    },
+    {
+      "claim_id": "FACTURK-0216",
+      "record_id": "24788",
+      "cosine_similarity": 0.8250828981399536
+    },
+    {
+      "claim_id": "FACTURK-0204",
+      "record_id": "10770",
+      "cosine_similarity": 0.856370747089386
+    },
+    {
+      "claim_id": "FACTURK-0472",
+      "record_id": "27456",
+      "cosine_similarity": 0.8114190101623535
+    },
+    {
+      "claim_id": "FACTURK-0210",
+      "record_id": "26481",
+      "cosine_similarity": 0.8306344151496887
+    },
+    {
+      "claim_id": "FACTURK-0062",
+      "record_id": "21432",
+      "cosine_similarity": 0.8630667328834534
+    },
+    {
+      "claim_id": "FACTURK-0406",
+      "record_id": "26758",
+      "cosine_similarity": 0.8254938721656799
+    },
+    {
+      "claim_id": "FACTURK-0318",
+      "record_id": "6412",
+      "cosine_similarity": 0.8346865177154541
+    },
+    {
+      "claim_id": "FACTURK-0423",
+      "record_id": "1465",
+      "cosine_similarity": 0.8200713396072388
+    },
+    {
+      "claim_id": "FACTURK-0491",
+      "record_id": "17850",
+      "cosine_similarity": 0.8494664430618286
+    },
+    {
+      "claim_id": "FACTURK-0486",
+      "record_id": "26442",
+      "cosine_similarity": 0.8239365220069885
+    },
+    {
+      "claim_id": "FACTURK-0141",
+      "record_id": "12704",
+      "cosine_similarity": 0.8380041122436523
+    },
+    {
+      "claim_id": "FACTURK-0313",
+      "record_id": "4452",
+      "cosine_similarity": 0.8333386778831482
+    },
+    {
+      "claim_id": "FACTURK-0418",
+      "record_id": "10051",
+      "cosine_similarity": 0.8498029708862305
+    },
+    {
+      "claim_id": "FACTURK-0234",
+      "record_id": "13470",
+      "cosine_similarity": 0.8258274793624878
+    },
+    {
+      "claim_id": "FACTURK-0218",
+      "record_id": "18655",
+      "cosine_similarity": 0.8389518857002258
+    },
+    {
+      "claim_id": "FACTURK-0498",
+      "record_id": "1580",
+      "cosine_similarity": 0.8153904676437378
+    },
+    {
+      "claim_id": "FACTURK-0330",
+      "record_id": "18144",
+      "cosine_similarity": 0.8333990573883057
+    },
+    {
+      "claim_id": "FACTURK-0124",
+      "record_id": "29590",
+      "cosine_similarity": 0.8508504629135132
+    },
+    {
+      "claim_id": "FACTURK-0336",
+      "record_id": "27942",
+      "cosine_similarity": 0.8417521119117737
+    },
+    {
+      "claim_id": "FACTURK-0160",
+      "record_id": "1044",
+      "cosine_similarity": 0.8122928738594055
+    },
+    {
+      "claim_id": "FACTURK-0044",
+      "record_id": "12047",
+      "cosine_similarity": 0.8350620865821838
+    },
+    {
+      "claim_id": "FACTURK-0294",
+      "record_id": "12437",
+      "cosine_similarity": 0.810706377029419
+    },
+    {
+      "claim_id": "FACTURK-0042",
+      "record_id": "17558",
+      "cosine_similarity": 0.8287194967269897
+    },
+    {
+      "claim_id": "FACTURK-0485",
+      "record_id": "4159",
+      "cosine_similarity": 0.8309309482574463
+    },
+    {
+      "claim_id": "FACTURK-0190",
+      "record_id": "7227",
+      "cosine_similarity": 0.8210395574569702
+    },
+    {
+      "claim_id": "FACTURK-0005",
+      "record_id": "9471",
+      "cosine_similarity": 0.8240047693252563
+    },
+    {
+      "claim_id": "FACTURK-0311",
+      "record_id": "3550",
+      "cosine_similarity": 0.8504827618598938
+    },
+    {
+      "claim_id": "FACTURK-0333",
+      "record_id": "26603",
+      "cosine_similarity": 0.8275299072265625
+    },
+    {
+      "claim_id": "FACTURK-0086",
+      "record_id": "17464",
+      "cosine_similarity": 0.8234150409698486
+    },
+    {
+      "claim_id": "FACTURK-0335",
+      "record_id": "612",
+      "cosine_similarity": 0.8444406986236572
+    },
+    {
+      "claim_id": "FACTURK-0343",
+      "record_id": "13084",
+      "cosine_similarity": 0.8434164524078369
+    },
+    {
+      "claim_id": "FACTURK-0462",
+      "record_id": "3235",
+      "cosine_similarity": 0.8071573376655579
+    },
+    {
+      "claim_id": "FACTURK-0244",
+      "record_id": "22797",
+      "cosine_similarity": 0.8316199779510498
+    },
+    {
+      "claim_id": "FACTURK-0445",
+      "record_id": "24521",
+      "cosine_similarity": 0.8300122618675232
+    },
+    {
+      "claim_id": "FACTURK-0276",
+      "record_id": "4452",
+      "cosine_similarity": 0.8307418823242188
+    },
+    {
+      "claim_id": "FACTURK-0365",
+      "record_id": "18267",
+      "cosine_similarity": 0.8415389060974121
+    },
+    {
+      "claim_id": "FACTURK-0179",
+      "record_id": "2386",
+      "cosine_similarity": 0.8326097726821899
+    },
+    {
+      "claim_id": "FACTURK-0392",
+      "record_id": "24184",
+      "cosine_similarity": 0.8395594358444214
+    },
+    {
+      "claim_id": "FACTURK-0317",
+      "record_id": "4452",
+      "cosine_similarity": 0.8342698812484741
+    },
+    {
+      "claim_id": "FACTURK-0257",
+      "record_id": "29522",
+      "cosine_similarity": 0.8523956537246704
+    },
+    {
+      "claim_id": "FACTURK-0078",
+      "record_id": "9581",
+      "cosine_similarity": 0.8434064984321594
+    },
+    {
+      "claim_id": "FACTURK-0038",
+      "record_id": "28170",
+      "cosine_similarity": 0.8320081830024719
+    },
+    {
+      "claim_id": "FACTURK-0059",
+      "record_id": "9252",
+      "cosine_similarity": 0.8170846104621887
+    },
+    {
+      "claim_id": "FACTURK-0416",
+      "record_id": "18267",
+      "cosine_similarity": 0.8282143473625183
+    },
+    {
+      "claim_id": "FACTURK-0217",
+      "record_id": "7981",
+      "cosine_similarity": 0.8373349905014038
+    },
+    {
+      "claim_id": "FACTURK-0079",
+      "record_id": "4452",
+      "cosine_similarity": 0.8239654302597046
+    },
+    {
+      "claim_id": "FACTURK-0286",
+      "record_id": "21354",
+      "cosine_similarity": 0.8271366357803345
+    },
+    {
+      "claim_id": "FACTURK-0376",
+      "record_id": "29729",
+      "cosine_similarity": 0.8007005453109741
+    },
+    {
+      "claim_id": "FACTURK-0203",
+      "record_id": "11978",
+      "cosine_similarity": 0.8564854264259338
+    },
+    {
+      "claim_id": "FACTURK-0487",
+      "record_id": "23840",
+      "cosine_similarity": 0.8259389400482178
+    },
+    {
+      "claim_id": "FACTURK-0208",
+      "record_id": "22390",
+      "cosine_similarity": 0.8342729806900024
+    },
+    {
+      "claim_id": "FACTURK-0200",
+      "record_id": "4226",
+      "cosine_similarity": 0.841407060623169
+    },
+    {
+      "claim_id": "FACTURK-0495",
+      "record_id": "23036",
+      "cosine_similarity": 0.8282350301742554
+    },
+    {
+      "claim_id": "FACTURK-0315",
+      "record_id": "25380",
+      "cosine_similarity": 0.8544583320617676
+    },
+    {
+      "claim_id": "FACTURK-0438",
+      "record_id": "16682",
+      "cosine_similarity": 0.8298007249832153
+    },
+    {
+      "claim_id": "FACTURK-0282",
+      "record_id": "29863",
+      "cosine_similarity": 0.8208426237106323
+    },
+    {
+      "claim_id": "FACTURK-0499",
+      "record_id": "14332",
+      "cosine_similarity": 0.8342645168304443
+    },
+    {
+      "claim_id": "FACTURK-0050",
+      "record_id": "27830",
+      "cosine_similarity": 0.8235715627670288
+    },
+    {
+      "claim_id": "FACTURK-0219",
+      "record_id": "5396",
+      "cosine_similarity": 0.8213218450546265
+    },
+    {
+      "claim_id": "FACTURK-0372",
+      "record_id": "4452",
+      "cosine_similarity": 0.852112889289856
+    },
+    {
+      "claim_id": "FACTURK-0126",
+      "record_id": "9119",
+      "cosine_similarity": 0.8735000491142273
+    },
+    {
+      "claim_id": "FACTURK-0087",
+      "record_id": "19441",
+      "cosine_similarity": 0.8188003301620483
+    },
+    {
+      "claim_id": "FACTURK-0095",
+      "record_id": "4452",
+      "cosine_similarity": 0.8073431253433228
+    },
+    {
+      "claim_id": "FACTURK-0482",
+      "record_id": "2943",
+      "cosine_similarity": 0.821307361125946
+    },
+    {
+      "claim_id": "FACTURK-0169",
+      "record_id": "20715",
+      "cosine_similarity": 0.8285635113716125
+    },
+    {
+      "claim_id": "FACTURK-0305",
+      "record_id": "508",
+      "cosine_similarity": 0.8186856508255005
+    },
+    {
+      "claim_id": "FACTURK-0002",
+      "record_id": "15313",
+      "cosine_similarity": 0.8516620397567749
+    },
+    {
+      "claim_id": "FACTURK-0017",
+      "record_id": "29863",
+      "cosine_similarity": 0.8262575268745422
+    },
+    {
+      "claim_id": "FACTURK-0348",
+      "record_id": "5316",
+      "cosine_similarity": 0.8415374159812927
+    },
+    {
+      "claim_id": "FACTURK-0443",
+      "record_id": "4452",
+      "cosine_similarity": 0.8443433046340942
+    },
+    {
+      "claim_id": "FACTURK-0162",
+      "record_id": "28337",
+      "cosine_similarity": 0.8351417779922485
+    },
+    {
+      "claim_id": "FACTURK-0016",
+      "record_id": "28296",
+      "cosine_similarity": 0.8345175981521606
+    },
+    {
+      "claim_id": "FACTURK-0211",
+      "record_id": "22772",
+      "cosine_similarity": 0.8241360783576965
+    },
+    {
+      "claim_id": "FACTURK-0422",
+      "record_id": "25650",
+      "cosine_similarity": 0.828223705291748
+    },
+    {
+      "claim_id": "FACTURK-0331",
+      "record_id": "7105",
+      "cosine_similarity": 0.835919976234436
+    },
+    {
+      "claim_id": "FACTURK-0142",
+      "record_id": "10027",
+      "cosine_similarity": 0.8232494592666626
+    },
+    {
+      "claim_id": "FACTURK-0494",
+      "record_id": "26613",
+      "cosine_similarity": 0.82763671875
+    },
+    {
+      "claim_id": "FACTURK-0328",
+      "record_id": "4226",
+      "cosine_similarity": 0.8486376404762268
+    },
+    {
+      "claim_id": "FACTURK-0041",
+      "record_id": "701",
+      "cosine_similarity": 0.8322280645370483
+    },
+    {
+      "claim_id": "FACTURK-0099",
+      "record_id": "24538",
+      "cosine_similarity": 0.8264992237091064
+    },
+    {
+      "claim_id": "FACTURK-0229",
+      "record_id": "11582",
+      "cosine_similarity": 0.8305537104606628
+    },
+    {
+      "claim_id": "FACTURK-0353",
+      "record_id": "678",
+      "cosine_similarity": 0.8145949840545654
+    },
+    {
+      "claim_id": "FACTURK-0100",
+      "record_id": "11897",
+      "cosine_similarity": 0.8393580317497253
+    },
+    {
+      "claim_id": "FACTURK-0293",
+      "record_id": "14599",
+      "cosine_similarity": 0.8180783987045288
+    },
+    {
+      "claim_id": "FACTURK-0456",
+      "record_id": "14443",
+      "cosine_similarity": 0.8386714458465576
+    },
+    {
+      "claim_id": "FACTURK-0404",
+      "record_id": "12047",
+      "cosine_similarity": 0.8186867237091064
+    },
+    {
+      "claim_id": "FACTURK-0173",
+      "record_id": "2521",
+      "cosine_similarity": 0.8277829885482788
+    },
+    {
+      "claim_id": "FACTURK-0109",
+      "record_id": "28954",
+      "cosine_similarity": 0.8217898011207581
+    },
+    {
+      "claim_id": "FACTURK-0144",
+      "record_id": "15376",
+      "cosine_similarity": 0.8320684432983398
+    },
+    {
+      "claim_id": "FACTURK-0308",
+      "record_id": "27529",
+      "cosine_similarity": 0.8513738512992859
+    },
+    {
+      "claim_id": "FACTURK-0267",
+      "record_id": "25194",
+      "cosine_similarity": 0.8243235349655151
+    },
+    {
+      "claim_id": "FACTURK-0194",
+      "record_id": "4791",
+      "cosine_similarity": 0.8254647254943848
+    },
+    {
+      "claim_id": "FACTURK-0368",
+      "record_id": "21983",
+      "cosine_similarity": 0.8420425653457642
+    },
+    {
+      "claim_id": "FACTURK-0258",
+      "record_id": "28345",
+      "cosine_similarity": 0.8538162112236023
+    },
+    {
+      "claim_id": "FACTURK-0147",
+      "record_id": "17074",
+      "cosine_similarity": 0.8538303971290588
+    },
+    {
+      "claim_id": "FACTURK-0036",
+      "record_id": "13059",
+      "cosine_similarity": 0.8241832852363586
+    },
+    {
+      "claim_id": "FACTURK-0140",
+      "record_id": "29338",
+      "cosine_similarity": 0.8286905288696289
+    },
+    {
+      "claim_id": "FACTURK-0236",
+      "record_id": "11541",
+      "cosine_similarity": 0.8335475921630859
+    },
+    {
+      "claim_id": "FACTURK-0450",
+      "record_id": "4457",
+      "cosine_similarity": 0.8208590745925903
+    },
+    {
+      "claim_id": "FACTURK-0215",
+      "record_id": "17392",
+      "cosine_similarity": 0.8199127912521362
+    },
+    {
+      "claim_id": "FACTURK-0296",
+      "record_id": "17757",
+      "cosine_similarity": 0.8208409547805786
+    },
+    {
+      "claim_id": "FACTURK-0080",
+      "record_id": "19949",
+      "cosine_similarity": 0.8308892250061035
+    },
+    {
+      "claim_id": "FACTURK-0345",
+      "record_id": "14332",
+      "cosine_similarity": 0.8338944911956787
+    },
+    {
+      "claim_id": "FACTURK-0040",
+      "record_id": "29516",
+      "cosine_similarity": 0.8176057934761047
+    },
+    {
+      "claim_id": "FACTURK-0464",
+      "record_id": "1580",
+      "cosine_similarity": 0.8185199499130249
+    },
+    {
+      "claim_id": "FACTURK-0388",
+      "record_id": "16939",
+      "cosine_similarity": 0.8522686958312988
+    },
+    {
+      "claim_id": "FACTURK-0239",
+      "record_id": "27181",
+      "cosine_similarity": 0.8467259407043457
+    },
+    {
+      "claim_id": "FACTURK-0477",
+      "record_id": "29516",
+      "cosine_similarity": 0.8355731964111328
+    },
+    {
+      "claim_id": "FACTURK-0167",
+      "record_id": "14261",
+      "cosine_similarity": 0.836830735206604
+    },
+    {
+      "claim_id": "FACTURK-0202",
+      "record_id": "19296",
+      "cosine_similarity": 0.835070788860321
+    },
+    {
+      "claim_id": "FACTURK-0166",
+      "record_id": "12704",
+      "cosine_similarity": 0.8432675004005432
+    },
+    {
+      "claim_id": "FACTURK-0340",
+      "record_id": "20929",
+      "cosine_similarity": 0.829551100730896
+    },
+    {
+      "claim_id": "FACTURK-0322",
+      "record_id": "3849",
+      "cosine_similarity": 0.817593514919281
+    },
+    {
+      "claim_id": "FACTURK-0350",
+      "record_id": "12731",
+      "cosine_similarity": 0.8314437866210938
+    },
+    {
+      "claim_id": "FACTURK-0399",
+      "record_id": "13567",
+      "cosine_similarity": 0.8413326144218445
+    },
+    {
+      "claim_id": "FACTURK-0004",
+      "record_id": "12488",
+      "cosine_similarity": 0.826465904712677
+    },
+    {
+      "claim_id": "FACTURK-0063",
+      "record_id": "5084",
+      "cosine_similarity": 0.8193956017494202
+    },
+    {
+      "claim_id": "FACTURK-0263",
+      "record_id": "6472",
+      "cosine_similarity": 0.7976009249687195
+    },
+    {
+      "claim_id": "FACTURK-0270",
+      "record_id": "10764",
+      "cosine_similarity": 0.8327893018722534
+    },
+    {
+      "claim_id": "FACTURK-0412",
+      "record_id": "16569",
+      "cosine_similarity": 0.822752833366394
+    },
+    {
+      "claim_id": "FACTURK-0192",
+      "record_id": "22057",
+      "cosine_similarity": 0.8120391368865967
+    },
+    {
+      "claim_id": "FACTURK-0240",
+      "record_id": "22881",
+      "cosine_similarity": 0.8537559509277344
+    },
+    {
+      "claim_id": "FACTURK-0341",
+      "record_id": "7506",
+      "cosine_similarity": 0.824867844581604
+    },
+    {
+      "claim_id": "FACTURK-0470",
+      "record_id": "21185",
+      "cosine_similarity": 0.8361897468566895
+    },
+    {
+      "claim_id": "FACTURK-0302",
+      "record_id": "5632",
+      "cosine_similarity": 0.8183298707008362
+    },
+    {
+      "claim_id": "FACTURK-0107",
+      "record_id": "17644",
+      "cosine_similarity": 0.8160094022750854
+    },
+    {
+      "claim_id": "FACTURK-0125",
+      "record_id": "4452",
+      "cosine_similarity": 0.8251123428344727
+    },
+    {
+      "claim_id": "FACTURK-0457",
+      "record_id": "17597",
+      "cosine_similarity": 0.8139263391494751
+    },
+    {
+      "claim_id": "FACTURK-0209",
+      "record_id": "7116",
+      "cosine_similarity": 0.822262704372406
+    },
+    {
+      "claim_id": "FACTURK-0032",
+      "record_id": "27818",
+      "cosine_similarity": 0.8731608390808105
+    },
+    {
+      "claim_id": "FACTURK-0337",
+      "record_id": "13731",
+      "cosine_similarity": 0.82978355884552
+    },
+    {
+      "claim_id": "FACTURK-0433",
+      "record_id": "26894",
+      "cosine_similarity": 0.8217342495918274
+    },
+    {
+      "claim_id": "FACTURK-0034",
+      "record_id": "6000",
+      "cosine_similarity": 0.831228494644165
+    },
+    {
+      "claim_id": "FACTURK-0119",
+      "record_id": "24184",
+      "cosine_similarity": 0.8357183933258057
+    },
+    {
+      "claim_id": "FACTURK-0298",
+      "record_id": "5769",
+      "cosine_similarity": 0.8247731924057007
+    },
+    {
+      "claim_id": "FACTURK-0055",
+      "record_id": "2566",
+      "cosine_similarity": 0.815025806427002
+    },
+    {
+      "claim_id": "FACTURK-0261",
+      "record_id": "21875",
+      "cosine_similarity": 0.8163374662399292
+    },
+    {
+      "claim_id": "FACTURK-0303",
+      "record_id": "3241",
+      "cosine_similarity": 0.8258808851242065
+    },
+    {
+      "claim_id": "FACTURK-0213",
+      "record_id": "20526",
+      "cosine_similarity": 0.834766149520874
+    },
+    {
+      "claim_id": "FACTURK-0150",
+      "record_id": "21067",
+      "cosine_similarity": 0.7999453544616699
+    },
+    {
+      "claim_id": "FACTURK-0085",
+      "record_id": "23913",
+      "cosine_similarity": 0.8422697186470032
+    },
+    {
+      "claim_id": "FACTURK-0118",
+      "record_id": "4888",
+      "cosine_similarity": 0.8217259645462036
+    },
+    {
+      "claim_id": "FACTURK-0043",
+      "record_id": "5986",
+      "cosine_similarity": 0.8228029012680054
+    },
+    {
+      "claim_id": "FACTURK-0360",
+      "record_id": "27420",
+      "cosine_similarity": 0.811831533908844
+    },
+    {
+      "claim_id": "FACTURK-0440",
+      "record_id": "8660",
+      "cosine_similarity": 0.8441978693008423
+    },
+    {
+      "claim_id": "FACTURK-0430",
+      "record_id": "23694",
+      "cosine_similarity": 0.8387710452079773
+    },
+    {
+      "claim_id": "FACTURK-0178",
+      "record_id": "2556",
+      "cosine_similarity": 0.8359233140945435
+    },
+    {
+      "claim_id": "FACTURK-0442",
+      "record_id": "29252",
+      "cosine_similarity": 0.8339858055114746
+    },
+    {
+      "claim_id": "FACTURK-0475",
+      "record_id": "8674",
+      "cosine_similarity": 0.8347148895263672
+    },
+    {
+      "claim_id": "FACTURK-0259",
+      "record_id": "28500",
+      "cosine_similarity": 0.8292646408081055
+    },
+    {
+      "claim_id": "FACTURK-0274",
+      "record_id": "10051",
+      "cosine_similarity": 0.8346905708312988
+    },
+    {
+      "claim_id": "FACTURK-0452",
+      "record_id": "23586",
+      "cosine_similarity": 0.8348584175109863
+    },
+    {
+      "claim_id": "FACTURK-0255",
+      "record_id": "6199",
+      "cosine_similarity": 0.8419584631919861
+    },
+    {
+      "claim_id": "FACTURK-0275",
+      "record_id": "2453",
+      "cosine_similarity": 0.8155489563941956
+    },
+    {
+      "claim_id": "FACTURK-0013",
+      "record_id": "10893",
+      "cosine_similarity": 0.8571245074272156
+    },
+    {
+      "claim_id": "FACTURK-0187",
+      "record_id": "19244",
+      "cosine_similarity": 0.8276380300521851
+    },
+    {
+      "claim_id": "FACTURK-0402",
+      "record_id": "11547",
+      "cosine_similarity": 0.8238363862037659
+    },
+    {
+      "claim_id": "FACTURK-0339",
+      "record_id": "21400",
+      "cosine_similarity": 0.8281633853912354
+    },
+    {
+      "claim_id": "FACTURK-0373",
+      "record_id": "10658",
+      "cosine_similarity": 0.8366279006004333
+    },
+    {
+      "claim_id": "FACTURK-0382",
+      "record_id": "13891",
+      "cosine_similarity": 0.8407564163208008
+    },
+    {
+      "claim_id": "FACTURK-0455",
+      "record_id": "5741",
+      "cosine_similarity": 0.8234074711799622
+    },
+    {
+      "claim_id": "FACTURK-0490",
+      "record_id": "6410",
+      "cosine_similarity": 0.8247019648551941
+    },
+    {
+      "claim_id": "FACTURK-0023",
+      "record_id": "13986",
+      "cosine_similarity": 0.836257815361023
+    },
+    {
+      "claim_id": "FACTURK-0246",
+      "record_id": "24283",
+      "cosine_similarity": 0.8190903663635254
+    },
+    {
+      "claim_id": "FACTURK-0146",
+      "record_id": "11560",
+      "cosine_similarity": 0.8202918767929077
+    },
+    {
+      "claim_id": "FACTURK-0011",
+      "record_id": "14814",
+      "cosine_similarity": 0.8344152569770813
+    },
+    {
+      "claim_id": "FACTURK-0106",
+      "record_id": "16362",
+      "cosine_similarity": 0.8371177911758423
+    },
+    {
+      "claim_id": "FACTURK-0098",
+      "record_id": "6269",
+      "cosine_similarity": 0.8456130623817444
+    },
+    {
+      "claim_id": "FACTURK-0497",
+      "record_id": "25941",
+      "cosine_similarity": 0.841790497303009
+    },
+    {
+      "claim_id": "FACTURK-0096",
+      "record_id": "1595",
+      "cosine_similarity": 0.8311529755592346
+    },
+    {
+      "claim_id": "FACTURK-0037",
+      "record_id": "29036",
+      "cosine_similarity": 0.8470155000686646
+    },
+    {
+      "claim_id": "FACTURK-0122",
+      "record_id": "10764",
+      "cosine_similarity": 0.8357958197593689
+    },
+    {
+      "claim_id": "FACTURK-0271",
+      "record_id": "25375",
+      "cosine_similarity": 0.8248515725135803
+    },
+    {
+      "claim_id": "FACTURK-0097",
+      "record_id": "21067",
+      "cosine_similarity": 0.8282775282859802
+    },
+    {
+      "claim_id": "FACTURK-0327",
+      "record_id": "16591",
+      "cosine_similarity": 0.8738487362861633
+    },
+    {
+      "claim_id": "FACTURK-0288",
+      "record_id": "11139",
+      "cosine_similarity": 0.8280588388442993
+    },
+    {
+      "claim_id": "FACTURK-0003",
+      "record_id": "4720",
+      "cosine_similarity": 0.8290669918060303
+    },
+    {
+      "claim_id": "FACTURK-0249",
+      "record_id": "13059",
+      "cosine_similarity": 0.8308717012405396
+    },
+    {
+      "claim_id": "FACTURK-0426",
+      "record_id": "9018",
+      "cosine_similarity": 0.8416257500648499
+    },
+    {
+      "claim_id": "FACTURK-0314",
+      "record_id": "20246",
+      "cosine_similarity": 0.8456190824508667
+    },
+    {
+      "claim_id": "FACTURK-0467",
+      "record_id": "15797",
+      "cosine_similarity": 0.8189642429351807
+    },
+    {
+      "claim_id": "FACTURK-0020",
+      "record_id": "24466",
+      "cosine_similarity": 0.8372980952262878
+    },
+    {
+      "claim_id": "FACTURK-0015",
+      "record_id": "2750",
+      "cosine_similarity": 0.8318638205528259
+    },
+    {
+      "claim_id": "FACTURK-0420",
+      "record_id": "3969",
+      "cosine_similarity": 0.8272030353546143
+    },
+    {
+      "claim_id": "FACTURK-0093",
+      "record_id": "9252",
+      "cosine_similarity": 0.8174400925636292
+    },
+    {
+      "claim_id": "FACTURK-0090",
+      "record_id": "26447",
+      "cosine_similarity": 0.8345497250556946
+    },
+    {
+      "claim_id": "FACTURK-0025",
+      "record_id": "14209",
+      "cosine_similarity": 0.8547906279563904
+    },
+    {
+      "claim_id": "FACTURK-0056",
+      "record_id": "27788",
+      "cosine_similarity": 0.8287649154663086
+    },
+    {
+      "claim_id": "FACTURK-0268",
+      "record_id": "2823",
+      "cosine_similarity": 0.849817156791687
+    },
+    {
+      "claim_id": "FACTURK-0241",
+      "record_id": "22326",
+      "cosine_similarity": 0.8265169858932495
+    },
+    {
+      "claim_id": "FACTURK-0352",
+      "record_id": "27441",
+      "cosine_similarity": 0.8525805473327637
+    },
+    {
+      "claim_id": "FACTURK-0201",
+      "record_id": "2724",
+      "cosine_similarity": 0.8302716612815857
+    },
+    {
+      "claim_id": "FACTURK-0478",
+      "record_id": "17814",
+      "cosine_similarity": 0.8306171894073486
+    },
+    {
+      "claim_id": "FACTURK-0171",
+      "record_id": "1194",
+      "cosine_similarity": 0.8153674602508545
+    },
+    {
+      "claim_id": "FACTURK-0269",
+      "record_id": "7105",
+      "cosine_similarity": 0.8330790996551514
+    },
+    {
+      "claim_id": "FACTURK-0035",
+      "record_id": "20937",
+      "cosine_similarity": 0.8226242065429688
+    },
+    {
+      "claim_id": "FACTURK-0310",
+      "record_id": "5233",
+      "cosine_similarity": 0.8191311359405518
+    },
+    {
+      "claim_id": "FACTURK-0323",
+      "record_id": "22834",
+      "cosine_similarity": 0.824897289276123
+    },
+    {
+      "claim_id": "FACTURK-0113",
+      "record_id": "6943",
+      "cosine_similarity": 0.8206515312194824
+    },
+    {
+      "claim_id": "FACTURK-0083",
+      "record_id": "22994",
+      "cosine_similarity": 0.8165501356124878
+    },
+    {
+      "claim_id": "FACTURK-0381",
+      "record_id": "12704",
+      "cosine_similarity": 0.8192959427833557
+    },
+    {
+      "claim_id": "FACTURK-0168",
+      "record_id": "10235",
+      "cosine_similarity": 0.8244580030441284
+    },
+    {
+      "claim_id": "FACTURK-0153",
+      "record_id": "29036",
+      "cosine_similarity": 0.8228918313980103
+    },
+    {
+      "claim_id": "FACTURK-0120",
+      "record_id": "13847",
+      "cosine_similarity": 0.8317701816558838
+    },
+    {
+      "claim_id": "FACTURK-0127",
+      "record_id": "4506",
+      "cosine_similarity": 0.8292486667633057
+    },
+    {
+      "claim_id": "FACTURK-0176",
+      "record_id": "1610",
+      "cosine_similarity": 0.8379166722297668
+    },
+    {
+      "claim_id": "FACTURK-0046",
+      "record_id": "15504",
+      "cosine_similarity": 0.8490458130836487
+    },
+    {
+      "claim_id": "FACTURK-0362",
+      "record_id": "7534",
+      "cosine_similarity": 0.8377400636672974
+    },
+    {
+      "claim_id": "FACTURK-0273",
+      "record_id": "26467",
+      "cosine_similarity": 0.8373557925224304
+    },
+    {
+      "claim_id": "FACTURK-0101",
+      "record_id": "26216",
+      "cosine_similarity": 0.8383568525314331
+    },
+    {
+      "claim_id": "FACTURK-0454",
+      "record_id": "15500",
+      "cosine_similarity": 0.8272271752357483
+    },
+    {
+      "claim_id": "FACTURK-0114",
+      "record_id": "11733",
+      "cosine_similarity": 0.8339641094207764
+    },
+    {
+      "claim_id": "FACTURK-0354",
+      "record_id": "552",
+      "cosine_similarity": 0.8222151398658752
+    },
+    {
+      "claim_id": "FACTURK-0068",
+      "record_id": "5498",
+      "cosine_similarity": 0.8174630999565125
+    },
+    {
+      "claim_id": "FACTURK-0431",
+      "record_id": "26796",
+      "cosine_similarity": 0.820332407951355
+    },
+    {
+      "claim_id": "FACTURK-0391",
+      "record_id": "7179",
+      "cosine_similarity": 0.8285057544708252
+    },
+    {
+      "claim_id": "FACTURK-0465",
+      "record_id": "9962",
+      "cosine_similarity": 0.8264567852020264
+    },
+    {
+      "claim_id": "FACTURK-0181",
+      "record_id": "27897",
+      "cosine_similarity": 0.8223554491996765
+    },
+    {
+      "claim_id": "FACTURK-0238",
+      "record_id": "795",
+      "cosine_similarity": 0.8109068870544434
+    },
+    {
+      "claim_id": "FACTURK-0121",
+      "record_id": "27407",
+      "cosine_similarity": 0.8248258829116821
+    },
+    {
+      "claim_id": "FACTURK-0088",
+      "record_id": "9813",
+      "cosine_similarity": 0.8237713575363159
+    },
+    {
+      "claim_id": "FACTURK-0183",
+      "record_id": "29516",
+      "cosine_similarity": 0.8201606869697571
+    },
+    {
+      "claim_id": "FACTURK-0053",
+      "record_id": "861",
+      "cosine_similarity": 0.8640443086624146
+    },
+    {
+      "claim_id": "FACTURK-0346",
+      "record_id": "14805",
+      "cosine_similarity": 0.837093710899353
+    },
+    {
+      "claim_id": "FACTURK-0242",
+      "record_id": "20388",
+      "cosine_similarity": 0.8267561197280884
+    }
+  ],
+  "flagged_claim_ids": []
+}

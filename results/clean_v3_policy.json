@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "selection_split": "held_out_development",
+  "development_sha256": "569ec0fc2d31cf890818648a99b4ed31f77b29866000fedc11a1f8ac4455c446",
+  "protected_test_path": "data\\evaluation_splits\\facturk_binary_500_v1\\test.csv",
+  "objective": "DEVIATION: no development operating point reaches the pre-registered minimum coverage (0.10, fallback 0.05). Only 8/100 development claims have any accepted evidence and 2/100 have an NLI direction. The code default PolicyConfig (unchanged since 2026-11-11) is used; test labels are not read.",
+  "minimum_development_coverage": null,
+  "development_metrics": {
+    "claims_with_accepted_evidence": 8,
+    "claims_with_nli_direction": 2,
+    "n": 100
+  },
+  "policy": {
+    "min_evidence_strength": 0.55,
+    "min_nli_probability": 0.5,
+    "min_nli_margin": 0.12,
+    "max_risk": 0.55,
+    "top_k": 3
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "point_estimates": {
+    "coverage": 0.0,
+    "abstention_rate": 1.0,
+    "answered_only": {
+      "accuracy": null,
+      "macro_f1": null,
+      "per_class": {}
+    }
+  },
+  "bootstrap": {
+    "method": "iid claim percentile, fixed label universe",
+    "seed": 20260908,
+    "resamples": 500,
+    "confidence": 0.95,
+    "intervals": {
+      "coverage": {
+        "low": 0.0,
+        "high": 0.0,
+        "defined_resamples": 500
+      },
+      "abstention_rate": {
+        "low": 1.0,
+        "high": 1.0,
+        "defined_resamples": 500
+      },
+      "answered_only.accuracy": {
+        "low": null,
+        "high": null,
+        "defined_resamples": 0
+      },
+      "answered_only.macro_f1": {
+        "low": null,
+        "high": null,
+        "defined_resamples": 0
+      }
+    }
+  },
+  "three_outcome_confusion_matrix": {
+    "DOĞRU": {
+      "DOĞRU": 0,
+      "YALAN": 0,
+      "YETERSİZ VERİ": 50
+    },
+    "YALAN": {
+      "DOĞRU": 0,
+      "YALAN": 0,
+      "YETERSİZ VERİ": 50
+    },
+    "YETERSİZ VERİ": {
+      "DOĞRU": 0,
+      "YALAN": 0,
+      "YETERSİZ VERİ": 0
+    }
+  },
+  "counts": {
+    "total": 100,
+    "answered": 0,
+    "abstained": 100
+  },
+  "metric_policy": "Binary gold has no gold insufficient-evidence class. Accuracy and macro-F1 apply only to answered claims; abstentions are neither correct nor incorrect. Report coverage beside every answered-only metric. Insufficient-evidence precision/recall/F1 are not identifiable with this gold schema."
+}
