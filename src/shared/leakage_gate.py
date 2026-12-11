@@ -100,6 +100,15 @@ def check_passage(source_id: str, text: str, cutoff: Optional[datetime], corpus:
                 hard.append("undated")
             elif cutoff is not None and published >= cutoff:
                 hard.append("after_claim_day")
+            # Full-text paragraphs: the copy of the page (live page date or Wayback
+            # capture time) must also predate the cutoff.
+            raw_content = str(record.get("content_date") or "")
+            content = parse_date(raw_content)
+            if content is not None and cutoff is not None and "after_claim_day" not in hard:
+                day_only = len(raw_content) == 10  # live page date from htmldate, YYYY-MM-DD
+                late = content.date() >= cutoff.date() if day_only else content >= cutoff
+                if late:
+                    hard.append("after_claim_day")
             if is_fact_check_publisher(record.get("publisher", ""), record.get("text", "")):
                 hard.append("fact_check_publisher")
     if cites_fact_checker(text or (record or {}).get("text", "")):

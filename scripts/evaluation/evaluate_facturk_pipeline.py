@@ -213,6 +213,7 @@ def main():
                                            "drop_fact_check_publishers": os.environ.get("KIZILELMAI_WEB_KEEP_FACT_CHECK_PUBLISHERS", "0") != "1",
                                            "extra_source": os.environ.get("KIZILELMAI_EXTRA_SOURCE") or None,
                                            "extra_cache": os.environ.get("KIZILELMAI_EXTRA_CACHE") or None,
+                                           "fulltext_cache": os.environ.get("KIZILELMAI_WEB_FULLTEXT_CACHE") or None,
                                            "extra_cache_mode": os.environ.get("KIZILELMAI_EXTRA_CACHE_MODE") or None}
             record["config"]["decision_policy"] = policy_document or {
                 "mode": "development_feature_export",
@@ -304,7 +305,8 @@ def main():
         if args.leakage_gate != "off":
             from src.shared.leakage_gate import run_gate
             web_cfg = record["config"].get("web") or {}
-            caches = [Path(c) for c in (web_cfg.get("cache"), web_cfg.get("extra_cache")) if c]
+            caches = [Path(c) for c in (web_cfg.get("cache"), web_cfg.get("extra_cache"),
+                                                 web_cfg.get("fulltext_cache")) if c]
             gate = run_gate(out / "responses.jsonl", args.claims, corpus_path, caches)
             write_json(out / "leakage_gate.json", gate)
             record["leakage_gate"] = {"mode": args.leakage_gate, "passed": gate["passed"],

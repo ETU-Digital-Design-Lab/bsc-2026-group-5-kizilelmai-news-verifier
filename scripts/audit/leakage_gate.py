@@ -37,7 +37,7 @@ def main() -> int:
     caches = args.cache
     if caches is None:
         web = json.loads((args.run / "run_manifest.json").read_text(encoding="utf-8"))["config"].get("web") or {}
-        caches = [Path(p) for p in (web.get("cache"), web.get("extra_cache")) if p]
+        caches = [Path(p) for p in (web.get("cache"), web.get("extra_cache"), web.get("fulltext_cache")) if p]
     result = run_gate(args.run / "responses.jsonl", args.claims, args.corpus, caches)
     out = args.out or args.run / "leakage_gate.json"
     out.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")

@@ -7,3 +7,4 @@ scikit-learn
 requests
 trafilatura>=1.12
 python-dateutil
+htmldate

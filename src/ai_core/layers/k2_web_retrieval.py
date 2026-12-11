@@ -192,6 +192,11 @@ class TemporalWebRetriever:
                                         if max_days_after_claim is None else max_days_after_claim)
         self.allow_undated = (os.environ.get("KIZILELMAI_WEB_ALLOW_UNDATED", "0") == "1"
                               if allow_undated is None else allow_undated)
+        # Title-only recording (evaluation caches): no URL decoding and no page fetch.
+        # A live page fetched today may have been edited after the claim date; full
+        # text comes only through the leak-safe path in k2_fulltext.py.
+        self.title_only = os.environ.get("KIZILELMAI_WEB_TITLE_ONLY", "0") == "1"
+        self._unavailable = threading.local()
         self.cache_path = cache_path or os.environ.get("KIZILELMAI_WEB_CACHE") or None
         self.cache_mode = (cache_mode or os.environ.get("KIZILELMAI_WEB_CACHE_MODE")
                            or ("record" if self.cache_path else "off"))
@@ -331,6 +336,8 @@ class TemporalWebRetriever:
             rss_url = f"https://news.google.com/rss/search?q={encoded_q}&hl=tr&gl=TR&ceid=TR:tr"
             resp = self.session.get(rss_url, timeout=self.timeout)
             if resp.status_code != 200:
+                # Rate limit or outage: not "no results". Recorded so the caller does not cache it.
+                self._unavailable.flag = True
                 return []
 
             root = ET.fromstring(resp.content)
@@ -347,7 +354,7 @@ class TemporalWebRetriever:
 
                 # URL decode et
                 final_url = raw_link
-                if gnewsdecoder:
+                if gnewsdecoder and not self.title_only:
                     try:
                         decoded = gnewsdecoder(raw_link)
                         if decoded.get("status") and decoded.get("decoded_url"):
@@ -370,6 +377,7 @@ class TemporalWebRetriever:
                     break
 
         except Exception as e:
+            self._unavailable.flag = True
             logger.debug(f"Google News RSS search failed: {e}")
 
         return results
@@ -506,6 +514,13 @@ class TemporalWebRetriever:
     ) -> List[Dict[str, Any]]:
         """News evidence plus, when KIZILELMAI_EXTRA_SOURCE is set, one E3 source."""
         evidence = self._news_evidence(claim_text, claim_date)
+        if not hasattr(self, "_fulltext"):
+            from src.ai_core.layers.k2_fulltext import FullTextStore
+            self._fulltext = FullTextStore.from_env()
+        if self._fulltext is not None:
+            if claim_date:
+                evidence = self._drop_after_cutoff(evidence, claim_date)
+            evidence = self._fulltext.expand(claim_text, evidence)
         if not hasattr(self, "_extra"):
             from src.ai_core.layers.k2_extra_sources import ExtraSourceRetriever
             self._extra = ExtraSourceRetriever.from_env()
@@ -532,7 +547,12 @@ class TemporalWebRetriever:
             self.cache_stats["misses"] += 1
             if self.cache_mode == "replay":
                 return []
+        self._unavailable.flag = False
         candidates = self._search_evidence_live(claim_text, claim_date)
+        if self._unavailable.flag:
+            # A failed search is not cached as "no evidence"; the next run retries it.
+            self.cache_stats["unavailable"] = self.cache_stats.get("unavailable", 0) + 1
+            return self._drop_fact_check_hits(candidates)
         if self.cache_mode == "record":
             self._record(key, claim_text, claim_date, candidates)
         # Filtered after recording, so a cache stays a faithful record of what the search returned.
@@ -625,7 +645,7 @@ class TemporalWebRetriever:
             published_at = hit.get("date") or ""
             authority = self.get_domain_authority(url)
 
-            content = self.fetch_and_extract_content(url)
+            content = None if self.title_only else self.fetch_and_extract_content(url)
             
             chunks = []
             if content:

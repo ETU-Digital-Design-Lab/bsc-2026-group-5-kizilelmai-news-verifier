@@ -24,6 +24,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
+import os  # noqa: E402
+
+# Record under the same conditions as the D3 caches: headlines only (see k2_web_retrieval.title_only).
+os.environ.setdefault("KIZILELMAI_WEB_TITLE_ONLY", "1")
+
 from src.ai_core.engine.text_heuristics import split_numbers_letters  # noqa: E402
 from src.ai_core.layers.k2_web_retrieval import TemporalWebRetriever  # noqa: E402
 

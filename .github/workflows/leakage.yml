@@ -21,6 +21,6 @@ jobs:
       - name: Leakage unit tests
         run: >
           python -m pytest -q tests/test_leakage_gate.py tests/test_e2_leakage_audit.py
-          tests/test_leakage_remediation.py tests/test_e4_context_mismatch.py
+          tests/test_leakage_remediation.py tests/test_e4_context_mismatch.py tests/test_e5_fulltext.py
       - name: Leakage gate on committed clean runs
         run: python scripts/audit/check_committed_runs.py
