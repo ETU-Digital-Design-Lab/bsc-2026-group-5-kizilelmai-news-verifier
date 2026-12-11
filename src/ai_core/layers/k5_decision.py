@@ -10,7 +10,7 @@ reported test set (see ``scripts/evaluation/fit_selective_policy.py``).
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, Dict, Iterable, List, Mapping, Optional
+from typing import Any, Dict, Iterable, List, Mapping, Optional, Tuple
 
 from src.ai_core.layers.constants import STATUS_APPROVE, STATUS_REJECT, STATUS_RETURN
 from src.ai_core.layers.k4_nli import IDX_CONTRADICTION, IDX_ENTAILMENT, IDX_NEUTRAL
@@ -36,12 +36,25 @@ class PolicyConfig:
     # NLI hypothesis is the claim without social-media / allegation framing
     # (applied by the engine, recorded here so the policy file is complete).
     strip_claim_framing: bool = False
+    # E4 (team note 4 section 7): a passage whose context (year, place, number,
+    # person) conflicts with the claim is not support. "neutral" moves its
+    # entailment mass to neutral, "contradiction" to contradiction (the
+    # passage becomes a contradiction candidate). Fields: ZAMAN, YER, SAYI, KISI.
+    context_mismatch_fields: Tuple[str, ...] = ()
+    context_mismatch_mode: str = "off"
+    # The same treatment for the engine's existing "critical mismatch" signal
+    # (TextAnalysisMixin.akilli_fark_analizi: number/date/place/person
+    # difference), computed per passage. "off" keeps the old claim-level
+    # tie-breaker.
+    critical_mismatch_mode: str = "off"
 
     @classmethod
     def from_mapping(cls, value: Optional[Mapping[str, Any]]) -> "PolicyConfig":
         if not value:
             return cls()
         names = {field: value[field] for field in cls.__dataclass_fields__ if field in value}
+        if "context_mismatch_fields" in names:
+            names["context_mismatch_fields"] = tuple(names["context_mismatch_fields"] or ())
         return cls(**names)
 
 
@@ -62,9 +75,18 @@ def _normalised_weights(evidence: Iterable[Mapping[str, Any]]) -> List[float]:
     return [weight / total for weight in raw] if total else []
 
 
+def _move_entailment(entail: float, neutral: float, contra: float, mode: str) -> tuple:
+    if mode == "neutral":
+        return 0.0, min(1.0, neutral + entail), contra
+    if mode == "contradiction":
+        return 0.0, neutral, min(1.0, contra + entail)
+    return entail, neutral, contra
+
+
 def aggregate_evidence(
     evidence: Iterable[Mapping[str, Any]], *, critical_mismatch: bool = False,
-    attribution_guard: bool = False,
+    attribution_guard: bool = False, context_mismatch_fields: Iterable[str] = (),
+    context_mismatch_mode: str = "off", critical_mismatch_mode: str = "off",
 ) -> Dict[str, float]:
     """Aggregate NLI from several independently retrieved evidence passages.
 
@@ -76,10 +98,12 @@ def aggregate_evidence(
     weights = _normalised_weights(rows)
     if not rows or not weights:
         return {"entailment": 0.0, "contradiction": 0.0, "neutral": 1.0,
-                "strength": 0.0, "n_sources": 0.0, "top_sig_rerank": 0.0, "n_attribution_only": 0.0}
+                "strength": 0.0, "n_sources": 0.0, "top_sig_rerank": 0.0, "n_attribution_only": 0.0,
+                "n_context_mismatch": 0.0}
 
     entailment = contradiction = neutral = strength = 0.0
-    n_attribution = 0
+    n_attribution = n_mismatch = 0
+    fields = set(context_mismatch_fields or ())
     for row, weight in zip(rows, weights):
         probs = row.get("nli_probs")
         probs = [] if probs is None else [float(v) for v in probs]  # numpy arrays have no truth value
@@ -89,20 +113,28 @@ def aggregate_evidence(
             n_attribution += 1
             if attribution_guard:
                 row_neutral, row_entail = min(1.0, row_neutral + row_entail), 0.0
+        row_contra = _clip(probs[IDX_CONTRADICTION] if len(probs) > IDX_CONTRADICTION else 0.0)
+        mismatch = (context_mismatch_mode != "off" and bool(fields & set(row.get("context_conflicts") or ()))) \
+            or (critical_mismatch_mode != "off" and bool(row.get("critical_mismatch")))
+        if mismatch:
+            n_mismatch += 1
+            mode = context_mismatch_mode if context_mismatch_mode != "off" and \
+                fields & set(row.get("context_conflicts") or ()) else critical_mismatch_mode
+            row_entail, row_neutral, row_contra = _move_entailment(row_entail, row_neutral, row_contra, mode)
         entailment += weight * row_entail
         neutral += weight * row_neutral
-        contradiction += weight * _clip(probs[IDX_CONTRADICTION] if len(probs) > IDX_CONTRADICTION else 0.0)
+        contradiction += weight * row_contra
         strength += weight * (0.65 * _clip(row.get("sig_rerank")) +
                               0.20 * _clip(row.get("sim")) +
                               0.15 * _clip(row.get("authority", 0.60)))
 
-    if critical_mismatch and strength >= 0.55:
+    if critical_mismatch and critical_mismatch_mode == "off" and strength >= 0.55:
         contradiction = min(1.0, contradiction + 0.08 * (1.0 - contradiction))
 
     return {"entailment": entailment, "contradiction": contradiction,
             "neutral": neutral, "strength": strength, "n_sources": float(len(rows)),
             "top_sig_rerank": max(_clip(row.get("sig_rerank")) for row in rows),
-            "n_attribution_only": float(n_attribution)}
+            "n_attribution_only": float(n_attribution), "n_context_mismatch": float(n_mismatch)}
 
 
 def make_evidence_decision(
@@ -118,7 +150,10 @@ def make_evidence_decision(
                      is_attribution_only(str(row.get("text", "")), str(row.get("claim", "")))))
                 if row.get("text") else dict(row) for row in rows]
     scores = aggregate_evidence(rows, critical_mismatch=critical_mismatch,
-                                attribution_guard=config.attribution_guard)
+                                attribution_guard=config.attribution_guard,
+                                context_mismatch_fields=config.context_mismatch_fields,
+                                context_mismatch_mode=config.context_mismatch_mode,
+                                critical_mismatch_mode=config.critical_mismatch_mode)
     support, refute = scores["entailment"], scores["contradiction"]
     strongest = max(support, refute)
     margin = abs(support - refute)

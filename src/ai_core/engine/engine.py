@@ -83,6 +83,9 @@ def trace_elapsed(layer, start):
         trace["layer_latency_ms"][layer] = trace["layer_latency_ms"].get(layer, 0.0) + (time.perf_counter() - start) * 1000
 
 
+# Difference categories of akilli_fark_analizi that count as a critical mismatch.
+CRITICAL_DIFF_CATEGORIES = frozenset({"SAYI", "ZAMAN AŞIMI", "YER", "KİŞİ", "KRİTİK UNVAN", "KİŞİ/YER/UNVAN"})
+
 class KizilelmaEngine(TextAnalysisMixin, KnowledgeStoreMixin, ResponseGeneratorMixin):
     """
     KızılelmAI'nin tüm zekasını barındıran sınıf.
@@ -490,6 +493,7 @@ class KizilelmaEngine(TextAnalysisMixin, KnowledgeStoreMixin, ResponseGeneratorM
                 "conf": decision["confidence"], "risk": decision["risk"],
                 "cat": category, "decision_reason": decision["reason"],
                 "evidence_scores": decision["evidence"], "nli_margin": decision["nli_margin"],
+                "critical_mismatch": bool(critical_mismatch),
                 "evidence_signals": [{k: v for k, v in row.items() if k not in {"text", "claim"}}
                                      for row in evidence_signals]}
 
@@ -505,6 +509,7 @@ class KizilelmaEngine(TextAnalysisMixin, KnowledgeStoreMixin, ResponseGeneratorM
         """
         from src.ai_core.layers.k4_nli import run_nli_batch
         from src.shared.attribution import claim_core, is_attribution_only
+        from src.shared.context_mismatch import conflicts as context_conflicts
 
         core_query = self.temizle_ve_normallestir(claim_core(raw_query))
         texts = [candidate['text'] for candidate in sources]
@@ -521,6 +526,8 @@ class KizilelmaEngine(TextAnalysisMixin, KnowledgeStoreMixin, ResponseGeneratorM
                 "sim": float(candidate["sim"]), "sig_rerank": float(candidate.get("sig_rerank", 0.0)),
                 "authority": float(candidate.get("authority", 0.60)), "source_id": candidate["id"],
                 "attribution_only": is_attribution_only(candidate['text'], raw_query),
+                "context_conflicts": sorted(context_conflicts(raw_query, candidate['text'])),
+                "critical_mismatch": self.akilli_fark_analizi(raw_query, candidate['text'])[3] in CRITICAL_DIFF_CATEGORIES,
                 "text": candidate['text'], "claim": raw_query,
             })
         return signals
@@ -842,7 +849,7 @@ class KizilelmaEngine(TextAnalysisMixin, KnowledgeStoreMixin, ResponseGeneratorM
             best_cand['sim'], best_cand.get('sig_rerank', 0.0),
             k6_prediction=classifier_prediction,
             k9_consensus=consensus_info, evidence_signals=evidence_signals,
-            critical_mismatch=(diff_cat in {"SAYI", "ZAMAN AŞIMI", "YER", "KİŞİ", "KRİTİK UNVAN", "KİŞİ/YER/UNVAN"}),
+            critical_mismatch=(diff_cat in CRITICAL_DIFF_CATEGORIES),
         )
         trace_elapsed("K5_decision", stage_start)
         res['consensus'] = consensus_info # Konsensüs verisini ekle

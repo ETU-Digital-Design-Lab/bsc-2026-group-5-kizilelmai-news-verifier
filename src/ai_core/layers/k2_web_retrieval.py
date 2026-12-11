@@ -499,6 +499,18 @@ class TemporalWebRetriever:
     def search_evidence(
         self, claim_text: str, claim_date: Optional[str] = None
     ) -> List[Dict[str, Any]]:
+        """News evidence plus, when KIZILELMAI_EXTRA_SOURCE is set, one E3 source."""
+        evidence = self._news_evidence(claim_text, claim_date)
+        if not hasattr(self, "_extra"):
+            from src.ai_core.layers.k2_extra_sources import ExtraSourceRetriever
+            self._extra = ExtraSourceRetriever.from_env()
+        if self._extra is not None:
+            evidence = evidence + self._drop_fact_check_hits(self._extra.search(claim_text, claim_date))
+        return evidence
+
+    def _news_evidence(
+        self, claim_text: str, claim_date: Optional[str] = None
+    ) -> List[Dict[str, Any]]:
         """
         İddia için web üzerinden birincil kanıt parçaları toplar.
         

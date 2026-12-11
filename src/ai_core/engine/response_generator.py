@@ -119,5 +119,6 @@ class ResponseGeneratorMixin:
                 "evidence_scores": res.get("evidence_scores"),
                 "nli_margin": res.get("nli_margin"),
                 "evidence_signals": res.get("evidence_signals"),
+                "critical_mismatch": res.get("critical_mismatch"),
             },
         }
