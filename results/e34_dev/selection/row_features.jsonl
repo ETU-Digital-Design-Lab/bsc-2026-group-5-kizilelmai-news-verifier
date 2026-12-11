@@ -1,0 +1,1000 @@
+{"claim_id": "FACTURK-DEV-0001", "signals": [{"source_id": "web_acb2491f0c_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0002", "signals": []}
+{"claim_id": "FACTURK-DEV-0003", "signals": []}
+{"claim_id": "FACTURK-DEV-0004", "signals": []}
+{"claim_id": "FACTURK-DEV-0005", "signals": []}
+{"claim_id": "FACTURK-DEV-0006", "signals": []}
+{"claim_id": "FACTURK-DEV-0007", "signals": []}
+{"claim_id": "FACTURK-DEV-0008", "signals": []}
+{"claim_id": "FACTURK-DEV-0009", "signals": []}
+{"claim_id": "FACTURK-DEV-0010", "signals": [{"source_id": 7267, "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0011", "signals": []}
+{"claim_id": "FACTURK-DEV-0012", "signals": []}
+{"claim_id": "FACTURK-DEV-0013", "signals": []}
+{"claim_id": "FACTURK-DEV-0014", "signals": []}
+{"claim_id": "FACTURK-DEV-0015", "signals": []}
+{"claim_id": "FACTURK-DEV-0016", "signals": []}
+{"claim_id": "FACTURK-DEV-0017", "signals": [{"source_id": 10514, "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0018", "signals": []}
+{"claim_id": "FACTURK-DEV-0019", "signals": []}
+{"claim_id": "FACTURK-DEV-0020", "signals": []}
+{"claim_id": "FACTURK-DEV-0021", "signals": []}
+{"claim_id": "FACTURK-DEV-0022", "signals": []}
+{"claim_id": "FACTURK-DEV-0023", "signals": []}
+{"claim_id": "FACTURK-DEV-0024", "signals": []}
+{"claim_id": "FACTURK-DEV-0025", "signals": [{"source_id": "web_ffa7e77923_0", "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0026", "signals": []}
+{"claim_id": "FACTURK-DEV-0027", "signals": []}
+{"claim_id": "FACTURK-DEV-0028", "signals": []}
+{"claim_id": "FACTURK-DEV-0029", "signals": []}
+{"claim_id": "FACTURK-DEV-0030", "signals": []}
+{"claim_id": "FACTURK-DEV-0031", "signals": []}
+{"claim_id": "FACTURK-DEV-0032", "signals": []}
+{"claim_id": "FACTURK-DEV-0033", "signals": []}
+{"claim_id": "FACTURK-DEV-0034", "signals": []}
+{"claim_id": "FACTURK-DEV-0035", "signals": []}
+{"claim_id": "FACTURK-DEV-0036", "signals": []}
+{"claim_id": "FACTURK-DEV-0037", "signals": []}
+{"claim_id": "FACTURK-DEV-0038", "signals": []}
+{"claim_id": "FACTURK-DEV-0039", "signals": [{"source_id": "web_f78013ac44_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0040", "signals": []}
+{"claim_id": "FACTURK-DEV-0041", "signals": []}
+{"claim_id": "FACTURK-DEV-0042", "signals": [{"source_id": 29745, "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0043", "signals": []}
+{"claim_id": "FACTURK-DEV-0044", "signals": []}
+{"claim_id": "FACTURK-DEV-0045", "signals": []}
+{"claim_id": "FACTURK-DEV-0046", "signals": [{"source_id": 25836, "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0047", "signals": []}
+{"claim_id": "FACTURK-DEV-0048", "signals": []}
+{"claim_id": "FACTURK-DEV-0049", "signals": []}
+{"claim_id": "FACTURK-DEV-0050", "signals": [{"source_id": "web_b94200eb2f_0", "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0051", "signals": []}
+{"claim_id": "FACTURK-DEV-0052", "signals": []}
+{"claim_id": "FACTURK-DEV-0053", "signals": []}
+{"claim_id": "FACTURK-DEV-0054", "signals": []}
+{"claim_id": "FACTURK-DEV-0055", "signals": []}
+{"claim_id": "FACTURK-DEV-0056", "signals": []}
+{"claim_id": "FACTURK-DEV-0057", "signals": []}
+{"claim_id": "FACTURK-DEV-0058", "signals": []}
+{"claim_id": "FACTURK-DEV-0059", "signals": []}
+{"claim_id": "FACTURK-DEV-0060", "signals": []}
+{"claim_id": "FACTURK-DEV-0061", "signals": []}
+{"claim_id": "FACTURK-DEV-0062", "signals": []}
+{"claim_id": "FACTURK-DEV-0063", "signals": []}
+{"claim_id": "FACTURK-DEV-0064", "signals": []}
+{"claim_id": "FACTURK-DEV-0065", "signals": []}
+{"claim_id": "FACTURK-DEV-0066", "signals": []}
+{"claim_id": "FACTURK-DEV-0067", "signals": []}
+{"claim_id": "FACTURK-DEV-0068", "signals": []}
+{"claim_id": "FACTURK-DEV-0069", "signals": []}
+{"claim_id": "FACTURK-DEV-0070", "signals": []}
+{"claim_id": "FACTURK-DEV-0071", "signals": []}
+{"claim_id": "FACTURK-DEV-0072", "signals": []}
+{"claim_id": "FACTURK-DEV-0073", "signals": []}
+{"claim_id": "FACTURK-DEV-0074", "signals": []}
+{"claim_id": "FACTURK-DEV-0075", "signals": []}
+{"claim_id": "FACTURK-DEV-0076", "signals": [{"source_id": "web_54e2eb7d86_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0077", "signals": []}
+{"claim_id": "FACTURK-DEV-0078", "signals": []}
+{"claim_id": "FACTURK-DEV-0079", "signals": []}
+{"claim_id": "FACTURK-DEV-0080", "signals": []}
+{"claim_id": "FACTURK-DEV-0081", "signals": []}
+{"claim_id": "FACTURK-DEV-0082", "signals": []}
+{"claim_id": "FACTURK-DEV-0083", "signals": []}
+{"claim_id": "FACTURK-DEV-0084", "signals": []}
+{"claim_id": "FACTURK-DEV-0085", "signals": []}
+{"claim_id": "FACTURK-DEV-0086", "signals": []}
+{"claim_id": "FACTURK-DEV-0087", "signals": []}
+{"claim_id": "FACTURK-DEV-0088", "signals": []}
+{"claim_id": "FACTURK-DEV-0089", "signals": []}
+{"claim_id": "FACTURK-DEV-0090", "signals": []}
+{"claim_id": "FACTURK-DEV-0091", "signals": []}
+{"claim_id": "FACTURK-DEV-0092", "signals": []}
+{"claim_id": "FACTURK-DEV-0093", "signals": []}
+{"claim_id": "FACTURK-DEV-0094", "signals": []}
+{"claim_id": "FACTURK-DEV-0095", "signals": []}
+{"claim_id": "FACTURK-DEV-0096", "signals": []}
+{"claim_id": "FACTURK-DEV-0097", "signals": []}
+{"claim_id": "FACTURK-DEV-0098", "signals": [{"source_id": 21412, "context_conflicts": [], "critical_mismatch": true}, {"source_id": 26764, "context_conflicts": [], "critical_mismatch": true}, {"source_id": 10847, "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0099", "signals": []}
+{"claim_id": "FACTURK-DEV-0100", "signals": []}
+{"claim_id": "FACTURK-DEV-0101", "signals": []}
+{"claim_id": "FACTURK-DEV-0102", "signals": []}
+{"claim_id": "FACTURK-DEV-0103", "signals": []}
+{"claim_id": "FACTURK-DEV-0104", "signals": []}
+{"claim_id": "FACTURK-DEV-0105", "signals": []}
+{"claim_id": "FACTURK-DEV-0106", "signals": []}
+{"claim_id": "FACTURK-DEV-0107", "signals": []}
+{"claim_id": "FACTURK-DEV-0108", "signals": []}
+{"claim_id": "FACTURK-DEV-0109", "signals": []}
+{"claim_id": "FACTURK-DEV-0110", "signals": []}
+{"claim_id": "FACTURK-DEV-0111", "signals": []}
+{"claim_id": "FACTURK-DEV-0112", "signals": []}
+{"claim_id": "FACTURK-DEV-0113", "signals": []}
+{"claim_id": "FACTURK-DEV-0114", "signals": []}
+{"claim_id": "FACTURK-DEV-0115", "signals": []}
+{"claim_id": "FACTURK-DEV-0116", "signals": []}
+{"claim_id": "FACTURK-DEV-0117", "signals": []}
+{"claim_id": "FACTURK-DEV-0118", "signals": []}
+{"claim_id": "FACTURK-DEV-0119", "signals": []}
+{"claim_id": "FACTURK-DEV-0120", "signals": []}
+{"claim_id": "FACTURK-DEV-0121", "signals": [{"source_id": 28327, "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0122", "signals": []}
+{"claim_id": "FACTURK-DEV-0123", "signals": [{"source_id": "web_9469c6bc27_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0124", "signals": []}
+{"claim_id": "FACTURK-DEV-0125", "signals": []}
+{"claim_id": "FACTURK-DEV-0126", "signals": []}
+{"claim_id": "FACTURK-DEV-0127", "signals": []}
+{"claim_id": "FACTURK-DEV-0128", "signals": []}
+{"claim_id": "FACTURK-DEV-0129", "signals": []}
+{"claim_id": "FACTURK-DEV-0130", "signals": []}
+{"claim_id": "FACTURK-DEV-0131", "signals": []}
+{"claim_id": "FACTURK-DEV-0132", "signals": []}
+{"claim_id": "FACTURK-DEV-0133", "signals": []}
+{"claim_id": "FACTURK-DEV-0134", "signals": []}
+{"claim_id": "FACTURK-DEV-0135", "signals": []}
+{"claim_id": "FACTURK-DEV-0136", "signals": []}
+{"claim_id": "FACTURK-DEV-0137", "signals": [{"source_id": 9018, "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0138", "signals": [{"source_id": 6832, "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0139", "signals": []}
+{"claim_id": "FACTURK-DEV-0140", "signals": []}
+{"claim_id": "FACTURK-DEV-0141", "signals": []}
+{"claim_id": "FACTURK-DEV-0142", "signals": [{"source_id": 24174, "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0143", "signals": []}
+{"claim_id": "FACTURK-DEV-0144", "signals": []}
+{"claim_id": "FACTURK-DEV-0145", "signals": []}
+{"claim_id": "FACTURK-DEV-0146", "signals": []}
+{"claim_id": "FACTURK-DEV-0147", "signals": []}
+{"claim_id": "FACTURK-DEV-0148", "signals": []}
+{"claim_id": "FACTURK-DEV-0149", "signals": []}
+{"claim_id": "FACTURK-DEV-0150", "signals": []}
+{"claim_id": "FACTURK-DEV-0151", "signals": []}
+{"claim_id": "FACTURK-DEV-0152", "signals": []}
+{"claim_id": "FACTURK-DEV-0153", "signals": []}
+{"claim_id": "FACTURK-DEV-0154", "signals": []}
+{"claim_id": "FACTURK-DEV-0155", "signals": []}
+{"claim_id": "FACTURK-DEV-0156", "signals": []}
+{"claim_id": "FACTURK-DEV-0157", "signals": []}
+{"claim_id": "FACTURK-DEV-0158", "signals": []}
+{"claim_id": "FACTURK-DEV-0159", "signals": []}
+{"claim_id": "FACTURK-DEV-0160", "signals": []}
+{"claim_id": "FACTURK-DEV-0161", "signals": []}
+{"claim_id": "FACTURK-DEV-0162", "signals": []}
+{"claim_id": "FACTURK-DEV-0163", "signals": []}
+{"claim_id": "FACTURK-DEV-0164", "signals": []}
+{"claim_id": "FACTURK-DEV-0165", "signals": []}
+{"claim_id": "FACTURK-DEV-0166", "signals": []}
+{"claim_id": "FACTURK-DEV-0167", "signals": []}
+{"claim_id": "FACTURK-DEV-0168", "signals": []}
+{"claim_id": "FACTURK-DEV-0169", "signals": []}
+{"claim_id": "FACTURK-DEV-0170", "signals": []}
+{"claim_id": "FACTURK-DEV-0171", "signals": []}
+{"claim_id": "FACTURK-DEV-0172", "signals": []}
+{"claim_id": "FACTURK-DEV-0173", "signals": []}
+{"claim_id": "FACTURK-DEV-0174", "signals": []}
+{"claim_id": "FACTURK-DEV-0175", "signals": []}
+{"claim_id": "FACTURK-DEV-0176", "signals": []}
+{"claim_id": "FACTURK-DEV-0177", "signals": []}
+{"claim_id": "FACTURK-DEV-0178", "signals": []}
+{"claim_id": "FACTURK-DEV-0179", "signals": []}
+{"claim_id": "FACTURK-DEV-0180", "signals": []}
+{"claim_id": "FACTURK-DEV-0181", "signals": []}
+{"claim_id": "FACTURK-DEV-0182", "signals": []}
+{"claim_id": "FACTURK-DEV-0183", "signals": []}
+{"claim_id": "FACTURK-DEV-0184", "signals": []}
+{"claim_id": "FACTURK-DEV-0185", "signals": []}
+{"claim_id": "FACTURK-DEV-0186", "signals": []}
+{"claim_id": "FACTURK-DEV-0187", "signals": []}
+{"claim_id": "FACTURK-DEV-0188", "signals": []}
+{"claim_id": "FACTURK-DEV-0189", "signals": []}
+{"claim_id": "FACTURK-DEV-0190", "signals": []}
+{"claim_id": "FACTURK-DEV-0191", "signals": []}
+{"claim_id": "FACTURK-DEV-0192", "signals": []}
+{"claim_id": "FACTURK-DEV-0193", "signals": [{"source_id": 18898, "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0194", "signals": []}
+{"claim_id": "FACTURK-DEV-0195", "signals": []}
+{"claim_id": "FACTURK-DEV-0196", "signals": []}
+{"claim_id": "FACTURK-DEV-0197", "signals": []}
+{"claim_id": "FACTURK-DEV-0198", "signals": []}
+{"claim_id": "FACTURK-DEV-0199", "signals": []}
+{"claim_id": "FACTURK-DEV-0200", "signals": []}
+{"claim_id": "FACTURK-DEV-0201", "signals": []}
+{"claim_id": "FACTURK-DEV-0202", "signals": []}
+{"claim_id": "FACTURK-DEV-0203", "signals": []}
+{"claim_id": "FACTURK-DEV-0204", "signals": []}
+{"claim_id": "FACTURK-DEV-0205", "signals": []}
+{"claim_id": "FACTURK-DEV-0206", "signals": [{"source_id": 15839, "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0207", "signals": []}
+{"claim_id": "FACTURK-DEV-0208", "signals": []}
+{"claim_id": "FACTURK-DEV-0209", "signals": []}
+{"claim_id": "FACTURK-DEV-0210", "signals": []}
+{"claim_id": "FACTURK-DEV-0211", "signals": []}
+{"claim_id": "FACTURK-DEV-0212", "signals": []}
+{"claim_id": "FACTURK-DEV-0213", "signals": []}
+{"claim_id": "FACTURK-DEV-0214", "signals": []}
+{"claim_id": "FACTURK-DEV-0215", "signals": [{"source_id": "web_946a2fdada_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0216", "signals": [{"source_id": "web_c231d66301_0", "context_conflicts": ["KISI"], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0217", "signals": []}
+{"claim_id": "FACTURK-DEV-0218", "signals": []}
+{"claim_id": "FACTURK-DEV-0219", "signals": []}
+{"claim_id": "FACTURK-DEV-0220", "signals": [{"source_id": "web_3868cd07b6_0", "context_conflicts": ["KISI"], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0221", "signals": []}
+{"claim_id": "FACTURK-DEV-0222", "signals": []}
+{"claim_id": "FACTURK-DEV-0223", "signals": []}
+{"claim_id": "FACTURK-DEV-0224", "signals": [{"source_id": "web_d657e03c98_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0225", "signals": []}
+{"claim_id": "FACTURK-DEV-0226", "signals": []}
+{"claim_id": "FACTURK-DEV-0227", "signals": []}
+{"claim_id": "FACTURK-DEV-0228", "signals": [{"source_id": "web_061c9c94a3_0", "context_conflicts": ["KISI"], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0229", "signals": []}
+{"claim_id": "FACTURK-DEV-0230", "signals": []}
+{"claim_id": "FACTURK-DEV-0231", "signals": []}
+{"claim_id": "FACTURK-DEV-0232", "signals": []}
+{"claim_id": "FACTURK-DEV-0233", "signals": [{"source_id": "web_b39ca1d692_0", "context_conflicts": [], "critical_mismatch": true}, {"source_id": "web_b143e68113_0", "context_conflicts": [], "critical_mismatch": true}, {"source_id": "web_a87496bacb_0", "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0234", "signals": []}
+{"claim_id": "FACTURK-DEV-0235", "signals": []}
+{"claim_id": "FACTURK-DEV-0236", "signals": []}
+{"claim_id": "FACTURK-DEV-0237", "signals": []}
+{"claim_id": "FACTURK-DEV-0238", "signals": [{"source_id": "web_8feb9cec5c_0", "context_conflicts": [], "critical_mismatch": true}, {"source_id": "web_e2ad433341_0", "context_conflicts": [], "critical_mismatch": false}, {"source_id": "web_1b004b21e2_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0239", "signals": []}
+{"claim_id": "FACTURK-DEV-0240", "signals": []}
+{"claim_id": "FACTURK-DEV-0241", "signals": []}
+{"claim_id": "FACTURK-DEV-0242", "signals": []}
+{"claim_id": "FACTURK-DEV-0243", "signals": []}
+{"claim_id": "FACTURK-DEV-0244", "signals": []}
+{"claim_id": "FACTURK-DEV-0245", "signals": []}
+{"claim_id": "FACTURK-DEV-0246", "signals": []}
+{"claim_id": "FACTURK-DEV-0247", "signals": [{"source_id": "web_cb4d662bf5_0", "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0248", "signals": [{"source_id": "web_db97a70687_0", "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0249", "signals": []}
+{"claim_id": "FACTURK-DEV-0250", "signals": []}
+{"claim_id": "FACTURK-DEV-0251", "signals": [{"source_id": "web_4597b05a98_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0252", "signals": []}
+{"claim_id": "FACTURK-DEV-0253", "signals": []}
+{"claim_id": "FACTURK-DEV-0254", "signals": []}
+{"claim_id": "FACTURK-DEV-0255", "signals": []}
+{"claim_id": "FACTURK-DEV-0256", "signals": []}
+{"claim_id": "FACTURK-DEV-0257", "signals": []}
+{"claim_id": "FACTURK-DEV-0258", "signals": []}
+{"claim_id": "FACTURK-DEV-0259", "signals": [{"source_id": "web_daaca1e421_0", "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0260", "signals": []}
+{"claim_id": "FACTURK-DEV-0261", "signals": [{"source_id": "web_2bcd70dcda_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0262", "signals": [{"source_id": "web_ac450619ba_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0263", "signals": []}
+{"claim_id": "FACTURK-DEV-0264", "signals": []}
+{"claim_id": "FACTURK-DEV-0265", "signals": []}
+{"claim_id": "FACTURK-DEV-0266", "signals": []}
+{"claim_id": "FACTURK-DEV-0267", "signals": []}
+{"claim_id": "FACTURK-DEV-0268", "signals": []}
+{"claim_id": "FACTURK-DEV-0269", "signals": []}
+{"claim_id": "FACTURK-DEV-0270", "signals": []}
+{"claim_id": "FACTURK-DEV-0271", "signals": [{"source_id": "web_fb437e0020_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0272", "signals": [{"source_id": "web_027cff9026_0", "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0273", "signals": []}
+{"claim_id": "FACTURK-DEV-0274", "signals": [{"source_id": 18802, "context_conflicts": ["KISI"], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0275", "signals": []}
+{"claim_id": "FACTURK-DEV-0276", "signals": [{"source_id": "web_1425728303_0", "context_conflicts": [], "critical_mismatch": false}, {"source_id": "web_4973f28db7_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0277", "signals": []}
+{"claim_id": "FACTURK-DEV-0278", "signals": []}
+{"claim_id": "FACTURK-DEV-0279", "signals": []}
+{"claim_id": "FACTURK-DEV-0280", "signals": []}
+{"claim_id": "FACTURK-DEV-0281", "signals": []}
+{"claim_id": "FACTURK-DEV-0282", "signals": []}
+{"claim_id": "FACTURK-DEV-0283", "signals": [{"source_id": "web_a8acef0767_0", "context_conflicts": [], "critical_mismatch": true}, {"source_id": "web_aed93f1d3e_0", "context_conflicts": [], "critical_mismatch": true}, {"source_id": "web_cdada66eee_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0284", "signals": [{"source_id": 21877, "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0285", "signals": []}
+{"claim_id": "FACTURK-DEV-0286", "signals": []}
+{"claim_id": "FACTURK-DEV-0287", "signals": []}
+{"claim_id": "FACTURK-DEV-0288", "signals": []}
+{"claim_id": "FACTURK-DEV-0289", "signals": []}
+{"claim_id": "FACTURK-DEV-0290", "signals": []}
+{"claim_id": "FACTURK-DEV-0291", "signals": []}
+{"claim_id": "FACTURK-DEV-0292", "signals": []}
+{"claim_id": "FACTURK-DEV-0293", "signals": []}
+{"claim_id": "FACTURK-DEV-0294", "signals": []}
+{"claim_id": "FACTURK-DEV-0295", "signals": []}
+{"claim_id": "FACTURK-DEV-0296", "signals": []}
+{"claim_id": "FACTURK-DEV-0297", "signals": [{"source_id": 14810, "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0298", "signals": []}
+{"claim_id": "FACTURK-DEV-0299", "signals": []}
+{"claim_id": "FACTURK-DEV-0300", "signals": []}
+{"claim_id": "FACTURK-DEV-0301", "signals": []}
+{"claim_id": "FACTURK-DEV-0302", "signals": []}
+{"claim_id": "FACTURK-DEV-0303", "signals": []}
+{"claim_id": "FACTURK-DEV-0304", "signals": []}
+{"claim_id": "FACTURK-DEV-0305", "signals": []}
+{"claim_id": "FACTURK-DEV-0306", "signals": []}
+{"claim_id": "FACTURK-DEV-0307", "signals": []}
+{"claim_id": "FACTURK-DEV-0308", "signals": []}
+{"claim_id": "FACTURK-DEV-0309", "signals": []}
+{"claim_id": "FACTURK-DEV-0310", "signals": []}
+{"claim_id": "FACTURK-DEV-0311", "signals": []}
+{"claim_id": "FACTURK-DEV-0312", "signals": [{"source_id": "web_42df759cab_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0313", "signals": []}
+{"claim_id": "FACTURK-DEV-0314", "signals": []}
+{"claim_id": "FACTURK-DEV-0315", "signals": []}
+{"claim_id": "FACTURK-DEV-0316", "signals": []}
+{"claim_id": "FACTURK-DEV-0317", "signals": []}
+{"claim_id": "FACTURK-DEV-0318", "signals": [{"source_id": 28295, "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0319", "signals": [{"source_id": 29676, "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0320", "signals": []}
+{"claim_id": "FACTURK-DEV-0321", "signals": []}
+{"claim_id": "FACTURK-DEV-0322", "signals": []}
+{"claim_id": "FACTURK-DEV-0323", "signals": [{"source_id": 24591, "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0324", "signals": [{"source_id": "web_bf435e8c00_0", "context_conflicts": ["KISI"], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0325", "signals": []}
+{"claim_id": "FACTURK-DEV-0326", "signals": []}
+{"claim_id": "FACTURK-DEV-0327", "signals": []}
+{"claim_id": "FACTURK-DEV-0328", "signals": []}
+{"claim_id": "FACTURK-DEV-0329", "signals": []}
+{"claim_id": "FACTURK-DEV-0330", "signals": []}
+{"claim_id": "FACTURK-DEV-0331", "signals": []}
+{"claim_id": "FACTURK-DEV-0332", "signals": []}
+{"claim_id": "FACTURK-DEV-0333", "signals": []}
+{"claim_id": "FACTURK-DEV-0334", "signals": []}
+{"claim_id": "FACTURK-DEV-0335", "signals": []}
+{"claim_id": "FACTURK-DEV-0336", "signals": []}
+{"claim_id": "FACTURK-DEV-0337", "signals": []}
+{"claim_id": "FACTURK-DEV-0338", "signals": []}
+{"claim_id": "FACTURK-DEV-0339", "signals": []}
+{"claim_id": "FACTURK-DEV-0340", "signals": []}
+{"claim_id": "FACTURK-DEV-0341", "signals": []}
+{"claim_id": "FACTURK-DEV-0342", "signals": []}
+{"claim_id": "FACTURK-DEV-0343", "signals": []}
+{"claim_id": "FACTURK-DEV-0344", "signals": []}
+{"claim_id": "FACTURK-DEV-0345", "signals": []}
+{"claim_id": "FACTURK-DEV-0346", "signals": []}
+{"claim_id": "FACTURK-DEV-0347", "signals": []}
+{"claim_id": "FACTURK-DEV-0348", "signals": []}
+{"claim_id": "FACTURK-DEV-0349", "signals": [{"source_id": 15367, "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0350", "signals": []}
+{"claim_id": "FACTURK-DEV-0351", "signals": []}
+{"claim_id": "FACTURK-DEV-0352", "signals": []}
+{"claim_id": "FACTURK-DEV-0353", "signals": []}
+{"claim_id": "FACTURK-DEV-0354", "signals": []}
+{"claim_id": "FACTURK-DEV-0355", "signals": []}
+{"claim_id": "FACTURK-DEV-0356", "signals": []}
+{"claim_id": "FACTURK-DEV-0357", "signals": []}
+{"claim_id": "FACTURK-DEV-0358", "signals": []}
+{"claim_id": "FACTURK-DEV-0359", "signals": []}
+{"claim_id": "FACTURK-DEV-0360", "signals": []}
+{"claim_id": "FACTURK-DEV-0361", "signals": []}
+{"claim_id": "FACTURK-DEV-0362", "signals": []}
+{"claim_id": "FACTURK-DEV-0363", "signals": []}
+{"claim_id": "FACTURK-DEV-0364", "signals": []}
+{"claim_id": "FACTURK-DEV-0365", "signals": []}
+{"claim_id": "FACTURK-DEV-0366", "signals": []}
+{"claim_id": "FACTURK-DEV-0367", "signals": []}
+{"claim_id": "FACTURK-DEV-0368", "signals": []}
+{"claim_id": "FACTURK-DEV-0369", "signals": [{"source_id": "web_889ebf988d_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0370", "signals": [{"source_id": 28380, "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0371", "signals": []}
+{"claim_id": "FACTURK-DEV-0372", "signals": []}
+{"claim_id": "FACTURK-DEV-0373", "signals": []}
+{"claim_id": "FACTURK-DEV-0374", "signals": []}
+{"claim_id": "FACTURK-DEV-0375", "signals": []}
+{"claim_id": "FACTURK-DEV-0376", "signals": []}
+{"claim_id": "FACTURK-DEV-0377", "signals": []}
+{"claim_id": "FACTURK-DEV-0378", "signals": []}
+{"claim_id": "FACTURK-DEV-0379", "signals": []}
+{"claim_id": "FACTURK-DEV-0380", "signals": []}
+{"claim_id": "FACTURK-DEV-0381", "signals": [{"source_id": "web_a96bdeee69_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0382", "signals": []}
+{"claim_id": "FACTURK-DEV-0383", "signals": [{"source_id": "web_6e29547a45_0", "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0384", "signals": []}
+{"claim_id": "FACTURK-DEV-0385", "signals": []}
+{"claim_id": "FACTURK-DEV-0386", "signals": []}
+{"claim_id": "FACTURK-DEV-0387", "signals": []}
+{"claim_id": "FACTURK-DEV-0388", "signals": []}
+{"claim_id": "FACTURK-DEV-0389", "signals": []}
+{"claim_id": "FACTURK-DEV-0390", "signals": []}
+{"claim_id": "FACTURK-DEV-0391", "signals": []}
+{"claim_id": "FACTURK-DEV-0392", "signals": [{"source_id": "web_74d72355d4_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0393", "signals": []}
+{"claim_id": "FACTURK-DEV-0394", "signals": []}
+{"claim_id": "FACTURK-DEV-0395", "signals": []}
+{"claim_id": "FACTURK-DEV-0396", "signals": [{"source_id": 1675, "context_conflicts": [], "critical_mismatch": true}, {"source_id": 13604, "context_conflicts": ["SAYI"], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0397", "signals": []}
+{"claim_id": "FACTURK-DEV-0398", "signals": []}
+{"claim_id": "FACTURK-DEV-0399", "signals": []}
+{"claim_id": "FACTURK-DEV-0400", "signals": []}
+{"claim_id": "FACTURK-DEV-0401", "signals": []}
+{"claim_id": "FACTURK-DEV-0402", "signals": []}
+{"claim_id": "FACTURK-DEV-0403", "signals": []}
+{"claim_id": "FACTURK-DEV-0404", "signals": []}
+{"claim_id": "FACTURK-DEV-0405", "signals": []}
+{"claim_id": "FACTURK-DEV-0406", "signals": []}
+{"claim_id": "FACTURK-DEV-0407", "signals": []}
+{"claim_id": "FACTURK-DEV-0408", "signals": []}
+{"claim_id": "FACTURK-DEV-0409", "signals": []}
+{"claim_id": "FACTURK-DEV-0410", "signals": []}
+{"claim_id": "FACTURK-DEV-0411", "signals": []}
+{"claim_id": "FACTURK-DEV-0412", "signals": []}
+{"claim_id": "FACTURK-DEV-0413", "signals": []}
+{"claim_id": "FACTURK-DEV-0414", "signals": []}
+{"claim_id": "FACTURK-DEV-0415", "signals": []}
+{"claim_id": "FACTURK-DEV-0416", "signals": []}
+{"claim_id": "FACTURK-DEV-0417", "signals": []}
+{"claim_id": "FACTURK-DEV-0418", "signals": []}
+{"claim_id": "FACTURK-DEV-0419", "signals": []}
+{"claim_id": "FACTURK-DEV-0420", "signals": [{"source_id": "web_d88c52fffb_0", "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0421", "signals": []}
+{"claim_id": "FACTURK-DEV-0422", "signals": []}
+{"claim_id": "FACTURK-DEV-0423", "signals": []}
+{"claim_id": "FACTURK-DEV-0424", "signals": []}
+{"claim_id": "FACTURK-DEV-0425", "signals": []}
+{"claim_id": "FACTURK-DEV-0426", "signals": []}
+{"claim_id": "FACTURK-DEV-0427", "signals": []}
+{"claim_id": "FACTURK-DEV-0428", "signals": []}
+{"claim_id": "FACTURK-DEV-0429", "signals": []}
+{"claim_id": "FACTURK-DEV-0430", "signals": [{"source_id": "web_3288f6fe88_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0431", "signals": []}
+{"claim_id": "FACTURK-DEV-0432", "signals": []}
+{"claim_id": "FACTURK-DEV-0433", "signals": []}
+{"claim_id": "FACTURK-DEV-0434", "signals": [{"source_id": "web_d53e21f0ff_0", "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0435", "signals": []}
+{"claim_id": "FACTURK-DEV-0436", "signals": []}
+{"claim_id": "FACTURK-DEV-0437", "signals": [{"source_id": "web_3b2ba236c3_0", "context_conflicts": ["ZAMAN"], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0438", "signals": [{"source_id": "web_63da453854_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0439", "signals": []}
+{"claim_id": "FACTURK-DEV-0440", "signals": []}
+{"claim_id": "FACTURK-DEV-0441", "signals": []}
+{"claim_id": "FACTURK-DEV-0442", "signals": []}
+{"claim_id": "FACTURK-DEV-0443", "signals": []}
+{"claim_id": "FACTURK-DEV-0444", "signals": []}
+{"claim_id": "FACTURK-DEV-0445", "signals": []}
+{"claim_id": "FACTURK-DEV-0446", "signals": []}
+{"claim_id": "FACTURK-DEV-0447", "signals": []}
+{"claim_id": "FACTURK-DEV-0448", "signals": []}
+{"claim_id": "FACTURK-DEV-0449", "signals": []}
+{"claim_id": "FACTURK-DEV-0450", "signals": [{"source_id": 10235, "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0451", "signals": [{"source_id": "web_beee0e79e7_0", "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0452", "signals": []}
+{"claim_id": "FACTURK-DEV-0453", "signals": []}
+{"claim_id": "FACTURK-DEV-0454", "signals": []}
+{"claim_id": "FACTURK-DEV-0455", "signals": []}
+{"claim_id": "FACTURK-DEV-0456", "signals": []}
+{"claim_id": "FACTURK-DEV-0457", "signals": []}
+{"claim_id": "FACTURK-DEV-0458", "signals": []}
+{"claim_id": "FACTURK-DEV-0459", "signals": []}
+{"claim_id": "FACTURK-DEV-0460", "signals": [{"source_id": "web_94af8f5b38_0", "context_conflicts": [], "critical_mismatch": true}, {"source_id": "web_1c3e03de79_0", "context_conflicts": ["KISI"], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0461", "signals": [{"source_id": 28672, "context_conflicts": ["KISI"], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0462", "signals": []}
+{"claim_id": "FACTURK-DEV-0463", "signals": []}
+{"claim_id": "FACTURK-DEV-0464", "signals": []}
+{"claim_id": "FACTURK-DEV-0465", "signals": []}
+{"claim_id": "FACTURK-DEV-0466", "signals": []}
+{"claim_id": "FACTURK-DEV-0467", "signals": []}
+{"claim_id": "FACTURK-DEV-0468", "signals": []}
+{"claim_id": "FACTURK-DEV-0469", "signals": []}
+{"claim_id": "FACTURK-DEV-0470", "signals": []}
+{"claim_id": "FACTURK-DEV-0471", "signals": [{"source_id": "web_28256a1962_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0472", "signals": [{"source_id": "web_d6d3f38d9e_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0473", "signals": []}
+{"claim_id": "FACTURK-DEV-0474", "signals": []}
+{"claim_id": "FACTURK-DEV-0475", "signals": []}
+{"claim_id": "FACTURK-DEV-0476", "signals": [{"source_id": "web_ad7fa12c16_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0477", "signals": []}
+{"claim_id": "FACTURK-DEV-0478", "signals": []}
+{"claim_id": "FACTURK-DEV-0479", "signals": []}
+{"claim_id": "FACTURK-DEV-0480", "signals": []}
+{"claim_id": "FACTURK-DEV-0481", "signals": []}
+{"claim_id": "FACTURK-DEV-0482", "signals": []}
+{"claim_id": "FACTURK-DEV-0483", "signals": []}
+{"claim_id": "FACTURK-DEV-0484", "signals": [{"source_id": "web_31b491d4d1_0", "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0485", "signals": []}
+{"claim_id": "FACTURK-DEV-0486", "signals": []}
+{"claim_id": "FACTURK-DEV-0487", "signals": []}
+{"claim_id": "FACTURK-DEV-0488", "signals": []}
+{"claim_id": "FACTURK-DEV-0489", "signals": []}
+{"claim_id": "FACTURK-DEV-0490", "signals": []}
+{"claim_id": "FACTURK-DEV-0491", "signals": []}
+{"claim_id": "FACTURK-DEV-0492", "signals": []}
+{"claim_id": "FACTURK-DEV-0493", "signals": []}
+{"claim_id": "FACTURK-DEV-0494", "signals": []}
+{"claim_id": "FACTURK-DEV-0495", "signals": []}
+{"claim_id": "FACTURK-DEV-0496", "signals": []}
+{"claim_id": "FACTURK-DEV-0497", "signals": []}
+{"claim_id": "FACTURK-DEV-0498", "signals": []}
+{"claim_id": "FACTURK-DEV-0499", "signals": []}
+{"claim_id": "FACTURK-DEV-0500", "signals": [{"source_id": "web_9a9161c40c_0", "context_conflicts": ["KISI"], "critical_mismatch": false}, {"source_id": "web_e9d81dbb9f_0", "context_conflicts": ["KISI"], "critical_mismatch": false}, {"source_id": "web_d0826eb725_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0501", "signals": []}
+{"claim_id": "FACTURK-DEV-0502", "signals": [{"source_id": 4506, "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0503", "signals": []}
+{"claim_id": "FACTURK-DEV-0504", "signals": []}
+{"claim_id": "FACTURK-DEV-0505", "signals": []}
+{"claim_id": "FACTURK-DEV-0506", "signals": []}
+{"claim_id": "FACTURK-DEV-0507", "signals": []}
+{"claim_id": "FACTURK-DEV-0508", "signals": []}
+{"claim_id": "FACTURK-DEV-0509", "signals": []}
+{"claim_id": "FACTURK-DEV-0510", "signals": [{"source_id": 24597, "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0511", "signals": []}
+{"claim_id": "FACTURK-DEV-0512", "signals": [{"source_id": 20109, "context_conflicts": [], "critical_mismatch": true}, {"source_id": 29036, "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0513", "signals": []}
+{"claim_id": "FACTURK-DEV-0514", "signals": []}
+{"claim_id": "FACTURK-DEV-0515", "signals": []}
+{"claim_id": "FACTURK-DEV-0516", "signals": []}
+{"claim_id": "FACTURK-DEV-0517", "signals": []}
+{"claim_id": "FACTURK-DEV-0518", "signals": [{"source_id": "web_96b3f26081_0", "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0519", "signals": []}
+{"claim_id": "FACTURK-DEV-0520", "signals": []}
+{"claim_id": "FACTURK-DEV-0521", "signals": []}
+{"claim_id": "FACTURK-DEV-0522", "signals": []}
+{"claim_id": "FACTURK-DEV-0523", "signals": []}
+{"claim_id": "FACTURK-DEV-0524", "signals": []}
+{"claim_id": "FACTURK-DEV-0525", "signals": [{"source_id": "web_0fb635cc95_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0526", "signals": []}
+{"claim_id": "FACTURK-DEV-0527", "signals": []}
+{"claim_id": "FACTURK-DEV-0528", "signals": []}
+{"claim_id": "FACTURK-DEV-0529", "signals": []}
+{"claim_id": "FACTURK-DEV-0530", "signals": []}
+{"claim_id": "FACTURK-DEV-0531", "signals": []}
+{"claim_id": "FACTURK-DEV-0532", "signals": []}
+{"claim_id": "FACTURK-DEV-0533", "signals": []}
+{"claim_id": "FACTURK-DEV-0534", "signals": [{"source_id": "web_4d0400022f_0", "context_conflicts": ["KISI"], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0535", "signals": []}
+{"claim_id": "FACTURK-DEV-0536", "signals": []}
+{"claim_id": "FACTURK-DEV-0537", "signals": []}
+{"claim_id": "FACTURK-DEV-0538", "signals": []}
+{"claim_id": "FACTURK-DEV-0539", "signals": []}
+{"claim_id": "FACTURK-DEV-0540", "signals": []}
+{"claim_id": "FACTURK-DEV-0541", "signals": []}
+{"claim_id": "FACTURK-DEV-0542", "signals": []}
+{"claim_id": "FACTURK-DEV-0543", "signals": []}
+{"claim_id": "FACTURK-DEV-0544", "signals": []}
+{"claim_id": "FACTURK-DEV-0545", "signals": []}
+{"claim_id": "FACTURK-DEV-0546", "signals": []}
+{"claim_id": "FACTURK-DEV-0547", "signals": []}
+{"claim_id": "FACTURK-DEV-0548", "signals": []}
+{"claim_id": "FACTURK-DEV-0549", "signals": []}
+{"claim_id": "FACTURK-DEV-0550", "signals": []}
+{"claim_id": "FACTURK-DEV-0551", "signals": []}
+{"claim_id": "FACTURK-DEV-0552", "signals": []}
+{"claim_id": "FACTURK-DEV-0553", "signals": []}
+{"claim_id": "FACTURK-DEV-0554", "signals": []}
+{"claim_id": "FACTURK-DEV-0555", "signals": []}
+{"claim_id": "FACTURK-DEV-0556", "signals": []}
+{"claim_id": "FACTURK-DEV-0557", "signals": [{"source_id": "web_a95d0e6adc_0", "context_conflicts": [], "critical_mismatch": false}, {"source_id": "web_cbc7875c35_0", "context_conflicts": [], "critical_mismatch": false}, {"source_id": "web_ed2a8daab9_0", "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0558", "signals": []}
+{"claim_id": "FACTURK-DEV-0559", "signals": []}
+{"claim_id": "FACTURK-DEV-0560", "signals": [{"source_id": 22640, "context_conflicts": [], "critical_mismatch": false}, {"source_id": 14056, "context_conflicts": ["YER"], "critical_mismatch": false}, {"source_id": 9836, "context_conflicts": ["SAYI"], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0561", "signals": []}
+{"claim_id": "FACTURK-DEV-0562", "signals": []}
+{"claim_id": "FACTURK-DEV-0563", "signals": [{"source_id": 506, "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0564", "signals": []}
+{"claim_id": "FACTURK-DEV-0565", "signals": []}
+{"claim_id": "FACTURK-DEV-0566", "signals": []}
+{"claim_id": "FACTURK-DEV-0567", "signals": []}
+{"claim_id": "FACTURK-DEV-0568", "signals": []}
+{"claim_id": "FACTURK-DEV-0569", "signals": []}
+{"claim_id": "FACTURK-DEV-0570", "signals": []}
+{"claim_id": "FACTURK-DEV-0571", "signals": [{"source_id": 10576, "context_conflicts": [], "critical_mismatch": true}, {"source_id": 20292, "context_conflicts": [], "critical_mismatch": true}, {"source_id": 20743, "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0572", "signals": []}
+{"claim_id": "FACTURK-DEV-0573", "signals": []}
+{"claim_id": "FACTURK-DEV-0574", "signals": []}
+{"claim_id": "FACTURK-DEV-0575", "signals": []}
+{"claim_id": "FACTURK-DEV-0576", "signals": [{"source_id": "web_57dfc71bee_0", "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0577", "signals": [{"source_id": 29691, "context_conflicts": [], "critical_mismatch": false}, {"source_id": 4295, "context_conflicts": [], "critical_mismatch": false}, {"source_id": 11977, "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0578", "signals": []}
+{"claim_id": "FACTURK-DEV-0579", "signals": [{"source_id": 5992, "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0580", "signals": []}
+{"claim_id": "FACTURK-DEV-0581", "signals": []}
+{"claim_id": "FACTURK-DEV-0582", "signals": []}
+{"claim_id": "FACTURK-DEV-0583", "signals": []}
+{"claim_id": "FACTURK-DEV-0584", "signals": []}
+{"claim_id": "FACTURK-DEV-0585", "signals": []}
+{"claim_id": "FACTURK-DEV-0586", "signals": []}
+{"claim_id": "FACTURK-DEV-0587", "signals": []}
+{"claim_id": "FACTURK-DEV-0588", "signals": []}
+{"claim_id": "FACTURK-DEV-0589", "signals": []}
+{"claim_id": "FACTURK-DEV-0590", "signals": []}
+{"claim_id": "FACTURK-DEV-0591", "signals": [{"source_id": "web_cedeb412ef_0", "context_conflicts": [], "critical_mismatch": false}, {"source_id": "web_e2001551cb_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0592", "signals": []}
+{"claim_id": "FACTURK-DEV-0593", "signals": [{"source_id": "web_fe904b6cdc_0", "context_conflicts": [], "critical_mismatch": true}, {"source_id": "web_ccf799d3d0_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0594", "signals": []}
+{"claim_id": "FACTURK-DEV-0595", "signals": []}
+{"claim_id": "FACTURK-DEV-0596", "signals": []}
+{"claim_id": "FACTURK-DEV-0597", "signals": []}
+{"claim_id": "FACTURK-DEV-0598", "signals": []}
+{"claim_id": "FACTURK-DEV-0599", "signals": []}
+{"claim_id": "FACTURK-DEV-0600", "signals": []}
+{"claim_id": "FACTURK-DEV-0601", "signals": []}
+{"claim_id": "FACTURK-DEV-0602", "signals": []}
+{"claim_id": "FACTURK-DEV-0603", "signals": []}
+{"claim_id": "FACTURK-DEV-0604", "signals": [{"source_id": 6331, "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0605", "signals": []}
+{"claim_id": "FACTURK-DEV-0606", "signals": []}
+{"claim_id": "FACTURK-DEV-0607", "signals": []}
+{"claim_id": "FACTURK-DEV-0608", "signals": []}
+{"claim_id": "FACTURK-DEV-0609", "signals": []}
+{"claim_id": "FACTURK-DEV-0610", "signals": []}
+{"claim_id": "FACTURK-DEV-0611", "signals": []}
+{"claim_id": "FACTURK-DEV-0612", "signals": [{"source_id": "web_ef42086cce_0", "context_conflicts": [], "critical_mismatch": true}, {"source_id": "web_a967fd97a5_0", "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0613", "signals": []}
+{"claim_id": "FACTURK-DEV-0614", "signals": []}
+{"claim_id": "FACTURK-DEV-0615", "signals": []}
+{"claim_id": "FACTURK-DEV-0616", "signals": []}
+{"claim_id": "FACTURK-DEV-0617", "signals": []}
+{"claim_id": "FACTURK-DEV-0618", "signals": []}
+{"claim_id": "FACTURK-DEV-0619", "signals": [{"source_id": "web_460930572a_0", "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0620", "signals": [{"source_id": 29086, "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0621", "signals": []}
+{"claim_id": "FACTURK-DEV-0622", "signals": []}
+{"claim_id": "FACTURK-DEV-0623", "signals": []}
+{"claim_id": "FACTURK-DEV-0624", "signals": []}
+{"claim_id": "FACTURK-DEV-0625", "signals": []}
+{"claim_id": "FACTURK-DEV-0626", "signals": []}
+{"claim_id": "FACTURK-DEV-0627", "signals": []}
+{"claim_id": "FACTURK-DEV-0628", "signals": []}
+{"claim_id": "FACTURK-DEV-0629", "signals": []}
+{"claim_id": "FACTURK-DEV-0630", "signals": []}
+{"claim_id": "FACTURK-DEV-0631", "signals": []}
+{"claim_id": "FACTURK-DEV-0632", "signals": []}
+{"claim_id": "FACTURK-DEV-0633", "signals": []}
+{"claim_id": "FACTURK-DEV-0634", "signals": []}
+{"claim_id": "FACTURK-DEV-0635", "signals": []}
+{"claim_id": "FACTURK-DEV-0636", "signals": [{"source_id": 19456, "context_conflicts": ["KISI"], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0637", "signals": [{"source_id": 17142, "context_conflicts": [], "critical_mismatch": true}, {"source_id": 9049, "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0638", "signals": [{"source_id": "web_ce14c3a8db_0", "context_conflicts": [], "critical_mismatch": false}, {"source_id": "web_40fe8587e5_0", "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0639", "signals": []}
+{"claim_id": "FACTURK-DEV-0640", "signals": []}
+{"claim_id": "FACTURK-DEV-0641", "signals": []}
+{"claim_id": "FACTURK-DEV-0642", "signals": []}
+{"claim_id": "FACTURK-DEV-0643", "signals": []}
+{"claim_id": "FACTURK-DEV-0644", "signals": []}
+{"claim_id": "FACTURK-DEV-0645", "signals": []}
+{"claim_id": "FACTURK-DEV-0646", "signals": []}
+{"claim_id": "FACTURK-DEV-0647", "signals": []}
+{"claim_id": "FACTURK-DEV-0648", "signals": []}
+{"claim_id": "FACTURK-DEV-0649", "signals": []}
+{"claim_id": "FACTURK-DEV-0650", "signals": []}
+{"claim_id": "FACTURK-DEV-0651", "signals": []}
+{"claim_id": "FACTURK-DEV-0652", "signals": []}
+{"claim_id": "FACTURK-DEV-0653", "signals": []}
+{"claim_id": "FACTURK-DEV-0654", "signals": []}
+{"claim_id": "FACTURK-DEV-0655", "signals": []}
+{"claim_id": "FACTURK-DEV-0656", "signals": []}
+{"claim_id": "FACTURK-DEV-0657", "signals": []}
+{"claim_id": "FACTURK-DEV-0658", "signals": []}
+{"claim_id": "FACTURK-DEV-0659", "signals": []}
+{"claim_id": "FACTURK-DEV-0660", "signals": []}
+{"claim_id": "FACTURK-DEV-0661", "signals": []}
+{"claim_id": "FACTURK-DEV-0662", "signals": [{"source_id": "web_3cffdbe4d9_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0663", "signals": []}
+{"claim_id": "FACTURK-DEV-0664", "signals": []}
+{"claim_id": "FACTURK-DEV-0665", "signals": []}
+{"claim_id": "FACTURK-DEV-0666", "signals": [{"source_id": "web_b419e00eb0_0", "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0667", "signals": []}
+{"claim_id": "FACTURK-DEV-0668", "signals": []}
+{"claim_id": "FACTURK-DEV-0669", "signals": []}
+{"claim_id": "FACTURK-DEV-0670", "signals": []}
+{"claim_id": "FACTURK-DEV-0671", "signals": []}
+{"claim_id": "FACTURK-DEV-0672", "signals": []}
+{"claim_id": "FACTURK-DEV-0673", "signals": [{"source_id": 6832, "context_conflicts": [], "critical_mismatch": true}, {"source_id": 10106, "context_conflicts": [], "critical_mismatch": true}, {"source_id": 11457, "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0674", "signals": []}
+{"claim_id": "FACTURK-DEV-0675", "signals": []}
+{"claim_id": "FACTURK-DEV-0676", "signals": []}
+{"claim_id": "FACTURK-DEV-0677", "signals": []}
+{"claim_id": "FACTURK-DEV-0678", "signals": [{"source_id": "web_acf7282e22_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0679", "signals": [{"source_id": "web_3f0b9ec4cd_0", "context_conflicts": [], "critical_mismatch": false}, {"source_id": "web_cf7e6fd3f4_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0680", "signals": []}
+{"claim_id": "FACTURK-DEV-0681", "signals": []}
+{"claim_id": "FACTURK-DEV-0682", "signals": []}
+{"claim_id": "FACTURK-DEV-0683", "signals": []}
+{"claim_id": "FACTURK-DEV-0684", "signals": []}
+{"claim_id": "FACTURK-DEV-0685", "signals": []}
+{"claim_id": "FACTURK-DEV-0686", "signals": []}
+{"claim_id": "FACTURK-DEV-0687", "signals": []}
+{"claim_id": "FACTURK-DEV-0688", "signals": [{"source_id": "web_f8185db5f3_0", "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0689", "signals": []}
+{"claim_id": "FACTURK-DEV-0690", "signals": []}
+{"claim_id": "FACTURK-DEV-0691", "signals": []}
+{"claim_id": "FACTURK-DEV-0692", "signals": []}
+{"claim_id": "FACTURK-DEV-0693", "signals": []}
+{"claim_id": "FACTURK-DEV-0694", "signals": []}
+{"claim_id": "FACTURK-DEV-0695", "signals": []}
+{"claim_id": "FACTURK-DEV-0696", "signals": []}
+{"claim_id": "FACTURK-DEV-0697", "signals": []}
+{"claim_id": "FACTURK-DEV-0698", "signals": []}
+{"claim_id": "FACTURK-DEV-0699", "signals": []}
+{"claim_id": "FACTURK-DEV-0700", "signals": []}
+{"claim_id": "FACTURK-DEV-0701", "signals": []}
+{"claim_id": "FACTURK-DEV-0702", "signals": []}
+{"claim_id": "FACTURK-DEV-0703", "signals": []}
+{"claim_id": "FACTURK-DEV-0704", "signals": []}
+{"claim_id": "FACTURK-DEV-0705", "signals": []}
+{"claim_id": "FACTURK-DEV-0706", "signals": []}
+{"claim_id": "FACTURK-DEV-0707", "signals": [{"source_id": 28874, "context_conflicts": [], "critical_mismatch": true}, {"source_id": 397, "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0708", "signals": []}
+{"claim_id": "FACTURK-DEV-0709", "signals": []}
+{"claim_id": "FACTURK-DEV-0710", "signals": []}
+{"claim_id": "FACTURK-DEV-0711", "signals": []}
+{"claim_id": "FACTURK-DEV-0712", "signals": []}
+{"claim_id": "FACTURK-DEV-0713", "signals": []}
+{"claim_id": "FACTURK-DEV-0714", "signals": []}
+{"claim_id": "FACTURK-DEV-0715", "signals": []}
+{"claim_id": "FACTURK-DEV-0716", "signals": []}
+{"claim_id": "FACTURK-DEV-0717", "signals": []}
+{"claim_id": "FACTURK-DEV-0718", "signals": []}
+{"claim_id": "FACTURK-DEV-0719", "signals": []}
+{"claim_id": "FACTURK-DEV-0720", "signals": []}
+{"claim_id": "FACTURK-DEV-0721", "signals": []}
+{"claim_id": "FACTURK-DEV-0722", "signals": []}
+{"claim_id": "FACTURK-DEV-0723", "signals": []}
+{"claim_id": "FACTURK-DEV-0724", "signals": []}
+{"claim_id": "FACTURK-DEV-0725", "signals": []}
+{"claim_id": "FACTURK-DEV-0726", "signals": []}
+{"claim_id": "FACTURK-DEV-0727", "signals": []}
+{"claim_id": "FACTURK-DEV-0728", "signals": []}
+{"claim_id": "FACTURK-DEV-0729", "signals": []}
+{"claim_id": "FACTURK-DEV-0730", "signals": []}
+{"claim_id": "FACTURK-DEV-0731", "signals": []}
+{"claim_id": "FACTURK-DEV-0732", "signals": []}
+{"claim_id": "FACTURK-DEV-0733", "signals": []}
+{"claim_id": "FACTURK-DEV-0734", "signals": []}
+{"claim_id": "FACTURK-DEV-0735", "signals": [{"source_id": "web_4054717ec8_0", "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0736", "signals": []}
+{"claim_id": "FACTURK-DEV-0737", "signals": []}
+{"claim_id": "FACTURK-DEV-0738", "signals": []}
+{"claim_id": "FACTURK-DEV-0739", "signals": []}
+{"claim_id": "FACTURK-DEV-0740", "signals": []}
+{"claim_id": "FACTURK-DEV-0741", "signals": []}
+{"claim_id": "FACTURK-DEV-0742", "signals": []}
+{"claim_id": "FACTURK-DEV-0743", "signals": []}
+{"claim_id": "FACTURK-DEV-0744", "signals": [{"source_id": "web_4a2ccbd5b3_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0745", "signals": []}
+{"claim_id": "FACTURK-DEV-0746", "signals": []}
+{"claim_id": "FACTURK-DEV-0747", "signals": []}
+{"claim_id": "FACTURK-DEV-0748", "signals": []}
+{"claim_id": "FACTURK-DEV-0749", "signals": []}
+{"claim_id": "FACTURK-DEV-0750", "signals": []}
+{"claim_id": "FACTURK-DEV-0751", "signals": []}
+{"claim_id": "FACTURK-DEV-0752", "signals": []}
+{"claim_id": "FACTURK-DEV-0753", "signals": []}
+{"claim_id": "FACTURK-DEV-0754", "signals": [{"source_id": "web_234fa80c35_0", "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0755", "signals": []}
+{"claim_id": "FACTURK-DEV-0756", "signals": []}
+{"claim_id": "FACTURK-DEV-0757", "signals": []}
+{"claim_id": "FACTURK-DEV-0758", "signals": []}
+{"claim_id": "FACTURK-DEV-0759", "signals": []}
+{"claim_id": "FACTURK-DEV-0760", "signals": []}
+{"claim_id": "FACTURK-DEV-0761", "signals": []}
+{"claim_id": "FACTURK-DEV-0762", "signals": []}
+{"claim_id": "FACTURK-DEV-0763", "signals": []}
+{"claim_id": "FACTURK-DEV-0764", "signals": []}
+{"claim_id": "FACTURK-DEV-0765", "signals": []}
+{"claim_id": "FACTURK-DEV-0766", "signals": [{"source_id": "web_ccff850502_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0767", "signals": []}
+{"claim_id": "FACTURK-DEV-0768", "signals": []}
+{"claim_id": "FACTURK-DEV-0769", "signals": []}
+{"claim_id": "FACTURK-DEV-0770", "signals": []}
+{"claim_id": "FACTURK-DEV-0771", "signals": []}
+{"claim_id": "FACTURK-DEV-0772", "signals": []}
+{"claim_id": "FACTURK-DEV-0773", "signals": []}
+{"claim_id": "FACTURK-DEV-0774", "signals": []}
+{"claim_id": "FACTURK-DEV-0775", "signals": [{"source_id": 11028, "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0776", "signals": []}
+{"claim_id": "FACTURK-DEV-0777", "signals": []}
+{"claim_id": "FACTURK-DEV-0778", "signals": []}
+{"claim_id": "FACTURK-DEV-0779", "signals": []}
+{"claim_id": "FACTURK-DEV-0780", "signals": []}
+{"claim_id": "FACTURK-DEV-0781", "signals": []}
+{"claim_id": "FACTURK-DEV-0782", "signals": []}
+{"claim_id": "FACTURK-DEV-0783", "signals": []}
+{"claim_id": "FACTURK-DEV-0784", "signals": []}
+{"claim_id": "FACTURK-DEV-0785", "signals": []}
+{"claim_id": "FACTURK-DEV-0786", "signals": []}
+{"claim_id": "FACTURK-DEV-0787", "signals": []}
+{"claim_id": "FACTURK-DEV-0788", "signals": []}
+{"claim_id": "FACTURK-DEV-0789", "signals": [{"source_id": "web_c360205719_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0790", "signals": []}
+{"claim_id": "FACTURK-DEV-0791", "signals": []}
+{"claim_id": "FACTURK-DEV-0792", "signals": []}
+{"claim_id": "FACTURK-DEV-0793", "signals": [{"source_id": 18780, "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0794", "signals": []}
+{"claim_id": "FACTURK-DEV-0795", "signals": []}
+{"claim_id": "FACTURK-DEV-0796", "signals": [{"source_id": "web_a0aea1d064_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0797", "signals": []}
+{"claim_id": "FACTURK-DEV-0798", "signals": []}
+{"claim_id": "FACTURK-DEV-0799", "signals": []}
+{"claim_id": "FACTURK-DEV-0800", "signals": []}
+{"claim_id": "FACTURK-DEV-0801", "signals": []}
+{"claim_id": "FACTURK-DEV-0802", "signals": []}
+{"claim_id": "FACTURK-DEV-0803", "signals": []}
+{"claim_id": "FACTURK-DEV-0804", "signals": [{"source_id": "web_c5fa18239c_0", "context_conflicts": ["YER"], "critical_mismatch": true}, {"source_id": "web_8102d78e09_0", "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0805", "signals": [{"source_id": "web_05055ca50e_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0806", "signals": []}
+{"claim_id": "FACTURK-DEV-0807", "signals": []}
+{"claim_id": "FACTURK-DEV-0808", "signals": []}
+{"claim_id": "FACTURK-DEV-0809", "signals": []}
+{"claim_id": "FACTURK-DEV-0810", "signals": [{"source_id": "web_1070828ad0_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0811", "signals": []}
+{"claim_id": "FACTURK-DEV-0812", "signals": []}
+{"claim_id": "FACTURK-DEV-0813", "signals": [{"source_id": "web_885eb7cd79_0", "context_conflicts": ["KISI"], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0814", "signals": []}
+{"claim_id": "FACTURK-DEV-0815", "signals": []}
+{"claim_id": "FACTURK-DEV-0816", "signals": []}
+{"claim_id": "FACTURK-DEV-0817", "signals": []}
+{"claim_id": "FACTURK-DEV-0818", "signals": []}
+{"claim_id": "FACTURK-DEV-0819", "signals": []}
+{"claim_id": "FACTURK-DEV-0820", "signals": []}
+{"claim_id": "FACTURK-DEV-0821", "signals": []}
+{"claim_id": "FACTURK-DEV-0822", "signals": []}
+{"claim_id": "FACTURK-DEV-0823", "signals": []}
+{"claim_id": "FACTURK-DEV-0824", "signals": []}
+{"claim_id": "FACTURK-DEV-0825", "signals": [{"source_id": "web_876e0cc294_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0826", "signals": []}
+{"claim_id": "FACTURK-DEV-0827", "signals": [{"source_id": "web_c7535b907a_0", "context_conflicts": [], "critical_mismatch": false}, {"source_id": "web_f7e387060c_0", "context_conflicts": [], "critical_mismatch": false}, {"source_id": "web_5feac7dbea_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0828", "signals": []}
+{"claim_id": "FACTURK-DEV-0829", "signals": []}
+{"claim_id": "FACTURK-DEV-0830", "signals": []}
+{"claim_id": "FACTURK-DEV-0831", "signals": [{"source_id": "web_f1f2a70317_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0832", "signals": []}
+{"claim_id": "FACTURK-DEV-0833", "signals": []}
+{"claim_id": "FACTURK-DEV-0834", "signals": []}
+{"claim_id": "FACTURK-DEV-0835", "signals": []}
+{"claim_id": "FACTURK-DEV-0836", "signals": []}
+{"claim_id": "FACTURK-DEV-0837", "signals": []}
+{"claim_id": "FACTURK-DEV-0838", "signals": []}
+{"claim_id": "FACTURK-DEV-0839", "signals": []}
+{"claim_id": "FACTURK-DEV-0840", "signals": []}
+{"claim_id": "FACTURK-DEV-0841", "signals": []}
+{"claim_id": "FACTURK-DEV-0842", "signals": []}
+{"claim_id": "FACTURK-DEV-0843", "signals": []}
+{"claim_id": "FACTURK-DEV-0844", "signals": []}
+{"claim_id": "FACTURK-DEV-0845", "signals": []}
+{"claim_id": "FACTURK-DEV-0846", "signals": []}
+{"claim_id": "FACTURK-DEV-0847", "signals": []}
+{"claim_id": "FACTURK-DEV-0848", "signals": []}
+{"claim_id": "FACTURK-DEV-0849", "signals": []}
+{"claim_id": "FACTURK-DEV-0850", "signals": []}
+{"claim_id": "FACTURK-DEV-0851", "signals": []}
+{"claim_id": "FACTURK-DEV-0852", "signals": []}
+{"claim_id": "FACTURK-DEV-0853", "signals": []}
+{"claim_id": "FACTURK-DEV-0854", "signals": []}
+{"claim_id": "FACTURK-DEV-0855", "signals": [{"source_id": 14604, "context_conflicts": [], "critical_mismatch": true}, {"source_id": 14726, "context_conflicts": [], "critical_mismatch": true}, {"source_id": 14056, "context_conflicts": ["YER"], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0856", "signals": []}
+{"claim_id": "FACTURK-DEV-0857", "signals": []}
+{"claim_id": "FACTURK-DEV-0858", "signals": [{"source_id": "web_fed77621f7_0", "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0859", "signals": []}
+{"claim_id": "FACTURK-DEV-0860", "signals": []}
+{"claim_id": "FACTURK-DEV-0861", "signals": []}
+{"claim_id": "FACTURK-DEV-0862", "signals": []}
+{"claim_id": "FACTURK-DEV-0863", "signals": []}
+{"claim_id": "FACTURK-DEV-0864", "signals": []}
+{"claim_id": "FACTURK-DEV-0865", "signals": []}
+{"claim_id": "FACTURK-DEV-0866", "signals": []}
+{"claim_id": "FACTURK-DEV-0867", "signals": []}
+{"claim_id": "FACTURK-DEV-0868", "signals": []}
+{"claim_id": "FACTURK-DEV-0869", "signals": []}
+{"claim_id": "FACTURK-DEV-0870", "signals": []}
+{"claim_id": "FACTURK-DEV-0871", "signals": []}
+{"claim_id": "FACTURK-DEV-0872", "signals": []}
+{"claim_id": "FACTURK-DEV-0873", "signals": []}
+{"claim_id": "FACTURK-DEV-0874", "signals": []}
+{"claim_id": "FACTURK-DEV-0875", "signals": []}
+{"claim_id": "FACTURK-DEV-0876", "signals": [{"source_id": "web_2b69c3892d_0", "context_conflicts": [], "critical_mismatch": false}, {"source_id": "web_04249b8a00_0", "context_conflicts": ["KISI"], "critical_mismatch": false}, {"source_id": "web_aed1c24d1b_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0877", "signals": []}
+{"claim_id": "FACTURK-DEV-0878", "signals": []}
+{"claim_id": "FACTURK-DEV-0879", "signals": []}
+{"claim_id": "FACTURK-DEV-0880", "signals": []}
+{"claim_id": "FACTURK-DEV-0881", "signals": []}
+{"claim_id": "FACTURK-DEV-0882", "signals": []}
+{"claim_id": "FACTURK-DEV-0883", "signals": [{"source_id": "web_eef9232d91_0", "context_conflicts": [], "critical_mismatch": true}, {"source_id": "web_69057643bf_0", "context_conflicts": ["KISI"], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0884", "signals": []}
+{"claim_id": "FACTURK-DEV-0885", "signals": []}
+{"claim_id": "FACTURK-DEV-0886", "signals": []}
+{"claim_id": "FACTURK-DEV-0887", "signals": []}
+{"claim_id": "FACTURK-DEV-0888", "signals": []}
+{"claim_id": "FACTURK-DEV-0889", "signals": []}
+{"claim_id": "FACTURK-DEV-0890", "signals": []}
+{"claim_id": "FACTURK-DEV-0891", "signals": []}
+{"claim_id": "FACTURK-DEV-0892", "signals": [{"source_id": "web_51496ac18e_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0893", "signals": []}
+{"claim_id": "FACTURK-DEV-0894", "signals": []}
+{"claim_id": "FACTURK-DEV-0895", "signals": []}
+{"claim_id": "FACTURK-DEV-0896", "signals": []}
+{"claim_id": "FACTURK-DEV-0897", "signals": []}
+{"claim_id": "FACTURK-DEV-0898", "signals": []}
+{"claim_id": "FACTURK-DEV-0899", "signals": []}
+{"claim_id": "FACTURK-DEV-0900", "signals": [{"source_id": "web_ce906459b8_0", "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0901", "signals": []}
+{"claim_id": "FACTURK-DEV-0902", "signals": []}
+{"claim_id": "FACTURK-DEV-0903", "signals": []}
+{"claim_id": "FACTURK-DEV-0904", "signals": [{"source_id": 11588, "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0905", "signals": []}
+{"claim_id": "FACTURK-DEV-0906", "signals": []}
+{"claim_id": "FACTURK-DEV-0907", "signals": [{"source_id": "web_907ef6a9f5_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0908", "signals": []}
+{"claim_id": "FACTURK-DEV-0909", "signals": []}
+{"claim_id": "FACTURK-DEV-0910", "signals": []}
+{"claim_id": "FACTURK-DEV-0911", "signals": []}
+{"claim_id": "FACTURK-DEV-0912", "signals": []}
+{"claim_id": "FACTURK-DEV-0913", "signals": [{"source_id": "web_3e9c092185_0", "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0914", "signals": []}
+{"claim_id": "FACTURK-DEV-0915", "signals": []}
+{"claim_id": "FACTURK-DEV-0916", "signals": []}
+{"claim_id": "FACTURK-DEV-0917", "signals": [{"source_id": "web_c6ba7e81d5_0", "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0918", "signals": []}
+{"claim_id": "FACTURK-DEV-0919", "signals": []}
+{"claim_id": "FACTURK-DEV-0920", "signals": []}
+{"claim_id": "FACTURK-DEV-0921", "signals": []}
+{"claim_id": "FACTURK-DEV-0922", "signals": []}
+{"claim_id": "FACTURK-DEV-0923", "signals": [{"source_id": "web_f012af4f97_0", "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0924", "signals": []}
+{"claim_id": "FACTURK-DEV-0925", "signals": []}
+{"claim_id": "FACTURK-DEV-0926", "signals": []}
+{"claim_id": "FACTURK-DEV-0927", "signals": []}
+{"claim_id": "FACTURK-DEV-0928", "signals": [{"source_id": "web_feb0fde885_0", "context_conflicts": ["KISI"], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0929", "signals": []}
+{"claim_id": "FACTURK-DEV-0930", "signals": []}
+{"claim_id": "FACTURK-DEV-0931", "signals": []}
+{"claim_id": "FACTURK-DEV-0932", "signals": []}
+{"claim_id": "FACTURK-DEV-0933", "signals": []}
+{"claim_id": "FACTURK-DEV-0934", "signals": []}
+{"claim_id": "FACTURK-DEV-0935", "signals": []}
+{"claim_id": "FACTURK-DEV-0936", "signals": []}
+{"claim_id": "FACTURK-DEV-0937", "signals": []}
+{"claim_id": "FACTURK-DEV-0938", "signals": []}
+{"claim_id": "FACTURK-DEV-0939", "signals": [{"source_id": 9474, "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0940", "signals": []}
+{"claim_id": "FACTURK-DEV-0941", "signals": []}
+{"claim_id": "FACTURK-DEV-0942", "signals": []}
+{"claim_id": "FACTURK-DEV-0943", "signals": []}
+{"claim_id": "FACTURK-DEV-0944", "signals": []}
+{"claim_id": "FACTURK-DEV-0945", "signals": []}
+{"claim_id": "FACTURK-DEV-0946", "signals": []}
+{"claim_id": "FACTURK-DEV-0947", "signals": []}
+{"claim_id": "FACTURK-DEV-0948", "signals": []}
+{"claim_id": "FACTURK-DEV-0949", "signals": [{"source_id": "web_df2931d049_0", "context_conflicts": ["KISI"], "critical_mismatch": true}, {"source_id": "web_03497f3034_0", "context_conflicts": ["KISI"], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0950", "signals": []}
+{"claim_id": "FACTURK-DEV-0951", "signals": []}
+{"claim_id": "FACTURK-DEV-0952", "signals": [{"source_id": "web_a1184573ce_0", "context_conflicts": [], "critical_mismatch": false}]}
+{"claim_id": "FACTURK-DEV-0953", "signals": []}
+{"claim_id": "FACTURK-DEV-0954", "signals": []}
+{"claim_id": "FACTURK-DEV-0955", "signals": [{"source_id": 18226, "context_conflicts": [], "critical_mismatch": true}, {"source_id": 15950, "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0956", "signals": []}
+{"claim_id": "FACTURK-DEV-0957", "signals": []}
+{"claim_id": "FACTURK-DEV-0958", "signals": []}
+{"claim_id": "FACTURK-DEV-0959", "signals": []}
+{"claim_id": "FACTURK-DEV-0960", "signals": []}
+{"claim_id": "FACTURK-DEV-0961", "signals": []}
+{"claim_id": "FACTURK-DEV-0962", "signals": [{"source_id": "web_558241532e_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0963", "signals": []}
+{"claim_id": "FACTURK-DEV-0964", "signals": [{"source_id": 18087, "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0965", "signals": []}
+{"claim_id": "FACTURK-DEV-0966", "signals": []}
+{"claim_id": "FACTURK-DEV-0967", "signals": []}
+{"claim_id": "FACTURK-DEV-0968", "signals": []}
+{"claim_id": "FACTURK-DEV-0969", "signals": []}
+{"claim_id": "FACTURK-DEV-0970", "signals": []}
+{"claim_id": "FACTURK-DEV-0971", "signals": []}
+{"claim_id": "FACTURK-DEV-0972", "signals": []}
+{"claim_id": "FACTURK-DEV-0973", "signals": []}
+{"claim_id": "FACTURK-DEV-0974", "signals": []}
+{"claim_id": "FACTURK-DEV-0975", "signals": []}
+{"claim_id": "FACTURK-DEV-0976", "signals": []}
+{"claim_id": "FACTURK-DEV-0977", "signals": []}
+{"claim_id": "FACTURK-DEV-0978", "signals": []}
+{"claim_id": "FACTURK-DEV-0979", "signals": []}
+{"claim_id": "FACTURK-DEV-0980", "signals": []}
+{"claim_id": "FACTURK-DEV-0981", "signals": [{"source_id": 16539, "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0982", "signals": []}
+{"claim_id": "FACTURK-DEV-0983", "signals": []}
+{"claim_id": "FACTURK-DEV-0984", "signals": []}
+{"claim_id": "FACTURK-DEV-0985", "signals": []}
+{"claim_id": "FACTURK-DEV-0986", "signals": []}
+{"claim_id": "FACTURK-DEV-0987", "signals": [{"source_id": "web_988d787c2a_0", "context_conflicts": [], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0988", "signals": []}
+{"claim_id": "FACTURK-DEV-0989", "signals": []}
+{"claim_id": "FACTURK-DEV-0990", "signals": [{"source_id": "web_583313f6ed_0", "context_conflicts": [], "critical_mismatch": false}, {"source_id": "web_b8c3abf800_0", "context_conflicts": [], "critical_mismatch": true}, {"source_id": "web_30e2f0bb60_0", "context_conflicts": ["KISI"], "critical_mismatch": true}]}
+{"claim_id": "FACTURK-DEV-0991", "signals": []}
+{"claim_id": "FACTURK-DEV-0992", "signals": []}
+{"claim_id": "FACTURK-DEV-0993", "signals": []}
+{"claim_id": "FACTURK-DEV-0994", "signals": []}
+{"claim_id": "FACTURK-DEV-0995", "signals": []}
+{"claim_id": "FACTURK-DEV-0996", "signals": []}
+{"claim_id": "FACTURK-DEV-0997", "signals": []}
+{"claim_id": "FACTURK-DEV-0998", "signals": []}
+{"claim_id": "FACTURK-DEV-0999", "signals": []}
+{"claim_id": "FACTURK-DEV-1000", "signals": []}

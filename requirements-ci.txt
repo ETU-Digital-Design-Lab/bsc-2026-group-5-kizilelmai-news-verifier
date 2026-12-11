@@ -1,0 +1,9 @@
+# Lightweight dependencies for the leakage CI job (.github/workflows/leakage.yml).
+# No model weights or torch: the job checks leakage rules, not model output.
+pytest
+numpy
+scipy
+scikit-learn
+requests
+trafilatura>=1.12
+python-dateutil

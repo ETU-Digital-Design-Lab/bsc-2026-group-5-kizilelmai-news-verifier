@@ -79,6 +79,9 @@ def main():
     p.add_argument("--resume", action="store_true", help="Resume from existing partial run")
     p.add_argument("--overwrite", action="store_true", help="Overwrite existing output directory")
     p.add_argument("--status", type=str, default="COMPLETED_WITH_PROVENANCE_LIMITATIONS", help="Final status to set in run manifest if completed")
+    p.add_argument("--leakage-gate", choices=["enforce", "report", "off"], default="enforce",
+                   help="Check every decision passage for known leakage channels after the run "
+                        "(src/shared/leakage_gate.py). enforce: a violation sets status LEAKAGE_GATE_FAILED.")
     p.add_argument("--publication-eligible", action="store_true", help="Rejected: a single binary run is not publication eligible")
     p.add_argument("--enable-web-retrieval", action="store_true", help="Enable K-2 temporal web retrieval fallback for uncovered claims")
     p.add_argument("--web-cache", type=Path, help="JSONL web evidence cache; required with --enable-web-retrieval")
@@ -298,6 +301,18 @@ def main():
         if retriever is not None:
             record["web_cache_stats"] = dict(retriever.cache_stats)
         record["publication_eligible"] = False
+        if args.leakage_gate != "off":
+            from src.shared.leakage_gate import run_gate
+            web_cfg = record["config"].get("web") or {}
+            caches = [Path(c) for c in (web_cfg.get("cache"), web_cfg.get("extra_cache")) if c]
+            gate = run_gate(out / "responses.jsonl", args.claims, corpus_path, caches)
+            write_json(out / "leakage_gate.json", gate)
+            record["leakage_gate"] = {"mode": args.leakage_gate, "passed": gate["passed"],
+                                      "hard_violations": gate["hard_violations"]}
+            print(f"Leakage gate: {'passed' if gate['passed'] else 'FAILED'} "
+                  f"({gate['hard_violations']} hard violations)", file=sys.__stdout__, flush=True)
+            if not gate["passed"] and args.leakage_gate == "enforce":
+                record["status"] = "LEAKAGE_GATE_FAILED"
     except Exception as exc:
         record["status"] = "BLOCKED_OR_FAILED"
         record["failure"] = {"type": type(exc).__name__, "message": str(exc)}

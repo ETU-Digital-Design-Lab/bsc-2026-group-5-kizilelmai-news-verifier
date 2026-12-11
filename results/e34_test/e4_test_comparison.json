@@ -1,0 +1,27 @@
+{
+  "K": {
+    "answered": 23,
+    "coverage": 0.046,
+    "false_caught": "3/8",
+    "true_caught": "13/15",
+    "accuracy": 0.6957,
+    "balanced_accuracy": 0.6208,
+    "macro_f1": 0.6247,
+    "recall_false": 0.375
+  },
+  "D3_recorded": {
+    "answered": 29,
+    "coverage": 0.058,
+    "false_caught": "3/12",
+    "true_caught": "15/17",
+    "accuracy": 0.6207,
+    "balanced_accuracy": 0.5662,
+    "macro_f1": 0.5423,
+    "recall_false": 0.25
+  },
+  "D3_vs_K": {
+    "both_answered": 23,
+    "only_D3": 6,
+    "only_K": 0
+  }
+}

@@ -1,0 +1,26 @@
+name: leakage
+
+# Runs the leakage rules on every push and pull request:
+#   * unit tests for the K2 filters, the E2 audit, the context-mismatch module
+#     and the per-run leakage gate;
+#   * the leakage gate on every committed run log that the gate can check
+#     (scripts/audit/check_committed_runs.py).
+on:
+  push:
+  pull_request:
+
+jobs:
+  leakage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: pip install -r requirements-ci.txt
+      - name: Leakage unit tests
+        run: >
+          python -m pytest -q tests/test_leakage_gate.py tests/test_e2_leakage_audit.py
+          tests/test_leakage_remediation.py tests/test_e4_context_mismatch.py
+      - name: Leakage gate on committed clean runs
+        run: python scripts/audit/check_committed_runs.py
