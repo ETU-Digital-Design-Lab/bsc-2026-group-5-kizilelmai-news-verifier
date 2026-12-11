@@ -1,0 +1,24 @@
+{
+  "selection_split": "held_out_development",
+  "selection_file": "results\\e5_dev\\selection_base\\e5_selection.json",
+  "development_point": {
+    "answered": 43,
+    "accuracy": 0.7674,
+    "balanced_accuracy": 0.7262,
+    "recall_false": 0.5294,
+    "dangerous_errors": 8,
+    "false_claims_total": 584
+  },
+  "policy": {
+    "min_evidence_strength": 0.0,
+    "min_nli_probability": 0.0,
+    "min_nli_margin": 0.0,
+    "max_risk": 1.0,
+    "top_k": 3,
+    "min_top_rerank": 0.27125170826911926,
+    "require_non_neutral_argmax": true,
+    "strip_claim_framing": false,
+    "attribution_guard": true,
+    "approve_min_entailment": 0.95
+  }
+}

@@ -525,6 +525,7 @@ class KizilelmaEngine(TextAnalysisMixin, KnowledgeStoreMixin, ResponseGeneratorM
                 "nli_probs_raw": raw_probs, "nli_probs_core": core_probs,
                 "sim": float(candidate["sim"]), "sig_rerank": float(candidate.get("sig_rerank", 0.0)),
                 "authority": float(candidate.get("authority", 0.60)), "source_id": candidate["id"],
+                "publisher": candidate.get("publisher") or "",
                 "attribution_only": is_attribution_only(candidate['text'], raw_query),
                 "context_conflicts": sorted(context_conflicts(raw_query, candidate['text'])),
                 "critical_mismatch": self.akilli_fark_analizi(raw_query, candidate['text'])[3] in CRITICAL_DIFF_CATEGORIES,
