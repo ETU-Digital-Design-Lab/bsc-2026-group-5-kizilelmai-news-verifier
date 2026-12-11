@@ -183,6 +183,11 @@ class TemporalWebRetriever:
         # On by default. Set KIZILELMAI_WEB_KEEP_FACT_CHECK_PUBLISHERS=1 only to
         # reproduce runs made before 2026-12-11 (D3 and earlier).
         self.drop_fact_check_publishers = os.environ.get("KIZILELMAI_WEB_KEEP_FACT_CHECK_PUBLISHERS", "0") != "1"
+        # Evidence must be dated no later than the claim's calendar day (+ max_days_after).
+        # Before 2026-12-11 the cutoff was claim timestamp + 1 day, which admitted
+        # next-day articles when the claim date carried a time, and it was not
+        # applied to cached evidence. KIZILELMAI_WEB_LEGACY_DATE_CUTOFF=1 restores that.
+        self.legacy_date_cutoff = os.environ.get("KIZILELMAI_WEB_LEGACY_DATE_CUTOFF", "0") == "1"
         self.max_days_after_claim = int(os.environ.get("KIZILELMAI_WEB_MAX_DAYS_AFTER", "0")
                                         if max_days_after_claim is None else max_days_after_claim)
         self.allow_undated = (os.environ.get("KIZILELMAI_WEB_ALLOW_UNDATED", "0") == "1"
@@ -318,8 +323,8 @@ class TemporalWebRetriever:
                 c_dt = self.parse_date(claim_date)
                 if c_dt:
                     start_date = c_dt - timedelta(days=2) # 2 gün öncesinden
-                    # Google's "before:" is exclusive, so add one day to include the end date.
-                    end_date = c_dt + timedelta(days=self.max_days_after_claim + 1)
+                    # Google's "before:" is exclusive: the day after the last allowed day.
+                    end_date = self.date_cutoff(claim_date)
                     search_query += f" after:{start_date.strftime('%Y-%m-%d')} before:{end_date.strftime('%Y-%m-%d')}"
                     
             encoded_q = urllib.parse.quote(search_query)
@@ -436,7 +441,7 @@ class TemporalWebRetriever:
         if claim_date:
             c_dt = self.parse_date(claim_date)
             if c_dt:
-                cutoff_future = c_dt + timedelta(days=self.max_days_after_claim + 1)
+                cutoff_future = self.date_cutoff(claim_date)
                 filtered = []
                 for r in search_results:
                     art_dt = self.parse_date(r.get("date"))
@@ -506,7 +511,7 @@ class TemporalWebRetriever:
             self._extra = ExtraSourceRetriever.from_env()
         if self._extra is not None:
             evidence = evidence + self._drop_fact_check_hits(self._extra.search(claim_text, claim_date))
-        return evidence
+        return self._drop_after_cutoff(evidence, claim_date) if claim_date else evidence
 
     def _news_evidence(
         self, claim_text: str, claim_date: Optional[str] = None
@@ -532,6 +537,32 @@ class TemporalWebRetriever:
             self._record(key, claim_text, claim_date, candidates)
         # Filtered after recording, so a cache stays a faithful record of what the search returned.
         return self._drop_fact_check_hits(candidates)
+
+    def date_cutoff(self, claim_date: Optional[str]) -> Optional[datetime]:
+        """First instant that is too late: the start of the day after the claim day."""
+        c_dt = self.parse_date(claim_date)
+        if c_dt is None:
+            return None
+        if self.legacy_date_cutoff:
+            return c_dt + timedelta(days=self.max_days_after_claim + 1)
+        day = c_dt.replace(hour=0, minute=0, second=0, microsecond=0)
+        return day + timedelta(days=self.max_days_after_claim + 1)
+
+    def _drop_after_cutoff(self, candidates: List[Dict[str, Any]], claim_date: Optional[str]) -> List[Dict[str, Any]]:
+        cutoff = self.date_cutoff(claim_date)
+        if cutoff is None or self.legacy_date_cutoff:
+            return candidates
+        kept = []
+        for candidate in candidates:
+            published = self.parse_date(candidate.get("published_at"))
+            if published is None and not self.allow_undated:
+                continue
+            if published is not None and published >= cutoff:
+                continue
+            kept.append(candidate)
+        self.cache_stats["dropped_after_cutoff"] = (self.cache_stats.get("dropped_after_cutoff", 0)
+                                                     + len(candidates) - len(kept))
+        return kept
 
     def _drop_fact_check_hits(self, candidates: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         if not self.drop_fact_check_publishers:

@@ -163,11 +163,25 @@ def test_replayed_cache_drops_fact_check_publishers(tmp_path, monkeypatch):
     cache = tmp_path / "cache.jsonl"
     retriever = TemporalWebRetriever(cache_path=str(cache), cache_mode="replay")
     key = retriever.cache_key("iddia", "2023-01-01")
-    evidence = [{"id": "a", "text": "Soru mu? - Doğrula", "publisher": "Doğrula"},
-                {"id": "b", "text": "Haber - AA", "publisher": "AA"}]
+    evidence = [{"id": "a", "text": "Soru mu? - Doğrula", "publisher": "Doğrula", "published_at": "2022-12-30"},
+                {"id": "b", "text": "Haber - AA", "publisher": "AA", "published_at": "2022-12-30"}]
     cache.write_text(json.dumps({"key": key, "evidence": evidence}) + "\n", encoding="utf-8")
     retriever = TemporalWebRetriever(cache_path=str(cache), cache_mode="replay")
     assert [c["id"] for c in retriever.search_evidence("iddia", "2023-01-01")] == ["b"]
     monkeypatch.setenv("KIZILELMAI_WEB_KEEP_FACT_CHECK_PUBLISHERS", "1")
     retriever = TemporalWebRetriever(cache_path=str(cache), cache_mode="replay")
     assert [c["id"] for c in retriever.search_evidence("iddia", "2023-01-01")] == ["a", "b"]
+
+
+def test_date_cutoff_is_the_end_of_the_claim_day(monkeypatch):
+    monkeypatch.delenv("KIZILELMAI_WEB_LEGACY_DATE_CUTOFF", raising=False)
+    retriever = TemporalWebRetriever(max_days_after_claim=0, allow_undated=False)
+    evidence = [{"id": "same_day_later", "published_at": "Tue, 08 Apr 2025 20:00:00 GMT"},
+                {"id": "next_day", "published_at": "Wed, 09 Apr 2025 07:00:00 GMT"},
+                {"id": "before", "published_at": "Mon, 07 Apr 2025 07:00:00 GMT"},
+                {"id": "undated", "published_at": ""}]
+    kept = retriever._drop_after_cutoff(evidence, "2025-04-08T14:57:29+00:00")
+    assert [c["id"] for c in kept] == ["same_day_later", "before"]
+    monkeypatch.setenv("KIZILELMAI_WEB_LEGACY_DATE_CUTOFF", "1")
+    legacy = TemporalWebRetriever(max_days_after_claim=0, allow_undated=False)
+    assert len(legacy._drop_after_cutoff(evidence, "2025-04-08T14:57:29+00:00")) == 4
