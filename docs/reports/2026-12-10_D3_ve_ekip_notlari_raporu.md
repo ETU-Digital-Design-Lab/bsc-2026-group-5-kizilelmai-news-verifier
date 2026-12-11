@@ -24,9 +24,11 @@ Tarih: 10 Aralık 2026 · Dal: `main` · Hazırlayan: KızılelmAI ekibi
    AUROC geliştirmede 0,43, testte 0,40. Ekip notu 2'deki "doğru kararlarda medyan 0,50,
    yanlışlarda 0,21" ilişkisi sızıntılı kayıtlardan geliyordu. Bu bulgu makalenin ana tezini
    (etiket taşıyan kayıtlar doğrulama başarısı gibi görünür) bağımsız bir yoldan destekliyor.
-4. **Aktarım koruması işe yarıyor ama yetmiyor.** "… iddia edildi" diye aktaran haber cümlesini
-   destek saymamak, doğruluğu testte %51,3'ten %62,1'e çıkardı. Ancak YANLIŞ iddiaları yakalama
-   hâlâ zayıf: 12 iddiadan 3'ü yakalandı.
+4. **Aktarım koruması (ikincil analiz).** Aktarım koruması kapalı olsaydı aynı koşu 39 iddiaya
+   cevap verir ve cevaplanan doğruluğu %51,3 olurdu. Tek koşu ve küçük örneklem olduğu için bu
+   bir iyileştirme iddiası değildir. YANLIŞ iddiaları yakalama zayıf: 12 iddiadan 3'ü yakalandı.
+   *(Düzeltme, ekip notu 4 §3.2: ilk sürüm burada "%51,3'ten %62,1'e çıkardı" diyordu. 39 ve 29
+   iddia farklı cevap kümeleri olduğu için o cümle kurulamaz.)*
 5. **Ekip notları:** not 2 ve not 3'ün bütün maddeleri tamamlandı. Not 3 §5.1–5.2 makale yazım
    notlarıdır; §5.3 sınırlama cümlesi olarak yazılacaktır.
 
@@ -57,11 +59,14 @@ Kaynak: `results/leakage_audit_v2/`, `scripts/audit/full_leakage_audit.py`.
 | Clickbait arşivi (Limon Haber) | 153 | %54,2 | 0 | – |
 | Doğrulanmış haber (Diken, Evrensel) | 80 | %56,3 | 0 | – |
 | MiDe22 | 32 | %62,5 | 1 | %0 |
+| Diğer: bilinmeyen kaynak 5, teyit RSS 1, teyit yayıncısına atfedilen RSS 1 | 7 | %14,3 (1/7) | 0 | – |
+| **Toplam** | **500** | | **43** | |
 
 * Sözcüksel yakın kopya (karakter 3–5 gram TF-IDF ≥ 0,6): v2'de 31 iddia, bunların 27'si teyit
   arşivinden ve hepsinde etiket aynı. Temiz v3 korpusunda bu sayı 0.
-* v17'nin 230 cevabının kaynağı: 133'ü eski web katmanından (doğruluk %66,2), 77'si teyit
-  arşivinden (%80,5). Eski web katmanı teyit tarihinden 30 gün sonrasına kadar haber alıyordu.
+* v17'nin 230 cevabının kaynağı (`results/leakage_audit_v2/v17_answer_sources.json`):
+  eski web katmanı 133 (doğruluk %66,2), teyit arşivi 77 (%80,5), clickbait arşivi 7 (%71,4),
+  doğrulanmış haber 6 (%50,0), MiDe22 5 (%80,0), teyit RSS 2 (%50,0). Toplam 230. Eski web katmanı teyit tarihinden 30 gün sonrasına kadar haber alıyordu.
   Tarihsiz haberleri de alıyordu ve tarih filtresi boş kalınca filtresiz listeye dönüyordu.
 * Korpus etiketi iddianın doğruluğunu değil yayıncıyı kodluyordu: Limon Haber kayıtlarının
   hepsi 0, haber sitelerininkilerin neredeyse hepsi 1.
@@ -147,7 +152,9 @@ Kayıtlı sinyallerden sekiz aday çevrimdışı hesaplandı (`results/d3_dev/se
 * **İddia çekirdeği NLI**'nin etkisi ±0,004'ün altında kaldı.
 * **Sıralama:** yeniden sıralayıcı puanı yükseldikçe sistem neredeyse her zaman DOĞRU diyor.
   En yüksek puanlı 50 iddiada YANLIŞ recall, koruma kapalıyken 0, açıkken 0,14. Bu yüzden
-  kapı fiilen kapalı kaldı (τ en düşük değer).
+  kapı fiilen kapalı kaldı (τ en düşük değer). Sinyal bilgisiz değil, ters yönlü: AUROC 0,5'in
+  altında. Ekip notu 2'deki "doğru kararlarda medyan 0,50, yanlışlarda 0,21" varsayımı bu bulguyla
+  düzeltilmiştir (ekip notu 4 §3.3); o ilişki sızıntılı kayıtlardan geliyordu.
 
 ### 6.3 Test sonucu (donmuş 500, tek koşu)
 

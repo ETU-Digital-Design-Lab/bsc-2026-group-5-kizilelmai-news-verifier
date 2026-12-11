@@ -1,0 +1,65 @@
+{
+  "v17_answered": 230,
+  "sum_of_groups": 230,
+  "by_group": {
+    "web": {
+      "answered": 133,
+      "correct": 88,
+      "accuracy": 0.6617,
+      "example_claim_ids": [
+        "FACTURK-0002",
+        "FACTURK-0003",
+        "FACTURK-0006"
+      ]
+    },
+    "fact_check_archive": {
+      "answered": 77,
+      "correct": 62,
+      "accuracy": 0.8052,
+      "example_claim_ids": [
+        "FACTURK-0010",
+        "FACTURK-0025",
+        "FACTURK-0027"
+      ]
+    },
+    "clickbait_archive": {
+      "answered": 7,
+      "correct": 5,
+      "accuracy": 0.7143,
+      "example_claim_ids": [
+        "FACTURK-0160",
+        "FACTURK-0165",
+        "FACTURK-0181"
+      ]
+    },
+    "verified_news_archive": {
+      "answered": 6,
+      "correct": 3,
+      "accuracy": 0.5,
+      "example_claim_ids": [
+        "FACTURK-0020",
+        "FACTURK-0126",
+        "FACTURK-0315"
+      ]
+    },
+    "research_annotated_corpus": {
+      "answered": 5,
+      "correct": 4,
+      "accuracy": 0.8,
+      "example_claim_ids": [
+        "FACTURK-0044",
+        "FACTURK-0240",
+        "FACTURK-0256"
+      ]
+    },
+    "fact_check_rss": {
+      "answered": 2,
+      "correct": 1,
+      "accuracy": 0.5,
+      "example_claim_ids": [
+        "FACTURK-0124",
+        "FACTURK-0317"
+      ]
+    }
+  }
+}
