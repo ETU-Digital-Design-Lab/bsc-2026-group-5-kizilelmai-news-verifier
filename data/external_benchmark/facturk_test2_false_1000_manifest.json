@@ -1,0 +1,44 @@
+{
+  "purpose": "test-2 for the improvement plan: FALSE-only, untouched by any earlier run",
+  "source": "ealtuncu/FACTurk FACTurk.csv",
+  "source_sha256": "9e48862525e7d7d4d25a9498c35da3ed54057051a46b209fe59a1d03819e957b",
+  "blocked_files": {
+    "data/external_benchmark/facturk_binary_500.csv": "835ff48cbbcb6e0b8c20823c0e5ca2e8375d38384dd0882b682e9e9408b3da1c",
+    "data/external_benchmark/facturk_dev_1000.csv": "281574bfa57d3850ba8ae1ae8a4d78500f0a3154fb9bef1f4ecc42fa52900df8"
+  },
+  "output_file": "data/external_benchmark/facturk_test2_false_1000.csv",
+  "output_sha256": "a262666d2ac83e225c52081c1f7fb5c20ed4dff37e7ed8f137b3b0e69aec57f3",
+  "seed": 20261211,
+  "max_lexical_sim": 0.45,
+  "total": 1000,
+  "class_counts": {
+    "false_0": 1000,
+    "true_1": 0
+  },
+  "why_false_only": "All 416 eligible FACTurk TRUE clusters are in the dev set.",
+  "exclusions": {
+    "source_rows": 15766,
+    "not_false_or_empty": 5960,
+    "blocked_report": 834,
+    "blocked_cluster": 221,
+    "same_text": 0,
+    "lexically_near": 331,
+    "no_date": 220,
+    "duplicate_cluster": 91
+  },
+  "eligible_false": 8109,
+  "overlap_with_test_or_dev": {
+    "report_ids": 0,
+    "clusters": 0,
+    "normalised_texts": 0,
+    "lexical_sim_at_or_above_threshold": 0
+  },
+  "organisations": {
+    "Doğrula": 93,
+    "Doğruluk Payı": 325,
+    "Günün Yalanları": 98,
+    "Malumatfuruş": 326,
+    "Teyit": 135,
+    "Yalansavar": 23
+  }
+}
