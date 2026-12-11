@@ -1,0 +1,199 @@
+{
+  "sources": {
+    "isakulaksiz": {
+      "dataset": "isakulaksiz/turkish-fake-news-detection",
+      "revision": "65d927e7a8d3b9caae3ebcb9b913542cc7b42649",
+      "url": "https://huggingface.co/datasets/isakulaksiz/turkish-fake-news-detection/resolve/65d927e7a8d3b9caae3ebcb9b913542cc7b42649/dataset.csv",
+      "sha256": "46db86780aeedaf5a5d11ae73f710666f6fdc64d756e98f065e3d76f7bf21627"
+    },
+    "mide22": {
+      "dataset": "ogozcelik/turkish-fake-news-detection",
+      "revision": "6b6bb45712d746e28906913e953d5525f5c8c633",
+      "url": "https://huggingface.co/datasets/ogozcelik/turkish-fake-news-detection/resolve/6b6bb45712d746e28906913e953d5525f5c8c633/mide22_all_tr.tsv",
+      "sha256": "8d3b46196231f4624b0207e636254361b53b13f08b3265d0d9a5749d0adf66e2"
+    },
+    "clickbaittr_limon": {
+      "dataset": "clickbaittr/turkish-clickbait-dataset",
+      "revision": "1ad823f16a103e73f7d2b4ec8a18236090114a98",
+      "url": "https://raw.githubusercontent.com/clickbaittr/turkish-clickbait-dataset/1ad823f16a103e73f7d2b4ec8a18236090114a98/dataset/limon_clickbait.csv",
+      "sha256": "aae89f21f2dbd8f5de713363350a43eb7cf67c4d6e74bc941f5932d9f4c485b8"
+    },
+    "clickbaittr_diken": {
+      "dataset": "clickbaittr/turkish-clickbait-dataset",
+      "revision": "1ad823f16a103e73f7d2b4ec8a18236090114a98",
+      "url": "https://raw.githubusercontent.com/clickbaittr/turkish-clickbait-dataset/1ad823f16a103e73f7d2b4ec8a18236090114a98/dataset/diken_non-clickbait.csv",
+      "sha256": "1c86f80ebffe9ad02b11eb8a3d90ef63170673c026fded4f5307305adc6d15f7"
+    },
+    "clickbaittr_evrensel": {
+      "dataset": "clickbaittr/turkish-clickbait-dataset",
+      "revision": "1ad823f16a103e73f7d2b4ec8a18236090114a98",
+      "url": "https://raw.githubusercontent.com/clickbaittr/turkish-clickbait-dataset/1ad823f16a103e73f7d2b4ec8a18236090114a98/dataset/evrensel_non-clickbait.csv",
+      "sha256": "4e5205ebb19f78ddbf03fd1782c8804d2ada34ed598fca3bbe29b8ce0f3b81ad"
+    }
+  },
+  "isakulaksiz": {
+    "rows": 5326,
+    "columns": [
+      "title",
+      "description",
+      "status",
+      "update_log",
+      "Resource"
+    ],
+    "label_counts": {
+      "0": 2845,
+      "1": 2481
+    },
+    "resource_x_status": {
+      "TRT": {
+        "0": 0,
+        "1": 2270
+      },
+      "TeyitOrg-False": {
+        "0": 2845,
+        "1": 0
+      },
+      "TeyitOrg-True": {
+        "0": 0,
+        "1": 211
+      }
+    },
+    "cramers_v_resource_status": 1.0,
+    "cramers_v_publisher_status": 0.9229,
+    "fact_check_records": 3056,
+    "fact_check_share": 0.5738,
+    "fake_class_from_fact_checker_share": 1.0,
+    "fact_check_org_mentions_in_text": {
+      "Teyit": 107,
+      "Doğruluk Payı": 0,
+      "Malumatfuruş": 0,
+      "Evrim Ağacı": 0
+    },
+    "text_only_cv_predict_status": {
+      "accuracy": 0.9476,
+      "macro_f1": 0.9472,
+      "n": 5326
+    },
+    "text_only_cv_predict_publisher": {
+      "accuracy": 0.9835,
+      "macro_f1": 0.9831,
+      "n": 5326
+    },
+    "note": "The dataset card says 5325 rows; the file at this revision has 5326."
+  },
+  "mide22": {
+    "rows": 5066,
+    "columns": [
+      "tweet",
+      "label"
+    ],
+    "label_counts": {
+      "Other": 2663,
+      "False": 1732,
+      "True": 669
+    },
+    "fact_check_org_mentions_in_text": {
+      "Teyit": 13,
+      "Doğruluk Payı": 1,
+      "Malumatfuruş": 0,
+      "Evrim Ağacı": 1
+    },
+    "note": "Tweets labelled from fact-check verdicts by the dataset authors; the corpus kept True/False only."
+  },
+  "clickbaittr": {
+    "rows_used_by_our_pipeline": 52930,
+    "publisher_x_label": {
+      "Diken": {
+        "clickbait": 0,
+        "non-clickbait": 10936
+      },
+      "Evrensel": {
+        "clickbait": 0,
+        "non-clickbait": 19861
+      },
+      "Limon Haber": {
+        "clickbait": 22133,
+        "non-clickbait": 0
+      }
+    },
+    "cramers_v_publisher_label": 1.0,
+    "label_semantics": "clickbait vs non-clickbait headline; the label is assigned per Twitter account by design (dataset README)",
+    "our_pipeline_mapping": "src/ai_core/ingest/prep_30k_data.py maps clickbait -> 0 (fake) and non-clickbait -> 1 (real)",
+    "text_only_cv_predict_label_20k_sample": {
+      "accuracy": 0.9636,
+      "macro_f1": 0.9628,
+      "n": 20000
+    }
+  },
+  "our_v2_corpus": {
+    "records": 30487,
+    "group_x_traced_source": {
+      "clickbait_archive <- clickbaittr_Limon Haber": 12161,
+      "fact_check_archive <- isakulaksiz:TRT": 1476,
+      "fact_check_archive <- isakulaksiz:TeyitOrg-False": 1775,
+      "fact_check_archive <- isakulaksiz:TeyitOrg-True": 148,
+      "fact_check_rss <- not_matched": 30,
+      "research_annotated_corpus <- mide22": 1501,
+      "rss_factcheck_publisher_attributed <- not_matched": 110,
+      "unknown <- not_matched": 348,
+      "verified_news_archive <- clickbaittr_Diken": 4919,
+      "verified_news_archive <- clickbaittr_Evrensel": 8017,
+      "verified_news_archive <- clickbaittr_Limon Haber": 2
+    },
+    "publisher_x_label_top": {
+      "Limon Haber (Clickbait) | label=0": 12161,
+      "Evrensel | label=1": 8017,
+      "Diken | label=1": 4919,
+      "Teyit / Dogruluk Payi Arşivi | label=0": 1775,
+      "Teyit / Dogruluk Payi Arşivi | label=1": 1624,
+      "MIDE22 Research Dataset | label=0": 1062,
+      "MIDE22 Research Dataset | label=1": 439,
+      " | label=1": 215,
+      " | label=0": 133,
+      "aa.com.tr | label=1": 60,
+      "trthaber.com | label=1": 50,
+      "malumatfurus.org | label=1": 20,
+      "teyit.org | label=1": 10,
+      "Evrensel | label=0": 2
+    },
+    "cramers_v_publisher_label": 0.9148
+  },
+  "v17_answers_by_traced_source": {
+    "web": {
+      "answered": 133,
+      "correct": 88
+    },
+    "isakulaksiz:TeyitOrg-True": {
+      "answered": 43,
+      "correct": 37
+    },
+    "isakulaksiz:TeyitOrg-False": {
+      "answered": 31,
+      "correct": 23
+    },
+    "clickbaittr_Limon Haber": {
+      "answered": 7,
+      "correct": 5
+    },
+    "mide22": {
+      "answered": 5,
+      "correct": 4
+    },
+    "clickbaittr_Evrensel": {
+      "answered": 4,
+      "correct": 3
+    },
+    "isakulaksiz:TRT": {
+      "answered": 3,
+      "correct": 2
+    },
+    "not_matched": {
+      "answered": 2,
+      "correct": 1
+    },
+    "clickbaittr_Diken": {
+      "answered": 2,
+      "correct": 0
+    }
+  }
+}
