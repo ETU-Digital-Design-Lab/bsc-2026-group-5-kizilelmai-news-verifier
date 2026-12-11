@@ -39,7 +39,7 @@ SOURCES = ("resmigazete", "tuik", "kurum", "vikipedi")
 RG_WINDOW_DAYS = 30
 MAX_PER_SOURCE = 5
 USER_AGENT = "fact-check-evaluation-research/0.1 (python-requests; serial, throttled)"
-WIKI_MIN_INTERVAL_S = 0.6
+WIKI_MIN_INTERVAL_S = 2.0
 GOOGLE_MIN_INTERVAL_S = 3.0
 BROWSER_AGENT = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                  "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
@@ -262,13 +262,15 @@ class ExtraSourceRetriever:
         import time
         params = {"format": "json", "formatversion": 2, "maxlag": 5, **params}
         for attempt in range(6):
+            # Request starts are spaced by WIKI_MIN_INTERVAL_S; up to a few requests
+            # may be in flight (one per worker thread).
             with self._wiki_lock:
-                wait = self._wiki_last[0] + WIKI_MIN_INTERVAL_S - time.monotonic()
-                if wait > 0:
-                    time.sleep(wait)
-                response = self.session.get("https://tr.wikipedia.org/w/api.php", params=params,
-                                            timeout=self.timeout, headers={"User-Agent": USER_AGENT})
-                self._wiki_last[0] = time.monotonic()
+                start = max(time.monotonic(), self._wiki_last[0] + WIKI_MIN_INTERVAL_S)
+                self._wiki_last[0] = start
+            if start > time.monotonic():
+                time.sleep(start - time.monotonic())
+            response = requests.get("https://tr.wikipedia.org/w/api.php", params=params,
+                                    timeout=self.timeout, headers={"User-Agent": USER_AGENT})
             if response.status_code == 429 or "maxlag" in response.text[:200]:
                 time.sleep(float(response.headers.get("Retry-After", 5 * (attempt + 1))))
                 continue
