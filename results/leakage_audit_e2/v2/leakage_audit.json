@@ -1,0 +1,160 @@
+{
+  "claims": 500,
+  "corpus_records": 30487,
+  "group_column": "label_provenance",
+  "a_verdict_records": {
+    "flagged_records": 4947,
+    "flagged_by_group": {
+      "fact_check_archive": 3399,
+      "research_annotated_corpus": 1501,
+      "fact_check_rss": 30,
+      "verified_news_archive": 13,
+      "clickbait_archive": 4
+    },
+    "flagged_by_reason": {
+      "fact_checker_publisher": 4767,
+      "fact_checker_publisher+cites_fact_checker": 96,
+      "fact_checker_publisher+verdict_phrase": 65,
+      "verdict_phrase": 11,
+      "cites_fact_checker": 6,
+      "fact_checker_publisher+cites_fact_checker+verdict_phrase": 2
+    },
+    "claims_with_lexical_copy_ge_0.6": 31,
+    "lexical_copies_by_group": {
+      "fact_check_archive": 27,
+      "clickbait_archive": 3,
+      "fact_check_rss": 1
+    },
+    "lexical_copy_label_agreement": 0.9032
+  },
+  "b_label_publisher": {
+    "cramers_v_group_label": 0.9148,
+    "cramers_v_publisher_label": 0.9148,
+    "labels_by_group": {
+      "verified_news_archive": {
+        "1": 12936,
+        "0": 2
+      },
+      "clickbait_archive": {
+        "0": 12161
+      },
+      "fact_check_archive": {
+        "0": 1775,
+        "1": 1624
+      },
+      "research_annotated_corpus": {
+        "0": 1062,
+        "1": 439
+      },
+      "unknown": {
+        "0": 133,
+        "1": 215
+      },
+      "rss_factcheck_publisher_attributed": {
+        "1": 110
+      },
+      "fact_check_rss": {
+        "1": 30
+      }
+    },
+    "nearest_record_lexical": {
+      "fact_check_archive": {
+        "claims": 212,
+        "label_agreement": 0.716981,
+        "claims_sim_ge_0.6": 27,
+        "label_agreement_sim_ge_0.6": 1.0
+      },
+      "clickbait_archive": {
+        "claims": 179,
+        "label_agreement": 0.486034,
+        "claims_sim_ge_0.6": 3,
+        "label_agreement_sim_ge_0.6": 0.333333
+      },
+      "verified_news_archive": {
+        "claims": 89,
+        "label_agreement": 0.52809,
+        "claims_sim_ge_0.6": 0,
+        "label_agreement_sim_ge_0.6": null
+      },
+      "research_annotated_corpus": {
+        "claims": 12,
+        "label_agreement": 0.833333,
+        "claims_sim_ge_0.6": 0,
+        "label_agreement_sim_ge_0.6": null
+      },
+      "fact_check_rss": {
+        "claims": 5,
+        "label_agreement": 0.0,
+        "claims_sim_ge_0.6": 1,
+        "label_agreement_sim_ge_0.6": 0.0
+      },
+      "unknown": {
+        "claims": 3,
+        "label_agreement": 0.666667,
+        "claims_sim_ge_0.6": 0,
+        "label_agreement_sim_ge_0.6": null
+      }
+    },
+    "nearest_record_semantic": {
+      "fact_check_archive": {
+        "claims": 228,
+        "label_agreement": 0.741228,
+        "claims_sim_ge_0.9": 42,
+        "label_agreement_sim_ge_0.9": 1.0
+      },
+      "clickbait_archive": {
+        "claims": 153,
+        "label_agreement": 0.542484,
+        "claims_sim_ge_0.9": 0,
+        "label_agreement_sim_ge_0.9": null
+      },
+      "verified_news_archive": {
+        "claims": 80,
+        "label_agreement": 0.5625,
+        "claims_sim_ge_0.9": 0,
+        "label_agreement_sim_ge_0.9": null
+      },
+      "research_annotated_corpus": {
+        "claims": 32,
+        "label_agreement": 0.625,
+        "claims_sim_ge_0.9": 1,
+        "label_agreement_sim_ge_0.9": 0.0
+      },
+      "unknown": {
+        "claims": 5,
+        "label_agreement": 0.2,
+        "claims_sim_ge_0.9": 0,
+        "label_agreement_sim_ge_0.9": null
+      },
+      "rss_factcheck_publisher_attributed": {
+        "claims": 1,
+        "label_agreement": 0.0,
+        "claims_sim_ge_0.9": 0,
+        "label_agreement_sim_ge_0.9": null
+      },
+      "fact_check_rss": {
+        "claims": 1,
+        "label_agreement": 0.0,
+        "claims_sim_ge_0.9": 0,
+        "label_agreement_sim_ge_0.9": null
+      }
+    },
+    "semantic_source": "results\\facturk_full_v17\\nearest_neighbors.json"
+  },
+  "c_post_claim_evidence": {
+    "all": {
+      "evidence": 345,
+      "dated": 182,
+      "undated": 163,
+      "published_after_claim_date": 64,
+      "share_after": 0.3516
+    },
+    "answered": {
+      "evidence": 230,
+      "dated": 130,
+      "undated": 100,
+      "published_after_claim_date": 48,
+      "share_after": 0.3692
+    }
+  }
+}

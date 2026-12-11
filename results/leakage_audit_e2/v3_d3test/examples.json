@@ -1,0 +1,137 @@
+{
+  "a_flagged_records": [
+    {
+      "record_id": "593",
+      "group": "verified_news_archive",
+      "reasons": "cites_fact_checker",
+      "text": "Türk-Arap Medyası Derneği başkanı: Gazeteci Kaşıkçı öldürüldü, teyit ettik …"
+    },
+    {
+      "record_id": "1376",
+      "group": "verified_news_archive",
+      "reasons": "verdict_phrase",
+      "text": "Rekor kıran döviz, Halkbank müdürünü inandıramadı: Gerçeği yansıtmıyor …"
+    },
+    {
+      "record_id": "6555",
+      "group": "verified_news_archive",
+      "reasons": "verdict_phrase",
+      "text": "Erdoğan: Bu tür olayda hemen istifa mekanizmasını çalıştırma anlayışı doğru değildir"
+    },
+    {
+      "record_id": "8528",
+      "group": "verified_news_archive",
+      "reasons": "cites_fact_checker",
+      "text": "Canlı Blog | Sarraf hakim karşısında Sarraf, mahkemede dinletilecek dokuz dakikalık bir tapenin gerçekliğini teyit etti …"
+    },
+    {
+      "record_id": "12731",
+      "group": "verified_news_archive",
+      "reasons": "verdict_phrase",
+      "text": "TRT’den Kılıçdaroğlu’na yanıt: İddialar gerçeği yansıtmıyor"
+    },
+    {
+      "record_id": "14114",
+      "group": "verified_news_archive",
+      "reasons": "verdict_phrase",
+      "text": "Suudi basınından ‘tanıdık’ yorumlar: Kaşıkçı vakası montaj, dış mihraklar, çekemiyorlar …"
+    },
+    {
+      "record_id": "20221",
+      "group": "verified_news_archive",
+      "reasons": "cites_fact_checker",
+      "text": "Dışişleri Bakanlığı doları frenleyen ‘ön mutabakat’ haberini teyit etmedi …"
+    },
+    {
+      "record_id": "20282",
+      "group": "verified_news_archive",
+      "reasons": "verdict_phrase",
+      "text": "Kolombiya'da sosyal medya infiali: Asılsız suçlama sonucu bir kişi linç edilerek öldürüldü …"
+    },
+    {
+      "record_id": "20991",
+      "group": "verified_news_archive",
+      "reasons": "cites_fact_checker",
+      "text": "Fitch, Türkiye’nin ‘negatif’ not görünümünü teyit etti"
+    },
+    {
+      "record_id": "21344",
+      "group": "verified_news_archive",
+      "reasons": "verdict_phrase",
+      "text": "Emsal karar: Asılsız BİMER ihbarına 10 ay hapis cezası …"
+    }
+  ],
+  "a_lexical_copies": [],
+  "c_post_claim_evidence": [
+    {
+      "claim_id": "FACTURK-0005",
+      "evidence_date": "Wed, 09 Apr 2025 07:00:00 GMT",
+      "answered": false,
+      "evidence_id": "web_bf53c4bd7e_0",
+      "publisher": "Kısa Dalga"
+    },
+    {
+      "claim_id": "FACTURK-0021",
+      "evidence_date": "Wed, 02 Aug 2023 07:00:00 GMT",
+      "answered": false,
+      "evidence_id": "web_8dfbc663e6_0",
+      "publisher": "Doğrula"
+    },
+    {
+      "claim_id": "FACTURK-0031",
+      "evidence_date": "Fri, 09 Aug 2024 07:00:00 GMT",
+      "answered": false,
+      "evidence_id": "web_fdf724d667_0",
+      "publisher": "Anadolu Ajansı"
+    },
+    {
+      "claim_id": "FACTURK-0033",
+      "evidence_date": "Wed, 15 Jan 2025 08:00:00 GMT",
+      "answered": true,
+      "evidence_id": "web_8fa3117e47_0",
+      "publisher": "Gazete Duvar"
+    },
+    {
+      "claim_id": "FACTURK-0042",
+      "evidence_date": "Sun, 16 Mar 2025 07:00:00 GMT",
+      "answered": false,
+      "evidence_id": "web_71839d0a07_0",
+      "publisher": "CNN Türk"
+    },
+    {
+      "claim_id": "FACTURK-0071",
+      "evidence_date": "Thu, 09 Feb 2023 08:00:00 GMT",
+      "answered": false,
+      "evidence_id": "web_8dc67da17f_0",
+      "publisher": "Anadolu Ajansı"
+    },
+    {
+      "claim_id": "FACTURK-0088",
+      "evidence_date": "Tue, 26 Dec 2023 08:00:00 GMT",
+      "answered": false,
+      "evidence_id": "web_d8b344df7d_0",
+      "publisher": "Taka Gazete"
+    },
+    {
+      "claim_id": "FACTURK-0134",
+      "evidence_date": "Fri, 22 Nov 2024 08:00:00 GMT",
+      "answered": false,
+      "evidence_id": "web_531af2bf1b_0",
+      "publisher": "Cumhuriyet"
+    },
+    {
+      "claim_id": "FACTURK-0316",
+      "evidence_date": "Tue, 19 May 2020 07:00:00 GMT",
+      "answered": true,
+      "evidence_id": "web_89b3f03069_0",
+      "publisher": "Gazete Duvar"
+    },
+    {
+      "claim_id": "FACTURK-0366",
+      "evidence_date": "Fri, 28 Jan 2022 08:00:00 GMT",
+      "answered": true,
+      "evidence_id": "web_964b7f815d_0",
+      "publisher": "DonanımHaber"
+    }
+  ]
+}

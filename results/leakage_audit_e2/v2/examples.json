@@ -1,0 +1,228 @@
+{
+  "a_flagged_records": [
+    {
+      "record_id": "257",
+      "group": "fact_check_archive",
+      "reasons": "fact_checker_publisher",
+      "text": "Sosyal medyada ve Ciddi Gazete gibi internet haber sitelerinde paylaşılan fotoğrafın, 23 Nisan 2019 tarihinde İstanbul'da asılan Binali Yıldırım afişlerini gösterdiği iddia edildi."
+    },
+    {
+      "record_id": "258",
+      "group": "fact_check_archive",
+      "reasons": "fact_checker_publisher",
+      "text": "Ticaret Bakanı Mehmet Muş, Adıyaman’da deprem bölgesindeki çalışmalara ilişkin açıklamalarda bulundu. Muş, \"Valiliğin olduğu caddeye sivil araçların gelmesi çalışmaları olumsuz etkilemekte. Vatandaşlarımızdan isteğimiz, şehir merkezine araçlarıyla gelmesinler. Önceliğimiz hayat kurtarmak \" açıklamas"
+    },
+    {
+      "record_id": "264",
+      "group": "fact_check_archive",
+      "reasons": "fact_checker_publisher",
+      "text": "Baykar Yönetim Kurulu Başkanı ve Teknoloji Lideri Selçuk Bayraktar, deprem bölgesindeki yaraları sarmak için AFAD ile koordineli olarak 1000 konut bağışladıklarını açıkladı."
+    },
+    {
+      "record_id": "265",
+      "group": "research_annotated_corpus",
+      "reasons": "fact_checker_publisher",
+      "text": "Son varyant delmicron emrediyo olabilir"
+    },
+    {
+      "record_id": "274",
+      "group": "fact_check_archive",
+      "reasons": "fact_checker_publisher",
+      "text": "Dr. Sean Brooks tıp doktoru değil. MRNA aşılarıyla ilgili ortaya attığı iddialarını desteleyecek bilimsel kanıt da yok."
+    },
+    {
+      "record_id": "304",
+      "group": "research_annotated_corpus",
+      "reasons": "fact_checker_publisher",
+      "text": "Avrupa Merkez Bankasına flaş öneri: \"Uğur Şahin ve eşi, euro banknotlarında olsun\" #MedyaAvusturya #Euro #UğurŞahin #ÖzlemTüreci #Banknot"
+    },
+    {
+      "record_id": "305",
+      "group": "fact_check_archive",
+      "reasons": "fact_checker_publisher",
+      "text": "Sosyal medyada paylaşılan haberde, ODTÜ bahar şenlikleri için istenen traktor isimli ses sistemini rektörün traktör olarak yanlış anladığı iddia edildi."
+    },
+    {
+      "record_id": "307",
+      "group": "fact_check_archive",
+      "reasons": "fact_checker_publisher",
+      "text": "Anayasa Mahkemesi, askeri personelin kınama cezalarına karşı dava açabilmelerini engelleyen kanun hükmünü iptal etti."
+    },
+    {
+      "record_id": "309",
+      "group": "research_annotated_corpus",
+      "reasons": "fact_checker_publisher",
+      "text": "Bill Gates insanlığa et yedirmemek ve D vitamini seviyelerini düşürmek için var gücüyle çalışıyor. İneğe’ de Güneş’ e de düşman."
+    },
+    {
+      "record_id": "320",
+      "group": "fact_check_archive",
+      "reasons": "fact_checker_publisher",
+      "text": "Cumhurbaşkanı Recep Tayyip Erdoğan, TRT ortak yayınında gündeme ilişkin değerlendirmelerde bulundu. 6'lı masa hakkında konuşan Erdoğan, \"Biz bunlara 7’li masa diyelim. 6 deyince eksik oluyor. 7’nci parti masanın altında\" sözlerini kullandı."
+    }
+  ],
+  "a_lexical_copies": [
+    {
+      "claim_id": "FACTURK-0125",
+      "group": "fact_check_archive",
+      "sim": 0.8324,
+      "agree": true,
+      "record_id": "12715",
+      "claim": "Resmin Bulgar ve Yunan askerleri Türk askerinin fesine haç çizerken gösterdiği",
+      "record_text": "Sosyal medyada paylaşılan bir resmin, Bulgar ve Yunan askerleri Türk askerin fesine haç çizerken gösterdiği iddia edildi."
+    },
+    {
+      "claim_id": "FACTURK-0321",
+      "group": "fact_check_archive",
+      "sim": 0.8122,
+      "agree": true,
+      "record_id": "25225",
+      "claim": "Videonun Britanya’da uygulanan \"domuz terapisini\" gösterdiği",
+      "record_text": "Paylaşılan videonun Britanya’da uygulanan ‘domuz terapisini’ gösterdiği iddia edildi."
+    },
+    {
+      "claim_id": "FACTURK-0312",
+      "group": "fact_check_archive",
+      "sim": 0.7919,
+      "agree": true,
+      "record_id": "7452",
+      "claim": "Vegan beslenen iş insanı dışkısını bağışlayarak öğrencilere burs sağladı",
+      "record_text": "Haber sitelerinde paylaşılan bir iddiaya göre vegan beslenen iş insanı Ali Bıdı dışkısını bağışlayarak öğrencilere burs sağlıyor."
+    },
+    {
+      "claim_id": "FACTURK-0179",
+      "group": "fact_check_archive",
+      "sim": 0.7639,
+      "agree": true,
+      "record_id": "20593",
+      "claim": "Mekke'de ovalar ve dağların yeşillendiği",
+      "record_text": "Mekke'de günlerce süren yağışların ardından ovalar ve dağların yeşillendiği iddia edildi."
+    },
+    {
+      "claim_id": "FACTURK-0296",
+      "group": "fact_check_archive",
+      "sim": 0.7436,
+      "agree": true,
+      "record_id": "11532",
+      "claim": "1954’te kurulan Tuzla Cip Fabrikası ile ilgili iddialar",
+      "record_text": "Sosyal medyada ve haber sitelerinde 1954’te kurulan Tuzla Cip Fabrikası’yla ilgili iddialar yayıldı."
+    },
+    {
+      "claim_id": "FACTURK-0500",
+      "group": "fact_check_archive",
+      "sim": 0.7432,
+      "agree": true,
+      "record_id": "27629",
+      "claim": "Fotoğrafın Pakistan’da “poşetlerle” taşınan doğalgazı gösterdiği",
+      "record_text": "Sosyal medyada paylaşılan fotoğrafların Pakistan’da poşetlerle evlere taşınan doğalgazı gösterdiği iddia edildi."
+    },
+    {
+      "claim_id": "FACTURK-0247",
+      "group": "fact_check_archive",
+      "sim": 0.7423,
+      "agree": true,
+      "record_id": "24726",
+      "claim": "videodaki rahibin “şişman kadınlar cennete giremez” dediği iddia edildi",
+      "record_text": "Sosyal medyada paylaşılan videodaki bir rahibin “Şişman kadınlar cennete gidemez” dediği için sahneden atıldığı iddia edildi."
+    },
+    {
+      "claim_id": "FACTURK-0209",
+      "group": "clickbait_archive",
+      "sim": 0.7397,
+      "agree": true,
+      "record_id": "6451",
+      "claim": "Karısıyla konuşmamak için 62 yıl sağır dilsiz taklidi yapan adam",
+      "record_text": "ABD’de bir adamın 62 yıl boyunca karısıyla konuşmamak için sağır ve dilsiz taklidi yaptığı iddiası doğru değil. Hab…"
+    },
+    {
+      "claim_id": "FACTURK-0161",
+      "group": "fact_check_archive",
+      "sim": 0.7177,
+      "agree": true,
+      "record_id": "27219",
+      "claim": "Bir Twitter hesabı tarafından 8 Ocak 2023 tarihinde paylaşılan videonun İsrail polisinin Filistinli bir çocuğu boğarak öldürdüğü anı gösterdiği",
+      "record_text": "Sosyal medyada paylaşılan bir videonun İsrail polisinin Filistinli bir çocuğu boğarak öldürdüğünü gösterdiği iddia edildi."
+    },
+    {
+      "claim_id": "FACTURK-0393",
+      "group": "fact_check_archive",
+      "sim": 0.717,
+      "agree": true,
+      "record_id": "8836",
+      "claim": "CHP milletvekilleri Adalet Mitingi yerine Kazlıçeşme Mitingi fotoğrafı paylaştı",
+      "record_text": "Sosyal medyada Adalet Mitingi'nin fotoğrafını paylaşmak isteyen bazı CHP milletvekillerinin yanlışlıkla Kazlıçeşme Mitingi fotoğrafı paylaştığı iddia edildi"
+    }
+  ],
+  "c_post_claim_evidence": [
+    {
+      "claim_id": "FACTURK-0005",
+      "evidence_date": "Wed, 09 Apr 2025 07:00:00 GMT",
+      "answered": false,
+      "evidence_id": "web_b9622e42_0",
+      "publisher": "Kısa Dalga"
+    },
+    {
+      "claim_id": "FACTURK-0015",
+      "evidence_date": "Tue, 03 Jan 2023 08:00:00 GMT",
+      "answered": true,
+      "evidence_id": "web_49780b9d_2",
+      "publisher": "Independent Türkçe"
+    },
+    {
+      "claim_id": "FACTURK-0019",
+      "evidence_date": "Wed, 29 Jun 2022 07:00:00 GMT",
+      "answered": true,
+      "evidence_id": "web_ee40c2f2_1",
+      "publisher": "Artı Gerçek"
+    },
+    {
+      "claim_id": "FACTURK-0021",
+      "evidence_date": "Tue, 08 Aug 2023 07:00:00 GMT",
+      "answered": true,
+      "evidence_id": "web_01484b81_0",
+      "publisher": "Gazete Duvar"
+    },
+    {
+      "claim_id": "FACTURK-0028",
+      "evidence_date": "Thu, 11 Jan 2024 08:00:00 GMT",
+      "answered": true,
+      "evidence_id": "web_350b3a6a_0",
+      "publisher": "Anadolu Ajansı"
+    },
+    {
+      "claim_id": "FACTURK-0031",
+      "evidence_date": "Fri, 09 Aug 2024 07:00:00 GMT",
+      "answered": true,
+      "evidence_id": "web_b5825e4b_0",
+      "publisher": "Anadolu Ajansı"
+    },
+    {
+      "claim_id": "FACTURK-0033",
+      "evidence_date": "Wed, 15 Jan 2025 08:00:00 GMT",
+      "answered": true,
+      "evidence_id": "web_c7003e12_0",
+      "publisher": "Gazete Duvar"
+    },
+    {
+      "claim_id": "FACTURK-0041",
+      "evidence_date": "Wed, 02 Oct 2024 07:00:00 GMT",
+      "answered": true,
+      "evidence_id": "web_c27679fb_0",
+      "publisher": "tele1.com.tr"
+    },
+    {
+      "claim_id": "FACTURK-0049",
+      "evidence_date": "Thu, 05 Feb 2026 08:00:00 GMT",
+      "answered": true,
+      "evidence_id": "web_deb99829_1",
+      "publisher": "Mepa News"
+    },
+    {
+      "claim_id": "FACTURK-0071",
+      "evidence_date": "Thu, 09 Feb 2023 16:09:14 GMT",
+      "answered": true,
+      "evidence_id": "web_3331b50c_0",
+      "publisher": "Anadolu Ajansı"
+    }
+  ]
+}

@@ -150,10 +150,32 @@ Yalnız tarihsel kayıt olarak tutulur.
 | **v16** | Esnek Web Fallback Koşumu | 217 / 500 (%43.4) | 283 (%56.6) | 157 / 217 | **%72.35** | **0.7235** | [0.6620, 0.7793] | Yüksek Denge |
 | **v17** | **Gelişmiş Varlık ve Framing Temizlemeli Sistem** | **230 / 500 (%46.0)** | **270 (%54.0)** | **163 / 230** | **%70.87** | **0.7078** | **[0.6490, 0.7668]** | Arşiv (sızıntılı) |
 
-> **Not:** v17'nin 230 cevabının 79'u teyit kayıtlarına (doğruluk %80), 133'ü eski web katmanına
-> (doğruluk %66) dayanıyordu. Eski web katmanı teyit tarihinden 30 gün sonrasına kadar ve tarihsiz
+> **Not:** v17'nin 230 cevabının kaynağı: eski web katmanı 133 (doğruluk %66), teyit arşivi 77
+> (%81), clickbait arşivi 7, doğrulanmış haber 6, MiDe22 5, teyit RSS 2
+> (`results/leakage_audit_v2/v17_answer_sources.json`). Eski web katmanı teyit tarihinden 30 gün sonrasına kadar ve tarihsiz
 > haberleri de alıyordu, yani teyit sonrası haberleri görebiliyordu. Etiket kopyalayan B2 taban
 > çizgisi, benzerliğin yüksek olduğu iddialarda v17'yi geçiyordu (`results/d1b_v1/`).
+
+### Sızıntı denetimi (E2): başka bir veri kümesinde kullanım
+
+`scripts/audit/leakage_audit.py`, bir iddia kümesi ile bir kanıt korpusunu üç kanalda denetler:
+
+* (a) korpusta teyit kararı ve iddianın yakın kopyası;
+* (b) etiket–yayıncı bağı ve en yakın kaydın etiket uyumu;
+* (c) iddia tarihinden sonra yayımlanmış kanıt.
+
+Sütun adları parametredir. v2 korpusunda D3 raporundaki sızıntı tablosunu birebir üretir:
+
+```bash
+python scripts/audit/leakage_audit.py \
+  --claims data/external_benchmark/facturk_binary_500.csv \
+  --corpus data/corpus_snapshots/local_csv_20260913_v2/corpus.csv --group-col label_provenance \
+  --nearest-neighbors results/facturk_full_v17/nearest_neighbors.json \
+  --evidence results/facturk_full_v17/responses.jsonl --out results/leakage_audit_e2/v2
+```
+
+Yakın komşu dosyası yoksa `--embedding-model <yol>` ile model kendisi çalıştırılır. Başka veri
+kümeleri için `--claim-col`, `--label-col`, `--publisher-col`, `--claim-date-col` verilir.
 
 ---
 

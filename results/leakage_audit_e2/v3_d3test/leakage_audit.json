@@ -1,0 +1,61 @@
+{
+  "claims": 500,
+  "corpus_records": 13048,
+  "group_column": "label_provenance",
+  "a_verdict_records": {
+    "flagged_records": 13,
+    "flagged_by_group": {
+      "verified_news_archive": 13
+    },
+    "flagged_by_reason": {
+      "verdict_phrase": 9,
+      "cites_fact_checker": 4
+    },
+    "claims_with_lexical_copy_ge_0.6": 0,
+    "lexical_copies_by_group": {},
+    "lexical_copy_label_agreement": null
+  },
+  "b_label_publisher": {
+    "cramers_v_group_label": 0.0011,
+    "cramers_v_publisher_label": 0.0098,
+    "labels_by_group": {
+      "verified_news_archive": {
+        "1": 12936,
+        "0": 2
+      },
+      "rss_factcheck_publisher_attributed": {
+        "1": 110
+      }
+    },
+    "nearest_record_lexical": {
+      "verified_news_archive": {
+        "claims": 494,
+        "label_agreement": 0.497976,
+        "claims_sim_ge_0.6": 0,
+        "label_agreement_sim_ge_0.6": null
+      },
+      "rss_factcheck_publisher_attributed": {
+        "claims": 6,
+        "label_agreement": 0.666667,
+        "claims_sim_ge_0.6": 0,
+        "label_agreement_sim_ge_0.6": null
+      }
+    }
+  },
+  "c_post_claim_evidence": {
+    "all": {
+      "evidence": 71,
+      "dated": 45,
+      "undated": 26,
+      "published_after_claim_date": 13,
+      "share_after": 0.2889
+    },
+    "answered": {
+      "evidence": 29,
+      "dated": 20,
+      "undated": 9,
+      "published_after_claim_date": 4,
+      "share_after": 0.2
+    }
+  }
+}
