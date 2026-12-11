@@ -94,6 +94,27 @@ _FACT_CHECK_CITATION_CI = re.compile(
 _FACT_CHECK_CITATION_CS = re.compile(r"\bTeyit(?:'(?:in|e|ten|ın|a))?\b(?! et)|\bDMM\b")
 
 
+# Fact-checking organisations by publisher name, as Google News reports it in
+# <source> and in the " - Publisher" suffix of the title. Needed because the
+# result URL is often an undecoded news.google.com redirect, so the URL
+# blacklist above never sees the real domain (team note 4 work, 2026-12-11:
+# every web hit in the D3 caches had an undecoded URL; 57 were "Doğrula").
+_FACT_CHECK_PUBLISHER = re.compile(
+    r"^(?:do[gğ]rula(?:\.org)?|teyit(?:\.org)?|malumatfuru[sş](?:\.org)?|do[gğ]ruluk\s*pay[iı](?:\.com)?|"
+    r"yalansavar|evrim\s*a[gğ]ac[iı]|g[uü]n[uü]n\s*yalanlar[iı]|dezenformasyonla\s*m[uü]cadele\s*merkezi|dmm|"
+    r"afp\s*(?:fakt|do[gğ]rulama|factcheck)|factcheck\.org|politifact|snopes)$",
+    re.IGNORECASE,
+)
+
+
+def is_fact_check_publisher(publisher: str, title: str = "") -> bool:
+    """True if the hit was published by a fact-checking organisation."""
+    names = [str(publisher or "").strip()]
+    if " - " in str(title or ""):
+        names.append(str(title).rsplit(" - ", 1)[1].strip())
+    return any(name and _FACT_CHECK_PUBLISHER.match(name) for name in names)
+
+
 def cites_fact_checker(text: str) -> bool:
     """True if a passage quotes a fact-checker; such a passage carries the verdict."""
     return bool(_FACT_CHECK_CITATION_CI.search(text) or _FACT_CHECK_CITATION_CS.search(text))
@@ -159,6 +180,9 @@ class TemporalWebRetriever:
         """
         self.multi_query = (os.environ.get("KIZILELMAI_WEB_MULTI_QUERY", "0") == "1"
                             if multi_query is None else multi_query)
+        # On by default. Set KIZILELMAI_WEB_KEEP_FACT_CHECK_PUBLISHERS=1 only to
+        # reproduce runs made before 2026-12-11 (D3 and earlier).
+        self.drop_fact_check_publishers = os.environ.get("KIZILELMAI_WEB_KEEP_FACT_CHECK_PUBLISHERS", "0") != "1"
         self.max_days_after_claim = int(os.environ.get("KIZILELMAI_WEB_MAX_DAYS_AFTER", "0")
                                         if max_days_after_claim is None else max_days_after_claim)
         self.allow_undated = (os.environ.get("KIZILELMAI_WEB_ALLOW_UNDATED", "0") == "1"
@@ -487,14 +511,23 @@ class TemporalWebRetriever:
                 cached = self._cache.get(key)
             if cached is not None:
                 self.cache_stats["hits"] += 1
-                return [dict(c) for c in cached]
+                return self._drop_fact_check_hits([dict(c) for c in cached])
             self.cache_stats["misses"] += 1
             if self.cache_mode == "replay":
                 return []
         candidates = self._search_evidence_live(claim_text, claim_date)
         if self.cache_mode == "record":
             self._record(key, claim_text, claim_date, candidates)
-        return candidates
+        # Filtered after recording, so a cache stays a faithful record of what the search returned.
+        return self._drop_fact_check_hits(candidates)
+
+    def _drop_fact_check_hits(self, candidates: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        if not self.drop_fact_check_publishers:
+            return candidates
+        kept = [c for c in candidates
+                if not is_fact_check_publisher(c.get("publisher", ""), c.get("text", ""))]
+        self.cache_stats["dropped_fact_check"] = self.cache_stats.get("dropped_fact_check", 0) + len(candidates) - len(kept)
+        return kept
 
     def cache_key(self, claim_text: str, claim_date: Optional[str]) -> str:
         config = {"claim": claim_text, "date": claim_date or "", "max_days_after": self.max_days_after_claim,

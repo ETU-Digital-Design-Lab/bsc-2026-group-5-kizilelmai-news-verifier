@@ -140,3 +140,34 @@ def test_k5_accepts_numpy_nli_probs():
     probs = np.array([0.9, 0.05, 0.05], dtype=np.float32)
     decision = make_evidence_decision([{"nli_probs": probs, "sim": 0.9, "sig_rerank": 0.9, "authority": 0.9}])
     assert decision["status"] in {"ONAY", "RED", "RET"}
+
+
+@pytest.mark.parametrize("publisher,title,expected", [
+    ("Doğrula", "Video, X'i mi gösteriyor? - Doğrula", True),
+    ("", "Obama ailesinin fotoğrafı Epstein adasında mı çekildi? - Doğrula", True),
+    ("teyit.org", "Başlık", True),
+    ("Malumatfuruş", "Başlık", True),
+    ("Evrim Ağacı", "Başlık", True),
+    ("BirGün Gazetesi", "Yeni kimlik kartlarına yıllık ücret getirildi - BirGün Gazetesi", False),
+    ("Yeni Şafak", "İletişim Başkanlığı iddiayı yalanladı - Yeni Şafak", False),
+    ("Doğruluk Haber", "Doğruluk Haber", False),
+])
+def test_fact_check_publisher(publisher, title, expected):
+    from src.ai_core.layers.k2_web_retrieval import is_fact_check_publisher
+    assert is_fact_check_publisher(publisher, title) is expected
+
+
+def test_replayed_cache_drops_fact_check_publishers(tmp_path, monkeypatch):
+    import json
+    monkeypatch.delenv("KIZILELMAI_WEB_KEEP_FACT_CHECK_PUBLISHERS", raising=False)
+    cache = tmp_path / "cache.jsonl"
+    retriever = TemporalWebRetriever(cache_path=str(cache), cache_mode="replay")
+    key = retriever.cache_key("iddia", "2023-01-01")
+    evidence = [{"id": "a", "text": "Soru mu? - Doğrula", "publisher": "Doğrula"},
+                {"id": "b", "text": "Haber - AA", "publisher": "AA"}]
+    cache.write_text(json.dumps({"key": key, "evidence": evidence}) + "\n", encoding="utf-8")
+    retriever = TemporalWebRetriever(cache_path=str(cache), cache_mode="replay")
+    assert [c["id"] for c in retriever.search_evidence("iddia", "2023-01-01")] == ["b"]
+    monkeypatch.setenv("KIZILELMAI_WEB_KEEP_FACT_CHECK_PUBLISHERS", "1")
+    retriever = TemporalWebRetriever(cache_path=str(cache), cache_mode="replay")
+    assert [c["id"] for c in retriever.search_evidence("iddia", "2023-01-01")] == ["a", "b"]

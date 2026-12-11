@@ -206,7 +206,8 @@ def main():
             if args.enable_web_retrieval:
                 record["config"]["web"] = {"cache": args.web_cache.as_posix(), "cache_mode": args.web_cache_mode,
                                            "max_days_after_claim_date": args.web_max_days_after,
-                                           "allow_undated": False, "multi_query": args.web_multi_query}
+                                           "allow_undated": False, "multi_query": args.web_multi_query,
+                                           "drop_fact_check_publishers": os.environ.get("KIZILELMAI_WEB_KEEP_FACT_CHECK_PUBLISHERS", "0") != "1"}
             record["config"]["decision_policy"] = policy_document or {
                 "mode": "development_feature_export",
                 "dev_policy": json.loads(args.dev_policy.read_text(encoding="utf-8")) if args.dev_policy else None}
