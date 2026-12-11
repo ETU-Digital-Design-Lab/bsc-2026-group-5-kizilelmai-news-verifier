@@ -1,0 +1,105 @@
+{
+  "point_estimates": {
+    "coverage": 0.139,
+    "abstention_rate": 0.861,
+    "answered_only": {
+      "accuracy": 0.6258992805755396,
+      "macro_f1": 0.625724937862469,
+      "per_class": {
+        "DOĞRU": {
+          "precision": 0.569620253164557,
+          "recall": 0.7142857142857143,
+          "f1": 0.6338028169014085,
+          "support": 63
+        },
+        "YALAN": {
+          "precision": 0.7,
+          "recall": 0.5526315789473685,
+          "f1": 0.6176470588235294,
+          "support": 76
+        }
+      }
+    }
+  },
+  "bootstrap": {
+    "method": "iid claim percentile, fixed label universe",
+    "seed": 20260908,
+    "resamples": 200,
+    "confidence": 0.95,
+    "intervals": {
+      "coverage": {
+        "low": 0.119,
+        "high": 0.157,
+        "defined_resamples": 200
+      },
+      "abstention_rate": {
+        "low": 0.843,
+        "high": 0.881,
+        "defined_resamples": 200
+      },
+      "answered_only.accuracy": {
+        "low": 0.5422468014192023,
+        "high": 0.7162241966375825,
+        "defined_resamples": 200
+      },
+      "answered_only.macro_f1": {
+        "low": 0.5420308045073648,
+        "high": 0.7122681480767377,
+        "defined_resamples": 200
+      },
+      "answered_only.per_class.DOĞRU.precision": {
+        "low": 0.460643789857273,
+        "high": 0.6912047511312217,
+        "defined_resamples": 200
+      },
+      "answered_only.per_class.DOĞRU.recall": {
+        "low": 0.6031746031746031,
+        "high": 0.8254140786749482,
+        "defined_resamples": 200
+      },
+      "answered_only.per_class.DOĞRU.f1": {
+        "low": 0.5365694245177747,
+        "high": 0.7162986156888597,
+        "defined_resamples": 200
+      },
+      "answered_only.per_class.YALAN.precision": {
+        "low": 0.607751225490196,
+        "high": 0.8149444444444445,
+        "defined_resamples": 200
+      },
+      "answered_only.per_class.YALAN.recall": {
+        "low": 0.44429223744292234,
+        "high": 0.650299295774648,
+        "defined_resamples": 200
+      },
+      "answered_only.per_class.YALAN.f1": {
+        "low": 0.5245901639344263,
+        "high": 0.7027407689379521,
+        "defined_resamples": 200
+      }
+    }
+  },
+  "three_outcome_confusion_matrix": {
+    "DOĞRU": {
+      "DOĞRU": 45,
+      "YALAN": 18,
+      "YETERSİZ VERİ": 353
+    },
+    "YALAN": {
+      "DOĞRU": 34,
+      "YALAN": 42,
+      "YETERSİZ VERİ": 508
+    },
+    "YETERSİZ VERİ": {
+      "DOĞRU": 0,
+      "YALAN": 0,
+      "YETERSİZ VERİ": 0
+    }
+  },
+  "counts": {
+    "total": 1000,
+    "answered": 139,
+    "abstained": 861
+  },
+  "metric_policy": "Binary gold has no gold insufficient-evidence class. Accuracy and macro-F1 apply only to answered claims; abstentions are neither correct nor incorrect. Report coverage beside every answered-only metric. Insufficient-evidence precision/recall/F1 are not identifiable with this gold schema."
+}

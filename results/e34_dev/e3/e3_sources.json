@@ -1,0 +1,73 @@
+{
+  "protocol": "docs/preregistration/2026-12-11_E3_E4_on_kayit.md",
+  "policy": "results/e34_dev/selection/policy_K.json",
+  "base_run": "results/e34_dev/run_base",
+  "base": {
+    "answered": 57,
+    "coverage": 0.057,
+    "accuracy": 0.7193,
+    "balanced_accuracy": 0.6662,
+    "recall_false": 0.3913,
+    "answered_false": 23,
+    "answered_true": 34
+  },
+  "sources": {
+    "resmigazete": {
+      "run": "results/e34_dev/run_resmigazete",
+      "cache": "results/e34_dev/extra_cache_resmigazete.jsonl",
+      "claims_source_returned_evidence": 252,
+      "claims_source_in_decision_top3": 2,
+      "answered": 56,
+      "coverage": 0.056,
+      "accuracy": 0.7143,
+      "balanced_accuracy": 0.6653,
+      "recall_false": 0.3913,
+      "answered_false": 23,
+      "answered_true": 33,
+      "coverage_change_vs_base": -0.001,
+      "answered_with_source_passage_first": 0,
+      "newly_answered": 0,
+      "newly_answered_correct": 0,
+      "no_longer_answered": 1,
+      "verdict_changed": 0
+    },
+    "tuik": {
+      "run": "results/e34_dev/run_tuik",
+      "cache": "results/e34_dev/extra_cache_tuik.jsonl",
+      "claims_source_returned_evidence": 89,
+      "claims_source_in_decision_top3": 0,
+      "answered": 56,
+      "coverage": 0.056,
+      "accuracy": 0.7143,
+      "balanced_accuracy": 0.6653,
+      "recall_false": 0.3913,
+      "answered_false": 23,
+      "answered_true": 33,
+      "coverage_change_vs_base": -0.001,
+      "answered_with_source_passage_first": 0,
+      "newly_answered": 0,
+      "newly_answered_correct": 0,
+      "no_longer_answered": 1,
+      "verdict_changed": 0
+    },
+    "kurum": {
+      "run": "results/e34_dev/run_kurum",
+      "cache": "results/e34_dev/extra_cache_kurum_p.jsonl",
+      "claims_source_returned_evidence": 650,
+      "claims_source_in_decision_top3": 12,
+      "answered": 59,
+      "coverage": 0.059,
+      "accuracy": 0.7119,
+      "balanced_accuracy": 0.6812,
+      "recall_false": 0.4231,
+      "answered_false": 26,
+      "answered_true": 33,
+      "coverage_change_vs_base": 0.002,
+      "answered_with_source_passage_first": 3,
+      "newly_answered": 3,
+      "newly_answered_correct": 2,
+      "no_longer_answered": 1,
+      "verdict_changed": 0
+    }
+  }
+}

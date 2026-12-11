@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "hard_violations": 0,
+  "decision_passages": {
+    "all": 174,
+    "answered": 174
+  },
+  "counts": {
+    "all": {
+      "after_claim_day": 0,
+      "undated": 0,
+      "fact_check_publisher": 0,
+      "not_evidence_record": 0,
+      "unknown_source": 0,
+      "cites_fact_checker": 0
+    },
+    "answered": {
+      "after_claim_day": 0,
+      "undated": 0,
+      "fact_check_publisher": 0,
+      "not_evidence_record": 0,
+      "unknown_source": 0,
+      "cites_fact_checker": 0
+    }
+  },
+  "examples": [],
+  "caches": [
+    "results\\d3_dev\\web_cache_single.jsonl",
+    "results\\e34_dev\\extra_cache_resmigazete.jsonl"
+  ],
+  "rules": {
+    "hard": [
+      "after_claim_day",
+      "undated",
+      "fact_check_publisher",
+      "not_evidence_record",
+      "unknown_source"
+    ],
+    "warn": [
+      "cites_fact_checker"
+    ]
+  }
+}
