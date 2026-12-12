@@ -1,0 +1,61 @@
+{
+  "note": "Ekip notu 4 raporundaki 14 hata için Claude'un etiketleri. Rapordaki tür sayıları 11 Aralık'ta yazıldı, iddia bazında etiket o gün kaydedilmedi. Bu dosya 12 Aralık'ta, insan etiketlemesinden önce yeniden çıkarıldı ve rapordaki sayılarla birebir uyuşuyor. İnsan etiketleri docs/annotation/2026-12-12_e4_14_hata_etiketleme.xlsx dosyasına girilecek.",
+  "labels": {
+    "FACTURK-DEV-0076": {
+      "type": "Teyit haberinin soru başlığı",
+      "reason": "Kanıt, TOGG ertelemesini dezenformasyon diye çürüten bir haberin soru başlığı."
+    },
+    "FACTURK-DEV-0142": {
+      "type": "Bağlam kaydırma",
+      "reason": "Kanıt başka bir maç (F.Bahçe-G.Saray derbisi) hakkında bir yorum."
+    },
+    "FACTURK-DEV-0220": {
+      "type": "Bağlam kaydırma",
+      "reason": "Danıştay bir ihaleyi iptal etti; iddia projenin iptali (kapsam kayması)."
+    },
+    "FACTURK-DEV-0370": {
+      "type": "Kelime çarpıtma",
+      "reason": "İddia 'yaktı', kanıt 'yıktı'."
+    },
+    "FACTURK-DEV-0450": {
+      "type": "NLI yanlış okuma",
+      "reason": "YSK: beyan ettiği yerde oturmayan oy kullanamaz; kanıt iddiayı çürütüyor."
+    },
+    "FACTURK-DEV-0460": {
+      "type": "NLI yanlış okuma",
+      "reason": "Kanıt, şiirin Pir Sultan Abdal'a değil solcu bir şaire ait çıktığını söylüyor."
+    },
+    "FACTURK-DEV-0518": {
+      "type": "Aktarım / görüş",
+      "reason": "Kanıt bir araştırma şirketi yöneticisinin sözünü aktarıyor; kurumsal açıklama değil."
+    },
+    "FACTURK-DEV-0557": {
+      "type": "Haber yanlışı tekrarlıyor",
+      "reason": "Hürriyet başlığı fiyatların açıklandığını ima ediyor; aynı gün başka haber fiyatın belli olmadığını söylüyor."
+    },
+    "FACTURK-DEV-0577": {
+      "type": "Bozuk veri",
+      "reason": "İddia metni kesik: \"Fatih Altaylı'nın\"."
+    },
+    "FACTURK-DEV-0637": {
+      "type": "Aktarım / görüş",
+      "reason": "Kanıt Salih Müslim'in suçlamasını aktarıyor."
+    },
+    "FACTURK-DEV-0707": {
+      "type": "Bozuk veri",
+      "reason": "İddia metni bağlamsız bir slogan: \"Zihniyetiniz Batsın\"."
+    },
+    "FACTURK-DEV-0735": {
+      "type": "Bağlam kaydırma",
+      "reason": "Kanıt camiye ilgi haberini anlatıyor; iddia belirli bir videonun neyi gösterdiği."
+    },
+    "FACTURK-DEV-0904": {
+      "type": "Bağlam kaydırma",
+      "reason": "Valiliğin açıklaması var; iddia onun olayı geçiştirdiği yönünde (olay/çerçeve kayması)."
+    },
+    "FACTURK-DEV-0952": {
+      "type": "Bağlam kaydırma",
+      "reason": "Haber ücret getirildiğini yazıyor; teyit kuruluşu bunu yanlış buldu. Kapsam/zaman kayması olası; 'haber yanlışı tekrarlıyor' da uyabilir."
+    }
+  }
+}
