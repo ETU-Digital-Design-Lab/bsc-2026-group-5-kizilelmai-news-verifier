@@ -1,0 +1,32 @@
+{
+  "policy": "results\\e5_dev\\selection_base\\policy_E5.json",
+  "open_run": "results\\e34_dev\\run_base",
+  "engine_run": "results\\e5_dev\\run_E5_engine",
+  "claims_compared": 1000,
+  "differences": 1,
+  "agreement": 0.999,
+  "passes_99pct": true,
+  "offline_metrics": {
+    "answered": 43,
+    "accuracy": 0.7674,
+    "balanced_accuracy": 0.7262,
+    "recall_false": 0.5294,
+    "dangerous_errors": 8,
+    "false_claims_total": 584
+  },
+  "engine_metrics": {
+    "answered": 44,
+    "accuracy": 0.7727,
+    "balanced_accuracy": 0.7277,
+    "recall_false": 0.5294,
+    "dangerous_errors": 8,
+    "false_claims_total": 584
+  },
+  "difference_rows": [
+    {
+      "claim_id": "FACTURK-DEV-0461",
+      "offline": "YETERSİZ VERİ",
+      "engine": "DOĞRU"
+    }
+  ]
+}
