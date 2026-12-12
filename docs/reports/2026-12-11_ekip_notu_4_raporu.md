@@ -269,7 +269,9 @@ Seçim çevrimdışı yapıldı (`results/e34_dev/selection/e4_selection.json`):
   parçada görüldü. Mevcut "kritik uyumsuzluk" sinyali ise 114 parçada tetikleniyor; bu çok gürültülü.
 
 **Hata incelemesi (betimleyici, ön kayıtsız).** Dev'de K'nin 16 hatasının 14'ü, YANLIŞ iddiaya
-DOĞRU demek. Bu 14 hatayı kendi okumama göre sınıfladım; insan onayı yok:
+DOĞRU demek. Bu 14 hatayı kendi okumama göre sınıfladım; insan onayı yok. (12 Aralık ekleme: bir
+ekip üyesinin bağımsız etiketlemesiyle uyum düşük çıktı, 14 vakanın 4'ü, kappa 0,20. Aşağıdaki
+tablo bulgu olarak kullanılmamalı. Ayrıntı: `docs/reports/2026-12-12_E5_raporu.md`, bölüm 0.)
 
 | Hata türü | İddia |
 |---|---|

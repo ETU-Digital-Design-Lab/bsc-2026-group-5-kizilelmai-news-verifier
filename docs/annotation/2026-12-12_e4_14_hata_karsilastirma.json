@@ -1,0 +1,125 @@
+{
+  "note": "İnsan etiketleri: docs/annotation/2026-12-12_e4_14_hata_etiketleme_insan1_ham.xlsx, değiştirilmeden. 12 Aralık'ta, karşılaştırma görülmeden önce etiketleyici sohbette iki şeyi teyit etti: 0460, 0904 ve 0952 için 'Hata değil / etiket yanlış' seçimi kasıtlı (notlardaki 'NLI yanlış okumuş' ifadesine rağmen); tüm etiketlerden emin. 0460 etiketlemeden önce Claude ile konuşuldu, bağımsız değil.",
+  "n": 14,
+  "agreement": 0.2857,
+  "cohen_kappa": 0.2,
+  "agreement_excl_0460": 0.3077,
+  "cohen_kappa_excl_0460": 0.22,
+  "human_counts": {
+    "Teyit haberinin soru başlığı": 2,
+    "Bozuk veri": 4,
+    "Haber yanlışı tekrarlıyor": 2,
+    "NLI yanlış okuma": 2,
+    "Hata değil / etiket yanlış": 3,
+    "Bağlam kaydırma": 1
+  },
+  "claude_counts": {
+    "Teyit haberinin soru başlığı": 1,
+    "Bağlam kaydırma": 5,
+    "Kelime çarpıtma": 1,
+    "NLI yanlış okuma": 2,
+    "Aktarım / görüş": 2,
+    "Haber yanlışı tekrarlıyor": 1,
+    "Bozuk veri": 2
+  },
+  "rows": [
+    {
+      "claim_id": "FACTURK-DEV-0076",
+      "claude": "Teyit haberinin soru başlığı",
+      "human": "Teyit haberinin soru başlığı",
+      "agree": true,
+      "human_note": "kanıt ve iddia aynı kelşmeleri çeriyor"
+    },
+    {
+      "claim_id": "FACTURK-DEV-0142",
+      "claude": "Bağlam kaydırma",
+      "human": "Bozuk veri",
+      "agree": false,
+      "human_note": "sadece başlığı tekrar etmiş"
+    },
+    {
+      "claim_id": "FACTURK-DEV-0220",
+      "claude": "Bağlam kaydırma",
+      "human": "Haber yanlışı tekrarlıyor",
+      "agree": false,
+      "human_note": "sadece başlığı tekrar etmiş"
+    },
+    {
+      "claim_id": "FACTURK-DEV-0370",
+      "claude": "Kelime çarpıtma",
+      "human": "Haber yanlışı tekrarlıyor",
+      "agree": false,
+      "human_note": "sadece başlığı tekrar etmiş"
+    },
+    {
+      "claim_id": "FACTURK-DEV-0450",
+      "claude": "NLI yanlış okuma",
+      "human": "NLI yanlış okuma",
+      "agree": true,
+      "human_note": "kanıt iddiayı çürütmüş ama nli yanlış okumuş"
+    },
+    {
+      "claim_id": "FACTURK-DEV-0460",
+      "claude": "NLI yanlış okuma",
+      "human": "Hata değil / etiket yanlış",
+      "agree": false,
+      "human_note": "etiketi yanlış değerlendirmiş"
+    },
+    {
+      "claim_id": "FACTURK-DEV-0518",
+      "claude": "Aktarım / görüş",
+      "human": "Teyit haberinin soru başlığı",
+      "agree": false,
+      "human_note": "haber başlığını tekrar etmiş"
+    },
+    {
+      "claim_id": "FACTURK-DEV-0557",
+      "claude": "Haber yanlışı tekrarlıyor",
+      "human": "Bağlam kaydırma",
+      "agree": false,
+      "human_note": "kanıt başka tarihte iddia başka tarihten bahsediyor"
+    },
+    {
+      "claim_id": "FACTURK-DEV-0577",
+      "claude": "Bozuk veri",
+      "human": "Bozuk veri",
+      "agree": true,
+      "human_note": "iddia yarıda kesilmiş tam cümle kurulmadan iddia varsaymış"
+    },
+    {
+      "claim_id": "FACTURK-DEV-0637",
+      "claude": "Aktarım / görüş",
+      "human": "NLI yanlış okuma",
+      "agree": false,
+      "human_note": "Sistem yanlış etiketlemiş"
+    },
+    {
+      "claim_id": "FACTURK-DEV-0707",
+      "claude": "Bozuk veri",
+      "human": "Bozuk veri",
+      "agree": true,
+      "human_note": "cümle olmadan iddia sanmış"
+    },
+    {
+      "claim_id": "FACTURK-DEV-0735",
+      "claude": "Bağlam kaydırma",
+      "human": "Bozuk veri",
+      "agree": false,
+      "human_note": "soru mu sormuş tam anlamaım açıkçası"
+    },
+    {
+      "claim_id": "FACTURK-DEV-0904",
+      "claude": "Bağlam kaydırma",
+      "human": "Hata değil / etiket yanlış",
+      "agree": false,
+      "human_note": "kanıt iddiayı çürütmüş ama nli yanlış okumuş"
+    },
+    {
+      "claim_id": "FACTURK-DEV-0952",
+      "claude": "Bağlam kaydırma",
+      "human": "Hata değil / etiket yanlış",
+      "agree": false,
+      "human_note": "kanıt iddiayı çürütmüş ama nli yanlış okumuş"
+    }
+  ]
+}
