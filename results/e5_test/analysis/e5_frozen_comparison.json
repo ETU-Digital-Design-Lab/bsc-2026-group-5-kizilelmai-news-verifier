@@ -1,0 +1,52 @@
+{
+  "kind": "frozen",
+  "reference": "results\\e34_test\\run_K\\predictions.csv",
+  "arm": "results\\e5_test\\frozen_E5\\predictions.csv",
+  "K": {
+    "claims": 500,
+    "false_claims": 250,
+    "answered": 23,
+    "coverage": 0.046,
+    "dangerous_errors": 5,
+    "tho": 0.02,
+    "answered_false": 8,
+    "accuracy_on_answered_false": 0.375,
+    "balanced_accuracy": 0.6208,
+    "accuracy": 0.6957
+  },
+  "E5": {
+    "claims": 500,
+    "false_claims": 250,
+    "answered": 14,
+    "coverage": 0.028,
+    "dangerous_errors": 2,
+    "tho": 0.008,
+    "answered_false": 5,
+    "accuracy_on_answered_false": 0.6,
+    "balanced_accuracy": 0.6889,
+    "accuracy": 0.7143
+  },
+  "consistency": {
+    "e5_answers_not_answered_by_K": 0,
+    "e5_verdict_differs_from_K": 0,
+    "k_dogru_withheld_by_e5": 9,
+    "k_yalan_withheld_by_e5": 0
+  },
+  "secondary_frozen": {
+    "metric": "balanced_accuracy_delta_E5_minus_K",
+    "delta": 0.0681,
+    "ci95": [
+      -0.0758,
+      0.2907
+    ],
+    "verdict": "belirsiz",
+    "resamples": 2000,
+    "seed": 20260908
+  },
+  "mcnemar_dangerous_error": {
+    "only_K": 3,
+    "only_E5": 0,
+    "p_exact": 0.25
+  },
+  "note": "Third measurement on the frozen test set (after D3 and K)."
+}

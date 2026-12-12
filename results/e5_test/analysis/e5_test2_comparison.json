@@ -1,0 +1,47 @@
+{
+  "kind": "test2",
+  "reference": "results\\e5_test\\test2_K\\predictions.csv",
+  "arm": "results\\e5_test\\test2_E5\\predictions.csv",
+  "K": {
+    "claims": 1000,
+    "false_claims": 1000,
+    "answered": 24,
+    "coverage": 0.024,
+    "dangerous_errors": 15,
+    "tho": 0.015,
+    "answered_false": 24,
+    "accuracy_on_answered_false": 0.375
+  },
+  "E5": {
+    "claims": 1000,
+    "false_claims": 1000,
+    "answered": 17,
+    "coverage": 0.017,
+    "dangerous_errors": 8,
+    "tho": 0.008,
+    "answered_false": 17,
+    "accuracy_on_answered_false": 0.5294
+  },
+  "consistency": {
+    "e5_answers_not_answered_by_K": 0,
+    "e5_verdict_differs_from_K": 0,
+    "k_dogru_withheld_by_e5": 7,
+    "k_yalan_withheld_by_e5": 0
+  },
+  "primary": {
+    "metric": "tho_delta_E5_minus_K",
+    "delta": -0.007,
+    "ci95": [
+      -0.013,
+      -0.002
+    ],
+    "verdict": "iyileştirme",
+    "resamples": 2000,
+    "seed": 20260908
+  },
+  "mcnemar_dangerous_error": {
+    "only_K": 7,
+    "only_E5": 0,
+    "p_exact": 0.0156
+  }
+}
