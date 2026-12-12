@@ -40,8 +40,9 @@
 
 **Sonuç.** Sistem, bir iddiaya karar veren bir doğrulayıcı olarak henüz güvenilir değil.
 Darboğaz model değil, iddia tarihinden önce yayımlanmış kanıtın yokluğu. Makalenin sağlam
-katkısı denetim ve ölçüm tarafıdır. Güvenilirlik için sonraki adımlar E5 ön kaydında:
-`docs/preregistration/2026-12-11_E5_iyilestirme_on_kayit.md`.
+katkısı denetim ve ölçüm tarafıdır. Güvenilirlik için yapılması gerekenler ve bunların
+makaleye etkisi ayrı belgede: `docs/reports/2026-12-11_ekip_notu_4_ve_iyilestirme_plani.md`.
+Ölçüm protokolü E5 ön kaydında: `docs/preregistration/2026-12-11_E5_iyilestirme_on_kayit.md`.
 
 ## 2. Bölüm 3: dört küçük düzeltme
 
@@ -83,7 +84,9 @@ kopyamızdan değil, Hugging Face'teki kaynağından sabit revizyonla indirildi.
     * Semantic Scholar'da makaleye 2 atıf var; ikisi de bu veri kümesini deney verisi olarak
       kullanmıyor.
     * Hugging Face'te bu veri kümesini kullanan model ya da Space yok.
-    * Google Scholar otomatik sorgulanamadı; elle kontrol önerilir.
+    * Google Scholar (12 Aralık'ta tarayıcıdan bakıldı) 3 atıf gösteriyor: Semantic Scholar'ın
+      iki atfı ve AbouGrad, Riaz ve Qadoos (2026). Üçüncüsü makaleye yalnız F1 tanımı için atıf
+      yapıyor ve İngilizce veri kümeleri kullanıyor.
 
 **Makale için:** sızıntı yalnız bizim hattımızın sorunu değil, bu veri kümesini kullanan her
 çalışmanın riski. Bu, makalenin "metodolojik katkı" bölümünü güçlendirir.

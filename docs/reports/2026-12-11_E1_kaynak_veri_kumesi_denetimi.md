@@ -110,9 +110,9 @@ Tarama 11 Aralık 2026'da yapıldı.
 |---|---|
 | Hugging Face | Bu veri kümesini etiketiyle kullanan model ya da Space yok (API, `filter=dataset:…`: 0 ve 0). |
 | Semantic Scholar | Makaleye 2 atıf var. Ayrıntılar aşağıda. |
-| Google Scholar | Otomatik sorgu yapılamadı (bot engeli). Genel web aramasında başka kullanan çalışma bulunmadı. |
+| Google Scholar | Otomatik sorgu yapılamadı (bot engeli). 12 Aralık'ta tarayıcıdan elle bakıldı: makaleye 3 atıf var. Veri kümesinin adıyla (`"turkish-fake-news-detection" isakulaksiz`) aramada yalnız makalenin kendisi çıkıyor. |
 
-Semantic Scholar'daki iki atıf:
+Atıf yapan çalışmalar (ilk ikisi Semantic Scholar'da da var, üçüncüsü yalnız Google Scholar'da):
 
 * Kartal Çokal ve Ersoy, *LSTM ve BERT Modelleri ile Sahte Haber Tespiti*, USMTD 2025,
   doi:10.62301/usmtd.1698904. Tam metin okundu. Makaleye yalnız ilgili çalışmalar bölümünde
@@ -123,6 +123,10 @@ Semantic Scholar'daki iki atıf:
   okundu. Veri FCTR, SOSYALAN, X-Fact, teyit.org ve dogrulukpayi.com'dan. Özette bu veri
   kümesinin kullanıldığına dair bir bilgi yok. Özet "üslup yanlılığı" (stylistic bias) analizi
   yapıldığını söylüyor.
+* AbouGrad, Riaz ve Qadoos, *DistilBERT-Based Binary Classification NLP-Framework to Enhance
+  Misinformation and Fake News Detection Accuracy Performance*, Iris Journal of Mathematics 1(2),
+  2026, IJM.MS.ID.000508. Tam metin okundu. Veri kümeleri FakeNewsDataset, WELFake ve GossipCop;
+  hepsi İngilizce. Makaleye yalnız F1 ölçütünün tanımında atıf yapıyor (kaynak 32).
 
 **Sonuç.** Bu veri kümesiyle yüksek doğruluk bildiren tek yayın, veri kümesinin kendi makalesidir
 (%93,12). Bulduğumuz başka bir yayın onu deney verisi olarak kullanmıyor. Sorun bizim
@@ -144,8 +148,9 @@ değil, bu veri kümesini kullanan her çalışmanın riskidir."
 * Metin eşleşmesi normalize edilmiş tam eşitliktir. 488 kayıt hiçbir kaynakla eşleşmedi. Bunlar
   RSS ile sonradan eklenen kayıtlardır.
 * İkinci atıf yapan çalışmanın yalnız özeti okundu.
-* Google Scholar otomatik sorgulanamadı. Elle bir kontrol önerilir:
-  `"turkish-fake-news-detection" isakulaksiz` ve makale başlığıyla "Cited by" listesi.
+* Google Scholar otomatik sorgulanamadı. 12 Aralık'ta tarayıcıdan elle bakıldı (makale
+  başlığıyla "Alıntılanma" listesi ve veri kümesi adıyla arama); sonuç yukarıdaki tabloda.
+  Veri kümesini atıf vermeden kullanan çalışmalar bu yöntemle bulunamaz.
 
 ## Yeniden üretim
 
