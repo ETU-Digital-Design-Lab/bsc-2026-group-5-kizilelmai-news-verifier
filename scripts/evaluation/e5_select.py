@@ -6,6 +6,9 @@ passage's NLI and reranker scores. Policies are re-applied offline.
 
 1. Base policy: K (``--policy``). With ``--reselect-tau`` (step 1, full-text run)
    the K rule is kept and tau is re-chosen: answered >= 50, highest balanced accuracy.
+   Step 1 is adopted only if, against K on the headline-only base run
+   (``--k-reference``, that run's e5_selection.json): answered rises by >= 20%,
+   balanced accuracy is at most 0.02 lower, and this run passed the leakage gate.
 2. Step 2 (asymmetric abstention): candidates A1(t), A2, A3. Selection: lowest
    dangerous-error count (FALSE claims answered DOĞRU) with balanced accuracy
    >= base - 0.02 and answered >= 40; ties: more answered. Adopted if the
@@ -114,8 +117,12 @@ def main() -> int:
     ap.add_argument("--cache", type=Path, action="append", default=[])
     ap.add_argument("--corpus", type=Path, default=ROOT / "data/corpus_snapshots/news_only_20261210_v3/corpus.csv")
     ap.add_argument("--reselect-tau", action="store_true")
+    ap.add_argument("--k-reference", type=Path,
+                    help="e5_selection.json of the headline-only base run; required with --reselect-tau")
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
+    if args.reselect_tau and not args.k_reference:
+        ap.error("--reselect-tau needs --k-reference")
 
     rows = load_rows(args.run, args.claims, args.cache, args.corpus)
     base = dict(json.loads(args.policy.read_text(encoding="utf-8"))["policy"])
@@ -125,6 +132,15 @@ def main() -> int:
         tau, m = reselect_tau(rows, base)
         base["min_top_rerank"] = tau
         report["step1_tau"] = {"tau": tau, **m}
+        k_ref = json.loads(args.k_reference.read_text(encoding="utf-8"))["K_on_this_run"]
+        gate_file = args.run / "leakage_gate.json"
+        gate_passed = bool(gate_file.exists() and json.loads(gate_file.read_text(encoding="utf-8"))["passed"])
+        checks = {"answered_up_20pct": m["answered"] >= 1.2 * k_ref["answered"],
+                  "balanced_accuracy_within_0.02": m["balanced_accuracy"] >= k_ref["balanced_accuracy"] - 0.02,
+                  "leakage_gate_passed": gate_passed}
+        report["step1"] = {"k_reference_file": str(args.k_reference), "K_reference": k_ref,
+                           "answered_change_pct": round(100 * (m["answered"] / k_ref["answered"] - 1), 1),
+                           "checks": checks, "adopted": all(checks.values())}
     base_m = metrics(rows, decide(rows, base))
     report["base"] = base_m
 
@@ -193,7 +209,11 @@ def main() -> int:
             step4["with_threshold"] = best[1]
     report["step4"] = step4
     report["E5"] = metrics(rows, decide(rows, policy))
-    report["any_step_adopted"] = bool(args.reselect_tau or adopted2 or step4["adopted"])
+    adopted1 = bool(report.get("step1", {}).get("adopted"))
+    report["any_step_adopted"] = bool(adopted1 or adopted2 or step4["adopted"])
+    if args.reselect_tau and not adopted1:
+        report["note"] = ("Step 1 not adopted: policy_E5.json here is for reference only; "
+                          "the final policy comes from the headline-only base run.")
 
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "e5_selection.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")

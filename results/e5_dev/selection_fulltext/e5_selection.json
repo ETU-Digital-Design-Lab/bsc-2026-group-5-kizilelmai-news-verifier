@@ -1,0 +1,194 @@
+{
+  "run": "results\\e5_dev\\run_fulltext",
+  "base_policy_file": "results\\e34_dev\\selection\\policy_K.json",
+  "K_on_this_run": {
+    "answered": 60,
+    "accuracy": 0.6833,
+    "balanced_accuracy": 0.6629,
+    "recall_false": 0.3571,
+    "dangerous_errors": 18,
+    "false_claims_total": 584
+  },
+  "step1_tau": {
+    "tau": 0.22815649211406708,
+    "answered": 61,
+    "accuracy": 0.6885,
+    "balanced_accuracy": 0.674,
+    "recall_false": 0.3793,
+    "dangerous_errors": 18,
+    "false_claims_total": 584
+  },
+  "step1": {
+    "k_reference_file": "results\\e5_dev\\selection_base\\e5_selection.json",
+    "K_reference": {
+      "answered": 57,
+      "accuracy": 0.7193,
+      "balanced_accuracy": 0.6662,
+      "recall_false": 0.3913,
+      "dangerous_errors": 14,
+      "false_claims_total": 584
+    },
+    "answered_change_pct": 7.0,
+    "checks": {
+      "answered_up_20pct": false,
+      "balanced_accuracy_within_0.02": true,
+      "leakage_gate_passed": true
+    },
+    "adopted": false
+  },
+  "base": {
+    "answered": 61,
+    "accuracy": 0.6885,
+    "balanced_accuracy": 0.674,
+    "recall_false": 0.3793,
+    "dangerous_errors": 18,
+    "false_claims_total": 584
+  },
+  "step2": {
+    "candidates": [
+      {
+        "candidate": "A1(0.7)",
+        "params": {
+          "approve_min_entailment": 0.7
+        },
+        "eligible": true,
+        "answered": 47,
+        "accuracy": 0.7234,
+        "balanced_accuracy": 0.7183,
+        "recall_false": 0.4783,
+        "dangerous_errors": 12,
+        "false_claims_total": 584
+      },
+      {
+        "candidate": "A1(0.8)",
+        "params": {
+          "approve_min_entailment": 0.8
+        },
+        "eligible": true,
+        "answered": 44,
+        "accuracy": 0.7273,
+        "balanced_accuracy": 0.7273,
+        "recall_false": 0.5,
+        "dangerous_errors": 11,
+        "false_claims_total": 584
+      },
+      {
+        "candidate": "A1(0.9)",
+        "params": {
+          "approve_min_entailment": 0.9
+        },
+        "eligible": true,
+        "answered": 40,
+        "accuracy": 0.775,
+        "balanced_accuracy": 0.7657,
+        "recall_false": 0.5789,
+        "dangerous_errors": 8,
+        "false_claims_total": 584
+      },
+      {
+        "candidate": "A1(0.95)",
+        "params": {
+          "approve_min_entailment": 0.95
+        },
+        "eligible": false,
+        "answered": 38,
+        "accuracy": 0.8158,
+        "balanced_accuracy": 0.7997,
+        "recall_false": 0.6471,
+        "dangerous_errors": 6,
+        "false_claims_total": 584
+      },
+      {
+        "candidate": "A2",
+        "params": {
+          "approve_min_publishers": 2
+        },
+        "eligible": false,
+        "answered": 22,
+        "accuracy": 0.9091,
+        "balanced_accuracy": 0.9083,
+        "recall_false": 0.9167,
+        "dangerous_errors": 1,
+        "false_claims_total": 584
+      },
+      {
+        "candidate": "A3",
+        "params": {
+          "approve_block_question_headline": true
+        },
+        "eligible": true,
+        "answered": 54,
+        "accuracy": 0.7037,
+        "balanced_accuracy": 0.6937,
+        "recall_false": 0.4231,
+        "dangerous_errors": 15,
+        "false_claims_total": 584
+      }
+    ],
+    "chosen": "A1(0.9)",
+    "adopted": true
+  },
+  "step4": {
+    "n_decisions": 40,
+    "n_correct": 31,
+    "features": [
+      "entailment",
+      "contradiction",
+      "neutral",
+      "top_sig_rerank",
+      "n_sources",
+      "any_attribution_only",
+      "web_share",
+      "question_share"
+    ],
+    "loo_auroc": 0.509,
+    "ci95": [
+      0.2549,
+      0.7671
+    ],
+    "reliability_loo": [
+      {
+        "bin": "0.0-0.2",
+        "n": 0,
+        "mean_predicted": null,
+        "observed_correct": null
+      },
+      {
+        "bin": "0.2-0.4",
+        "n": 0,
+        "mean_predicted": null,
+        "observed_correct": null
+      },
+      {
+        "bin": "0.4-0.6",
+        "n": 4,
+        "mean_predicted": 0.5293313398883097,
+        "observed_correct": 0.75
+      },
+      {
+        "bin": "0.6-0.8",
+        "n": 10,
+        "mean_predicted": 0.70194865829038,
+        "observed_correct": 0.7
+      },
+      {
+        "bin": "0.8-1.0",
+        "n": 26,
+        "mean_predicted": 0.8438208738276312,
+        "observed_correct": 0.8076923076923077
+      }
+    ],
+    "adopted": false,
+    "top_rerank_auroc_same_decisions": 0.7276
+  },
+  "E5": {
+    "answered": 40,
+    "accuracy": 0.775,
+    "balanced_accuracy": 0.7657,
+    "recall_false": 0.5789,
+    "dangerous_errors": 8,
+    "false_claims_total": 584
+  },
+  "any_step_adopted": true,
+  "note": "Step 1 not adopted: policy_E5.json here is for reference only; the final policy comes from the headline-only base run."
+}
