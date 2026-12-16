@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>KızılelmAI — Ekip Notu 5 Sonuç Raporu</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #222; }
+  h1 { color: #8b0000; font-size: 21pt; margin: 0 0 4px; }
+  .meta { color: #555; margin-bottom: 14px; }
+  h2 { font-size: 14pt; border-bottom: 2px solid #8b0000; padding-bottom: 3px; margin-top: 22px; page-break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 14px 0 4px; page-break-after: avoid; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 10px; font-size: 9.3pt; page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  th, td { border: 1px solid #c9c9c9; padding: 4px 6px; vertical-align: top; text-align: left; }
+  th { background: #f3e9e9; }
+  code { font-family: Consolas, monospace; font-size: 8.8pt; background: #f3f3f3; padding: 0 3px; border-radius: 2px; }
+  .box { border: 1px solid #8b0000; background: #fbf5f5; padding: 8px 12px; margin: 10px 0; }
+  .warn { border-left: 4px solid #c47f00; background: #fff8e8; padding: 6px 10px; margin: 10px 0; }
+  ol li, ul li { margin-bottom: 3px; }
+  .ok { color: #1a6b1a; font-weight: 600; }
+  .wait { color: #a05a00; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<h1>KızılelmAI — Ekip Notu 5 Sonuç Raporu</h1>
+<div class="meta">16 Aralık 2026 · Dal: <code>main</code> · Hazırlayan: Claude (Claude Code), ekip için</div>
+
+<h2>1. Yönetici özeti</h2>
+<ol>
+  <li><b>Kod ve belge tarafı tamam. İki iş insan bekliyor: iddia türü etiketlemesi ve YZ beyanındaki boşluklar.</b>
+    Ekip notu 5'in yazılı kısımları hazır: E6 çözüm paketi, sayı dondurma dosyası ve YZ kullanım beyanı dökümü.
+    İddia türü işinde (notun E5'i) yapılabilecek her şey yapıldı: kör etiketleme dosyaları, ön kayıt taslağı ve analiz betiği hazır.
+    Etiketlemeyi iki ekip üyesi yapacak; Claude bunu yapamaz.</li>
+  <li><b>5.1 ve 5.2 bu nottan önce bitmişti.</b> 14 hatanın insan etiketlemesi yapıldı ve uyum düşük çıktı (kappa 0,20); bu sınıflandırma bulgu olarak kullanılmayacak.
+    Kayıp iki model dosyası 12 Aralık'ta OneDrive'da bulundu. K-6'nın hash'i doğrulandı. <code>decision_model.pkl</code>'nin hash'i doğrulanamıyor.</li>
+  <li><b>Nottaki birincil ölçütte bir sayı düzeltmesi var.</b> Not, "kabul edilmiş kanıtı olan iddia: 71/500" diyor. Bu sayı, iki sızıntı kanalının
+    henüz kapatılmadığı D3 koşusundan geliyor. Düzeltilmiş hatta (K koşusu) bu sayı <b>60/500</b>. Ön kayıt K'ye göre yazıldı; tür başına ortalama 8–9 kanıtlı iddia düşüyor.</li>
+  <li><b>Ad çakışması.</b> Depoda "E5" adı güvenilirlik iyileştirmelerine verilmiş (12 Aralık raporu). Notun E5'i dosyalarda <b>"iddia türü"</b> adıyla geçiyor.</li>
+  <li><b>Sayı dondurma bir betikle yapılıyor.</b> <code>scripts/paper/freeze_numbers.py</code> makaleye girecek 47 sayıyı kaynak dosyalarından
+    yeniden hesaplıyor ve <code>docs/paper/rakamlar.md</code> dosyasını yazıyor. Bir sayı kaynağıyla tutmazsa betik duruyor ve test kırılıyor.
+    47 sayının 47'si tuttu. Kanal 4 ve 5'in sayıları (737/737, Doğrula 36/21, ertesi gün 79/43) ilk kez kayıtlı web önbelleğinden bağımsız olarak yeniden üretildi.</li>
+  <li><b>Ekip kararı gereken iki konu çıktı:</b> kodun lisansı ve temiz korpustaki haber metinlerinin yeniden dağıtım hakkı (§4.3).</li>
+</ol>
+
+<h2>2. Maddelerin durumu</h2>
+<table>
+  <tr><th style="width:17%">Madde</th><th>Durum</th><th style="width:30%">Dosya</th></tr>
+  <tr><td>§3 E5 iddia türü</td><td><span class="wait">İnsan bekliyor.</span> Pilot ve asıl iş için kör dosyalar, ön kayıt taslağı, analiz betiği ve testleri hazır. Pilot, etiketleme ve hakem kararı ekipte.</td><td><code>docs/annotation/iddia_turu/</code>, <code>docs/preregistration/2026-12-16_iddia_turu_on_kayit.md</code></td></tr>
+  <tr><td>§4 E6 çözüm paketi</td><td><span class="ok">Tamam.</span> Beş kanal tablosu, protokol kutusu, kaynak listesi ve olumlu sonuç paragrafı yazıldı. Lisans konusu ekip kararını bekliyor.</td><td><code>docs/paper/cozum_paketi.md</code></td></tr>
+  <tr><td>§5.1 14 hatanın insan onayı</td><td><span class="ok">Tamam</span> (12–13 Aralık). Kappa 0,20. Tablo bulgu olarak kullanılmayacak.</td><td><code>docs/annotation/2026-12-12_e4_14_hata_*</code></td></tr>
+  <tr><td>§5.2 Eksik model dosyaları</td><td><span class="ok">Tamam</span> (12 Aralık). Dosyalar bulundu. Ekip kararıyla Git LFS'e değil OneDrive'a konuldu. Makale cümlesi hazır.</td><td><code>docs/reproducibility/MISSING_ARTIFACTS.md</code></td></tr>
+  <tr><td>§5.3 YZ beyanı</td><td><span class="wait">Taslak.</span> Depodan çıkarılabilen kısım dolduruldu; <code>[EKİP]</code> ile işaretli yerler ekipte. İngilizce beyan taslağı var.</td><td><code>docs/paper/yz_kullanim_beyani_dokumu.md</code></td></tr>
+  <tr><td>§6 Sayı dondurma</td><td><span class="ok">Tamam.</span> 47 sayı. Betik ve test var.</td><td><code>docs/paper/rakamlar.md</code>, <code>scripts/paper/freeze_numbers.py</code></td></tr>
+  <tr><td>§7 D4, D5, D6</td><td>Beklemede; dokunulmadı.</td><td>–</td></tr>
+</table>
+
+<h2>3. İddia türü etiketleme (notun E5'i)</h2>
+
+<h3>3.1 Yapılanlar</h3>
+<ul>
+  <li><b>Kör dosyalar</b> (<code>scripts/annotation/claim_type_sheets.py</code>). Dosyalarda yalnız <code>id ; iddia metni ; tür</code> sütunları var:
+    altın etiket, sistem cevabı, benzerlik ve kanıt yok. Dosyalar <code>;</code> ile ayrılmış, BOM'lu UTF-8; Türkçe Excel'de doğrudan açılıyor.
+    Her etiketleyici için ayrı kopya var.
+    <ul>
+      <li><code>pilot_*.csv</code>: geliştirme kümesinden rastgele 30 iddia.</li>
+      <li><code>frozen_*.csv</code>: donmuş 500, sabit karışık sırada. Sıra karıştırıldı, çünkü id sırası kaynak veri kümesini izliyor.</li>
+      <li>Gerekirse aynı betik pilotla kesişmeyen 300 dev iddiası da üretiyor.</li>
+    </ul></li>
+  <li><b>Pilot dev'den çekildi.</b> Not "rastgele 30 iddia" diyor ama hangi kümeden alınacağını söylemiyor.
+    Pilot dev'den çekildi; böylece kategori listesi, uygulanacağı 500 iddiaya bakılarak ayarlanmamış oluyor.
+    Pilotun donmuş 500'den çekilmesi istenirse betikte tek satır değişir.</li>
+  <li><b>Analiz betiği etiketlerden önce yazıldı ve commit'lendi</b> (<code>scripts/annotation/claim_type_analysis.py</code>, commit <code>d5274a8</code>).
+    Rastgele etiketlerle sınandı; testler toplamların koşu düzeyindeki sayılarla tuttuğunu doğruluyor: 60, 23, 16/23, 14 ve %63,6.
+    Betik, <code>categories.json</code> "donmuş" olarak işaretlenmeden çalışmıyor. Bu da "liste ancak pilottan sonra donar" kuralını kodla zorluyor.</li>
+  <li><b>Ölçütler (ön kayıt §4):</b>
+    <ul>
+      <li>Birincil: K koşusunda kanıtı olan iddia oranı. Wilson %95 GA ve tek bir genel ki-kare testi verilir.
+        Seyrek hücre çıkarsa Monte Carlo kesin testi kullanılır.</li>
+      <li>İkincil: K ve E5 politikalarında kapsama.</li>
+      <li>Betimleyici: doğruluk. 10'dan az cevap olan türde "güç yetersiz" notu düşülür.</li>
+      <li>Taban: B2-dense doğruluğu, en yakın v2 kaydı teyit arşivinde olan iddia sayısı ve v2'deki yakın kopyalar.</li>
+    </ul></li>
+  <li>Büyük harfle yazılan etiketlerde bir hata yakalandı ve düzeltildi. "DİĞER" yazımı, Python'un <code>casefold</code> işlevinde Türkçe İ yüzünden eşleşmiyordu.</li>
+</ul>
+
+<h3>3.2 71 değil 60</h3>
+<table>
+  <tr><th>Koşu</th><th>Kanıtı olan iddia</th><th>Cevap</th><th>Not</th></tr>
+  <tr><td>D3 (kayıtlı)</td><td>71</td><td>29</td><td>Kanal 4 ve 5 açık. Notun sayısı bu.</td></tr>
+  <tr><td>K (düzeltilmiş hat)</td><td><b>60</b></td><td>23</td><td>Makalenin temiz satırı; birincil ölçüt bu koşuya göre.</td></tr>
+  <tr><td>E5 politikası (donmuş)</td><td>60</td><td>14</td><td>Aynı kanıt, daha sıkı DOĞRU eşiği.</td></tr>
+</table>
+<p>60 kanıtlı iddia yedi türe bölününce tür başına ortalama 8–9 iddia düşüyor. Birincil oran yine ölçülebilir ama aralıklar geniş olacak. Ön kayıt §6 bunu şimdiden yazıyor.</p>
+
+<h3>3.3 Ekipten istenen (sırayla)</h3>
+<ol>
+  <li><b>Pilot (yaklaşık 1 saat):</b> iki kişi <code>pilot_etiketleyici1.csv</code> ve <code>pilot_etiketleyici2.csv</code> dosyalarını bağımsız doldurur, sonra kategorilere birlikte bakar.</li>
+  <li><b>Dondurma:</b> <code>categories.json</code> dosyasında <code>"status": "donmuş"</code> yapılır ve ön kaydın §2'si doldurulur. İkisi tek commit'le kaydedilir.</li>
+  <li><b>Etiketleme (kişi başı yaklaşık 2 saat):</b> dolan dosyalar, karşılaştırmadan önce oldukları gibi commit'lenir.</li>
+  <li><b>Hakem:</b> üçüncü kişi uyuşmazlıkları <code>frozen_hakem.csv</code> dosyasına yazar. Sonra analiz komutu çalıştırılır (<code>docs/annotation/iddia_turu/README.md</code>).</li>
+</ol>
+<div class="warn">Etiketleyenler bu projede koşu çıktılarıyla çalışmış kişiler. Kör dosya, o anki görüşü engelliyor ama hafızayı engelleyemez.
+Bu durum ön kayıtta sınırlama olarak yazıldı. Mümkünse etiketleyicilerden biri çıktıları hiç görmemiş biri olsun.</div>
+
+<h2>4. E6: çözüm paketi</h2>
+<p>Tam metin: <code>docs/paper/cozum_paketi.md</code>. Özet:</p>
+
+<h3>4.1 Beş kanal</h3>
+<table>
+  <tr><th>#</th><th>Kanal</th><th>Kapsamı</th><th>Düzeltme</th></tr>
+  <tr><td>1</td><td>Teyit kararları kanıt korpusunda</td><td>3.399 kayıt. 228 iddianın en yakın kaydı bu arşivde (uyum %74,1). Kosinüsü ≥ 0,90 olan 42 iddianın hepsinde etiket aynı. 31 yakın kopya var. v17 cevaplarının 77'si buradan geliyordu (%80,5).</td><td>v3 haber korpusu (13.048 kayıt; 17.439 kayıt çıkarıldı). v3'te yakın kopya 0.</td></tr>
+  <tr><td>2</td><td>Korpus etiketi yayıncıyı kodluyor</td><td>v2'de V = 0,91. Kaynak veri kümesinde V = 1,00; yayıncı metinden %98,4 doğrulukla bulunuyor. Etiket yayan taban %63,6.</td><td>Etiketler karar yolundan çıkarıldı. v3'te V = 0,001.</td></tr>
+  <tr><td>3</td><td>İddia tarihinden sonraki web kanıtı</td><td>v17 cevaplarındaki tarihli 130 web kanıtından 48'i iddia tarihinden sonra yayımlanmış.</td><td>+0 gün. Tarihsiz haber yok. Filtresiz listeye dönüş yok.</td></tr>
+  <tr><td>4</td><td>Kara liste hiç çalışmadı (Google News URL'leri)</td><td>Dev'de 737 parçanın 737'si <code>news.google.com</code> adresi. Doğrula başlığı: dev'de 36, testte 21 parça.</td><td>Yayıncı adına göre filtre; önbellekte de uygulanıyor.</td></tr>
+  <tr><td>5</td><td>Ertesi günün haberi</td><td>Dev'de 79, testte 43 parça.</td><td>Sınır, iddianın takvim gününün sonu.</td></tr>
+</table>
+<p>Kanal 4 için makaleye girecek İngilizce cümle de hazır: kara listenin neden hiçbir şey eleyemediğini ve başkalarının kendi sisteminde neye bakması gerektiğini anlatıyor.</p>
+
+<h3>4.2 Protokol kutusu</h3>
+<div class="box">
+<ol style="margin:0">
+  <li>Etiket yayan tabanı raporlayın.</li>
+  <li>Sonucu tek ortalamayla değil, benzerlik dilimlerine göre verin.</li>
+  <li>Kanıtı iddia tarihine kadar sınırlı ve donmuş olarak dağıtın. Filtre URL'ye değil yayıncıya bakmalı ve önbellekten okurken de uygulanmalı.</li>
+  <li>Analizi koşmadan önce yazın.</li>
+</ol>
+</div>
+
+<h3>4.3 Kaynaklar ve iki karar</h3>
+<p>Denetim betiği, donmuş 500 iddia ve donmuş web kanıtı hazır. Temiz korpusun sha256 değeri kayıtlı (<code>ab2994c0…6d63</code>). Eksik olanlar:</p>
+<ul>
+  <li><b>Lisans:</b> README'de lisans ya da atıf biçimi yok; kod lisansını ekip seçmeli. FACTurk'ün lisansı kayıtta MIT.</li>
+  <li><b>Haber metinlerinin dağıtımı:</b> v3 korpusu üçüncü tarafların haber metinlerini içeriyor (Evrensel, Diken vb.). Bu metinleri yeniden dağıtma hakkı kaynak lisanslara bağlı.
+    Lisans uygun değilse yalnız kayıt kimlikleri, URL'ler ve korpusu yeniden kuran betik yayımlanmalı.</li>
+  <li><b>Yayın yeri:</b> temiz korpusun sürüm numarası ve kalıcı adresi (ör. Zenodo DOI) eksik.</li>
+</ul>
+
+<h3>4.4 Olumlu sonuç</h3>
+<p>Sızıntılar temizlenince aynı karar kuralıyla doğruluk yükseldi:</p>
+<ul>
+  <li>Dev: 68 cevap ve %61,8 doğruluktan, 57 cevap ve %71,9 doğruluğa.</li>
+  <li>Test: 29 cevap ve %62,1 doğruluktan, 23 cevap ve %69,6 doğruluğa.</li>
+</ul>
+<p>İngilizce paragraf taslağı hazır. Test aralığı geniş (dengeli doğruluk 0,62 [0,42; 0,85]). Paragraf bu yüzden bir iyileştirme iddiası değil, yalnız yönü bildiriyor.</p>
+
+<h2>5. Sayı dondurma</h2>
+<p><code>docs/paper/rakamlar.md</code> dosyasının her satırında şunlar var: sayının makaledeki yazımı, makalede nerede geçeceği, kaynak dosyası ve o dosyayı en son değiştiren commit.
+Dosyayı elle değil betik yazıyor:</p>
+<ul>
+  <li><code>python -X utf8 scripts/paper/freeze_numbers.py</code> sayıları denetler ve dosyayı yazar.</li>
+  <li><code>--check</code> seçeneği yalnız denetler.</li>
+  <li><code>tests/test_paper_numbers.py</code>, bir sonuç dosyası değişip bir sayı kayarsa kırılır.</li>
+</ul>
+<p>Kural: listede olmayan bir sayı makaleye yazılmaz.</p>
+<table>
+  <tr><th>Grup</th><th>Sayı adedi</th><th>Örnek</th></tr>
+  <tr><td>v17 (sızıntılı, yalnız büyüklük için)</td><td>6</td><td>%46,0 kapsama; %70,9 doğruluk</td></tr>
+  <tr><td>Beş kanal ve veri kümesi denetimi</td><td>20</td><td>3.399; 228; 42; 31; V 0,91 → 0,001; 737; 36/21; 79/43</td></tr>
+  <tr><td>Temiz korpus</td><td>2</td><td>13.048; 17.439</td></tr>
+  <tr><td>Dev ve test (D3 → K)</td><td>14</td><td>%61,8 → %71,9; %62,1 → %69,6; 0,62 [0,42; 0,85]; 60 kanıtlı iddia</td></tr>
+  <tr><td>E5 güvenilirlik adımı, sınırlamalar</td><td>5</td><td>Tehlikeli hata 15 → 8; p = 0,016; kappa 0,20</td></tr>
+</table>
+<div class="warn"><b>Dikkat:</b> Etiket–grup bağı v2 korpusunda V = 0,91 (E2 betiği). Bu sayı önceki raporlarda geçmiyordu.
+Önceki raporlardaki V = 1,00 ise kaynak veri kümesine (isakulaksiz) ait. Makalede ikisi karıştırılmamalı.
+Ayrıca v17 doğruluğu bundan sonra %70,87 değil, tek ondalıkla %70,9 yazılmalı.</div>
+
+<h2>6. YZ kullanım beyanı (§5.3)</h2>
+<p>Döküm <code>docs/paper/yz_kullanim_beyani_dokumu.md</code> içinde; Latif Akçay'a gönderilmeden önce ekip tamamlamalı. Depodan çıkarılabilenler:</p>
+<ul>
+  <li>9–13 Aralık arasındaki 52 commit'in 49'unda <code>Co-Authored-By: Claude</code> satırı var. Satırı taşımayan 3 commit: iki HTML raporu ve bir merge.</li>
+  <li>9 Aralık'tan önceki 90 commit'te YZ izi yok. Bu, o dönemde YZ kullanılmadığını göstermez.</li>
+  <li>Claude Code'un yaptıkları: kod, analiz betikleri, koşular, ön kayıt metinleri (tasarım ekip notlarından), raporlar ve 14 hatanın ilk sınıflandırması.</li>
+  <li>Değerlendirilen sistemin içinde dil modeli yok. Dil modeli tabanı yalnız taklit (MOCK) çıktıyla duruyor ve makaleye girmeyecek.</li>
+</ul>
+<p><b>Ekibin dolduracağı yerler:</b></p>
+<ul>
+  <li>Başka bir YZ aracı kullanıldı mı?</li>
+  <li>Makale metninde YZ kullanıldı mı?</li>
+  <li>9 Aralık öncesinde (v5–v17, Eylül raporları) YZ kullanıldı mı?</li>
+  <li>Ön kayıtları kim onayladı?</li>
+  <li>"Ekip kararı" diye geçen kararları kim verdi?</li>
+  <li>14 hata etiketlemesini ("insan1") kim yaptı?</li>
+  <li>Kod incelemesi yapıldı mı?</li>
+</ul>
+<p>Belgede İngilizce bir beyan taslağı da var. Mevcut "dil düzenlemesi, gramer ve metin organizasyonu" cümlesinin yerine geçecek.</p>
+
+<h2>7. Ekipten istenenler (özet)</h2>
+<table>
+  <tr><th>#</th><th>İş</th><th>Süre</th></tr>
+  <tr><td>1</td><td>İddia türü pilotu (2 kişi) ve kategori listesinin dondurulması</td><td>~1 saat</td></tr>
+  <tr><td>2</td><td>500 iddianın kör etiketlemesi (2 kişi) ve hakem (1 kişi)</td><td>~2 saat/kişi</td></tr>
+  <tr><td>3</td><td>YZ dökümündeki <code>[EKİP]</code> yerlerinin doldurulması ve Latif Akçay'a gönderilmesi</td><td>~30 dk</td></tr>
+  <tr><td>4</td><td>Kod lisansı ve korpus dağıtımı kararı (kaynak lisansların kontrolü)</td><td>–</td></tr>
+  <tr><td>5</td><td>Etiketleme bitince: analiz komutu. Sonuç tablosu <code>results/iddia_turu/per_type.md</code> dosyasına yazılır; Claude Code çalıştırabilir.</td><td>dakikalar</td></tr>
+</table>
+
+<h2>8. Commit'ler</h2>
+<table>
+  <tr><th style="width:18%">Commit</th><th>İçerik</th></tr>
+  <tr><td><code>d5274a8</code></td><td>İddia türü: ön kayıt taslağı, kör dosyalar, analiz betiği ve testleri (etiketlerden önce)</td></tr>
+  <tr><td><code>c6f481b</code></td><td>Sayı dondurma betiği ve <code>rakamlar.md</code>, çözüm paketi, YZ dökümü, sayı testi</td></tr>
+  <tr><td>Bu raporun commit'i</td><td>Bu rapor</td></tr>
+</table>
+<p>Testler: 108 testin hepsi geçiyor; 4'ü yeni.</p>
+
+</body>
+</html>
