@@ -1,0 +1,17 @@
+{
+  "sheet": "frozen",
+  "source": "data/external_benchmark/facturk_binary_500.csv",
+  "source_sha256": "835ff48cbbcb6e0b8c20823c0e5ca2e8375d38384dd0882b682e9e9408b3da1c",
+  "n": 500,
+  "seed": "20261216-frozen",
+  "columns": [
+    "id",
+    "iddia metni",
+    "tür"
+  ],
+  "created_utc": "2026-12-16T08:39:53+00:00",
+  "files": {
+    "frozen_etiketleyici1.csv": "489c6d299bc24bd671e6919c95e1fa086ae5f70f32c510a96f561114f21f03b4",
+    "frozen_etiketleyici2.csv": "489c6d299bc24bd671e6919c95e1fa086ae5f70f32c510a96f561114f21f03b4"
+  }
+}

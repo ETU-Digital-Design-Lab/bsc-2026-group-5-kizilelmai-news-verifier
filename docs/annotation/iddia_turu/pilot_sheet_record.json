@@ -1,0 +1,17 @@
+{
+  "sheet": "pilot",
+  "source": "data/external_benchmark/facturk_dev_1000.csv",
+  "source_sha256": "281574bfa57d3850ba8ae1ae8a4d78500f0a3154fb9bef1f4ecc42fa52900df8",
+  "n": 30,
+  "seed": "20261216-pilot",
+  "columns": [
+    "id",
+    "iddia metni",
+    "tür"
+  ],
+  "created_utc": "2026-12-16T08:39:53+00:00",
+  "files": {
+    "pilot_etiketleyici1.csv": "193eaab37b15f0c3f4a49011602b85591052b00528f73a9ec0ffd7644a5489e3",
+    "pilot_etiketleyici2.csv": "193eaab37b15f0c3f4a49011602b85591052b00528f73a9ec0ffd7644a5489e3"
+  }
+}

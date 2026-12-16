@@ -1,0 +1,23 @@
+{
+  "status": "taslak",
+  "note": "Ekip notu 5 §3.1 başlangıç listesi. Pilottan (30 dev iddiası, iki etiketleyici) sonra gerekirse değiştirilir, status 'donmuş' yapılır ve ön kayda yazılır. O noktadan sonra kategori eklenmez, birleştirilmez. Analiz betiği status 'donmuş' olmadan çalışmaz.",
+  "categories": [
+    "görüntü",
+    "atıf",
+    "sayı",
+    "mevzuat",
+    "olay",
+    "bilimsel",
+    "diğer"
+  ],
+  "question": "Bu iddianın doğru mu yanlış mı olduğunu anlamak için neye bakmam gerekir?",
+  "guide": {
+    "görüntü": "Bir fotoğrafa veya videoya",
+    "atıf": "Kimin ne söylediğine ya da yaptığına",
+    "sayı": "Bir rakama",
+    "mevzuat": "Bir kanuna, yönetmeliğe ya da resmî karara",
+    "olay": "Bir olayın olup olmadığına",
+    "bilimsel": "Bilimsel ya da tıbbi bir gerçeğe",
+    "diğer": "Karar veremiyorsa"
+  }
+}
